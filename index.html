@@ -3,65 +3,107 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vinted deal finder</title>
+<title>Deal Finder</title>
 <meta name="description" content="A simple deal finder that lists up to 20 new-with-tags items on Vinted with the best resale value. Each card shows a photo, the asking price, the original price, the likely resale price, a low, medium or high risk rating, how long ago it was listed and the size. Large buttons filter by clothes or shoes and men or women, and a refresh button loads the latest list.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0b10,#eef0f8);--soft:light-dark(#eef2ff,#141a2e);--line:light-dark(#c9d2f0,#2a3352);--blue:#1240e0;--blue2:light-dark(#1240e0,#7d9bff);--mute:light-dark(#4a5068,#a9b0c8);--good:light-dark(#0a7a3d,#4fd38a);--goodbg:light-dark(#dff5e8,#0f2b1c);--mid:light-dark(#8a5a00,#ffc65c);--midbg:light-dark(#fff1d1,#2e2410);--bad:light-dark(#b3261e,#ff8a80);--badbg:light-dark(#fde2e0,#33130f)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;
+  --bark:#1c1a17;--loam:#24211d;--flint:#3a352e;--bone:#eee7da;--stone:#a39a8c;--ember:#d06a2c;--ember-soft:#3a2617;
+  --sage:#a3b98a;--ochre:#d9ab4c;--brick:#df7258;
+  --serif:"Newsreader",Georgia,serif;--sans:"Instrument Sans",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:18px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.05;margin:0}
-a{color:var(--blue2)}
-button{font:inherit;cursor:pointer}
-button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #ffb400;outline-offset:2px}
-.wrap{max-width:1100px;margin:0 auto;padding-inline:max(16px,4vw)}
+body{background:var(--bark);color:var(--bone);font:18px/1.55 var(--sans);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,select{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--ember);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1000px;margin:0 auto;padding-inline:clamp(20px,4vw,40px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Masthead */
+header{padding-block:48px 28px}
+.top{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:flex-end;justify-content:space-between}
+h1{font:500 clamp(44px,6vw,64px)/1 var(--serif);letter-spacing:-.02em;margin:0;font-optical-sizing:auto}
+.status{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+#updated{color:var(--stone);font-size:16px}
+#refresh{display:inline-flex;align-items:center;gap:10px;background:transparent;border:1.5px solid var(--ember);color:var(--bone);border-radius:6px;padding:11px 20px;font-weight:600;font-size:17px;min-height:48px;transition:background .15s}
+#refresh:hover{background:var(--ember-soft)}
+#refresh svg{width:18px;height:18px;color:var(--ember)}
+#refresh[aria-busy=true] svg{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Filters */
+.filters{border-block:1px solid var(--flint)}
+.frow{display:flex;flex-wrap:wrap;align-items:center;gap:14px 36px;padding-block:16px}
+.grp{display:flex;align-items:center;gap:4px}
+.grp>span{color:var(--stone);font-size:16px;margin-right:10px}
+.chip{background:none;border:0;border-bottom:2px solid transparent;padding:8px 10px;min-height:44px;font-size:17px;color:var(--stone);font-weight:500}
+.chip:hover{color:var(--bone)}
+.chip[aria-pressed=true]{color:var(--bone);border-bottom-color:var(--ember)}
+select{background:var(--loam);border:1px solid var(--flint);border-radius:6px;padding:9px 12px;min-height:44px;font-size:17px}
+.tog{display:flex;gap:10px;align-items:center;font-size:16px;color:var(--stone);min-height:44px;cursor:pointer}
+.tog input{width:20px;height:20px;accent-color:var(--ember);cursor:pointer}
+
+/* List */
+main{padding-block:8px 48px}
+#count{color:var(--stone);font-size:16px;margin:22px 0 0}
+.list{list-style:none;margin:0;padding:0}
+.card{display:grid;grid-template-columns:210px minmax(0,1fr);gap:36px;padding-block:36px;border-bottom:1px solid var(--flint)}
+.pic{width:210px;aspect-ratio:3/4;height:auto;border-radius:4px;object-fit:cover;background:var(--loam);display:block}
+.nopic{display:grid;place-items:center;color:var(--stone);font-size:15px}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;color:var(--stone);font-size:16px}
+.rank{font:italic 400 20px/1 var(--serif);color:var(--stone)}
+.tag{font-size:14px;font-weight:600;border-radius:4px;padding:2px 8px;border:1px solid currentColor}
+.tag.new{color:var(--ember)}
+.tag.drop{color:var(--sage)}
+.tag.low{color:var(--brick)}
+.name{display:block;font:500 clamp(24px,3vw,30px)/1.2 var(--serif);text-decoration:none;margin:8px 0 22px;max-width:28ch;text-wrap:balance}
+.name:hover{text-decoration:underline;text-decoration-color:var(--ember);text-underline-offset:5px;text-decoration-thickness:2px}
+.ledger{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px;padding-bottom:22px;border-bottom:1px solid var(--flint)}
+.trade{display:grid;gap:2px;font-size:19px}
+.trade span{color:var(--stone);display:inline-block;min-width:7.5em}
+.trade s{color:var(--stone);font-size:16px;margin-left:6px}
+.gain{text-align:right}
+.gain b{display:block;font:500 clamp(48px,6vw,64px)/.9 var(--serif);color:var(--ember);letter-spacing:-.02em}
+.gain b.neg{color:var(--brick)}
+.gain small{color:var(--stone);font-size:15px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 28px;margin:20px 0 0}
+.facts dt{color:var(--stone);font-size:15px}
+.facts dd{margin:2px 0 0;font-size:17px;font-weight:500}
+.facts dd small{display:block;font-weight:400;color:var(--stone);font-size:15px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.low .dot,.dot.low{background:var(--sage)}.medium .dot,.dot.medium{background:var(--ochre)}.high .dot,.dot.high{background:var(--brick)}
+.note{margin:20px 0 0;font:italic 400 19px/1.5 var(--serif);color:#cfc6b6;max-width:60ch}
+.empty{padding:48px 0;color:var(--stone);font-size:19px}
+@media(max-width:760px){.card{grid-template-columns:120px minmax(0,1fr);gap:20px}.pic{width:120px}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.gain{text-align:left}}
+
+/* Help */
+.help{border-top:1px solid var(--flint);padding-block:28px 64px}
+.help summary{cursor:pointer;font:500 24px/1.3 var(--serif);list-style:none;display:flex;align-items:center;gap:12px;min-height:44px}
+.help summary::before{content:"+";color:var(--ember);font:400 28px/1 var(--sans);width:20px}
+.help details[open] summary::before{content:"−"}
+.help ul{margin:16px 0 0;padding-left:1.1em;max-width:66ch;color:#d8d0c2}
+.help li{margin-bottom:10px}
+.help b{color:var(--bone);font-weight:600}
 </style>
 </head>
 <body>
-
-<style>
-header{background:var(--blue);color:#fff;padding-block:26px 22px}
-header h1{font-size:clamp(32px,6vw,48px)}
-header p{margin:8px 0 0;font-size:18px;max-width:60ch;opacity:.95}
-.top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
-#refresh{background:#fff;color:#0b0b10;border:0;border-radius:12px;padding:14px 22px;font-weight:700;font-size:19px;min-height:56px;display:inline-flex;gap:10px;align-items:center}
-#refresh svg{width:22px;height:22px}
-#refresh[aria-busy=true] svg{animation:spin 1s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-#updated{margin-top:12px;font-size:17px;font-weight:600}
-</style>
 <header>
-  <div class="wrap">
-    <div class="top">
-      <div>
-        <h1>Vinted deal finder</h1>
-        <p>The best new-with-tags bargains to buy and resell, checked for fakes. Tap a name to open it on Vinted.</p>
-      </div>
-      <button id="refresh" type="button" aria-busy="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>Refresh</button>
+  <div class="wrap top">
+    <h1>Deal Finder</h1>
+    <div class="status">
+      <span id="updated" aria-live="polite">Loading the latest list…</span>
+      <button id="refresh" type="button" aria-busy="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>Refresh</button>
     </div>
-    <div id="updated">Loading the latest list…</div>
   </div>
 </header>
 
-<style>
-.filters{background:var(--soft);border-bottom:1px solid var(--line);padding-block:16px}
-.frow{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center}
-.grp{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.grp>span{font-weight:700;margin-right:4px;min-width:4.5em}
-.chip{border:2px solid var(--blue2);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 18px;min-height:48px;font-weight:600}
-.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
-.tog{display:flex;gap:10px;align-items:center;font-weight:600;min-height:48px}
-.tog input{width:24px;height:24px;accent-color:var(--blue)}
-select{font:inherit;font-weight:600;border:2px solid var(--blue2);border-radius:12px;padding:8px 12px;min-height:48px;background:var(--bg);color:var(--ink)}
-</style>
 <section class="filters" aria-label="Filters">
   <div class="wrap frow">
-    <div class="grp" role="group" aria-label="Type"><span>Type</span>
-      <button class="chip" type="button" data-f="cat" data-v="all" aria-pressed="true">All</button>
+    <div class="grp" role="group" aria-label="Type"><span>Show</span>
+      <button class="chip" type="button" data-f="cat" data-v="all" aria-pressed="true">Everything</button>
       <button class="chip" type="button" data-f="cat" data-v="clothes" aria-pressed="false">Clothes</button>
       <button class="chip" type="button" data-f="cat" data-v="shoes" aria-pressed="false">Shoes</button>
     </div>
@@ -78,69 +120,31 @@ select{font:inherit;font-weight:600;border:2px solid var(--blue2);border-radius:
         <option value="safe">Safest first</option>
       </select>
     </div>
-    <label class="tog"><input type="checkbox" id="hidehigh"> Hide high-risk items</label>
-    <label class="tog"><input type="checkbox" id="hidelow"> Hide items with little or no profit</label>
+    <label class="tog"><input type="checkbox" id="hidehigh"> Hide high-risk</label>
+    <label class="tog"><input type="checkbox" id="hidelow"> Hide small profits</label>
   </div>
 </section>
 
-<style>
-main{padding-block:20px 40px}
-#count{font-weight:700;font-size:19px;margin:0 0 14px}
-.list{display:grid;gap:16px;list-style:none;margin:0;padding:0}
-.card{display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px;border:2px solid var(--line);border-radius:16px;padding:14px;background:var(--bg)}
-.pic{width:132px;height:176px;border-radius:10px;object-fit:cover;background:var(--soft);display:block}
-.nopic{display:grid;place-items:center;color:var(--mute);font-size:14px;text-align:center}
-.rank{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--blue2);font-size:18px}
-.name{font-size:20px;font-weight:700;line-height:1.3;display:block;margin:2px 0 8px}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px 18px;margin:0}
-.facts div{display:flex;flex-direction:column}
-.facts dt{font-size:15px;color:var(--mute)}
-.facts dd{margin:0;font-weight:700;font-size:19px}
-.profit dd{color:var(--good)}
-.risk{display:inline-block;border-radius:999px;padding:2px 12px;font-weight:700;font-size:17px}
-.risk.low{background:var(--goodbg);color:var(--good)}
-.risk.medium{background:var(--midbg);color:var(--mid)}
-.risk.high{background:var(--badbg);color:var(--bad)}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 6px}
-.tag{display:inline-block;border-radius:8px;padding:3px 10px;font-weight:700;font-size:16px}
-.tag.new{background:var(--blue);color:#fff}
-.tag.drop{background:var(--goodbg);color:var(--good);border:2px solid var(--good)}
-.tag.low{background:var(--badbg);color:var(--bad)}
-.sub{display:block;font-weight:400;font-size:15px;color:var(--mute)}
-.sat{display:inline-block;border-radius:999px;padding:2px 12px;font-weight:700;font-size:17px}
-.sat.low{background:var(--goodbg);color:var(--good)}
-.sat.medium{background:var(--midbg);color:var(--mid)}
-.sat.high{background:var(--badbg);color:var(--bad)}
-.note{margin:10px 0 0;font-size:16px;color:var(--mute)}
-.empty{border:2px dashed var(--line);border-radius:16px;padding:28px;text-align:center;font-size:19px}
-@media(max-width:520px){.card{grid-template-columns:96px minmax(0,1fr)}.pic{width:96px;height:128px}.facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-</style>
 <main class="wrap">
   <p id="count" aria-live="polite"></p>
   <ol class="list" id="list"></ol>
 </main>
 
-<style>
-.help{background:var(--soft);border-top:1px solid var(--line);padding-block:24px 40px}
-.help h2{font-size:28px;margin-bottom:10px}
-.help ul{margin:0;padding-left:1.2em;max-width:70ch}
-.help li{margin-bottom:8px}
-</style>
 <section class="help">
   <div class="wrap">
-    <h2>How to read this</h2>
-    <ul>
-      <li><b>Price now</b> is what you pay on Vinted, including Vinted's buyer fee but not postage.</li>
-      <li><b>Original price</b> is the full shop price, checked against the brand and big UK shops.</li>
-      <li><b>Could resell for</b> is what it is likely to sell for new. It is checked against eBay and Vinted, and it is never above the <b>cheapest new price in shops</b>, because buyers would just buy it there. It is a guide, not a promise.</li>
-      <li><b>Competition</b>: <span class="sat low">Quiet</span> few others are selling it new. <span class="sat medium">Some</span> a fair number. <span class="sat high">Busy</span> lots of identical items for sale, so prices are pushed down and it may take longer to sell.</li>
-      <li><b>Risk</b>: <span class="risk low">Low</span> trusted seller and rarely faked. <span class="risk medium">Medium</span> check the label photos first. <span class="risk high">High</span> brand often faked; only buy with clear tag photos.</li>
-      <li><b>Profit after postage</b> is the middle resale price, minus the price now, minus about £3.50 to post it on to the next buyer.</li>
-      <li><span class="tag new">New today</span> means it was listed on Vinted in the last 24 hours. <span class="tag drop">Price dropped</span> means the seller has lowered the price since the last check.</li>
-      <li><b>Refresh</b> loads the newest list. The list itself is updated each time a new Vinted check is run, so if nothing has changed it will say "Already up to date".</li>
-      <li>Always pay with Vinted's <b>Buy now</b> button so you are protected, and never pay a seller by bank transfer.</li>
-      <li>Sold items are removed at each check. Good deals sell fast, so if a link says "sold", tap Refresh for the newest list.</li>
-    </ul>
+    <details>
+      <summary>How to read this list</summary>
+      <ul>
+        <li><b>You pay</b> is the Vinted price, including Vinted's buyer fee but not postage.</li>
+        <li><b>Sells for</b> is what it is likely to sell for new. It is checked against eBay and Vinted, and never set above the cheapest new price in shops, because buyers would just buy it there. It is a guide, not a promise.</li>
+        <li>The big orange number is the <b>profit after postage</b>: the middle selling price, minus what you pay, minus about £3.50 to post it on.</li>
+        <li><b>Risk</b>: <span class="low"><span class="dot"></span>Low</span> trusted seller and rarely faked. <span class="medium"><span class="dot"></span>Medium</span> check the label photos first. <span class="high"><span class="dot"></span>High</span> often faked; only buy with clear tag photos.</li>
+        <li><b>Competition</b>: Quiet means few others are selling it new. Busy means lots of identical items for sale, so it may sell for less or take longer.</li>
+        <li><b>New today</b> means it was listed in the last 24 hours. <b>Price dropped</b> means the seller lowered the price since the last check.</li>
+        <li><b>Refresh</b> loads the newest list. The list is updated after each Vinted check, so if nothing has changed it says "Already up to date". Sold items are removed at each check.</li>
+        <li>Always pay with Vinted's <b>Buy now</b> button so you are protected. Never pay a seller by bank transfer.</li>
+      </ul>
+    </details>
   </div>
 </section>
 
@@ -169,30 +173,36 @@ function render(){
   a=a.sort(f).slice(0,20);
   const list=$('#list');
   if(!st.items.length){$('#count').textContent='';list.innerHTML='<li class="empty">No deals saved yet. They appear here after the next scan.</li>';return}
-  $('#count').textContent=(a.length?('Showing '+a.length+(a.length==1?' deal':' deals')):'')+(st.hidelow&&lowN?' · '+lowN+' hidden because the profit is too small':'');
-  if(!a.length){list.innerHTML='<li class="empty">Nothing matches these filters. Try tapping <b>All</b> and <b>Everyone</b>, or untick the boxes above.</li>';return}
+  $('#count').textContent=(a.length?('Showing '+a.length+(a.length==1?' deal':' deals')):'')+(st.hidelow&&lowN?', with '+lowN+' small-profit '+(lowN==1?'item':'items')+' hidden':'');
+  if(!a.length){list.innerHTML='<li class="empty">Nothing matches these filters. Choose <b>Everything</b> and <b>Everyone</b>, or untick the boxes above.</li>';return}
   list.innerHTML=a.map((i,n)=>{
     const url=/^https:\/\/www\.vinted\.co\.uk\//.test(i.url||'')?i.url:'#';
     const okThumb=/^thumbs\/\d+\.jpg$/.test(i.thumb||'')||/^https:\/\/images1\.vinted\.net\/[^"'<>\s]+$/.test(i.thumb||'');
     const img=okThumb?'<img class="pic" alt="" loading="lazy" referrerpolicy="no-referrer" src="'+esc(i.thumb)+'">':'<div class="pic nopic">Photo on Vinted</div>';
     const p=profit(i);
     const d=drop(i);
-    const tags=(isNew(i)?'<span class="tag new">New today</span>':'')+(d?'<span class="tag drop">Price dropped '+gbp(d)+'</span>':'')+(p<LOW?'<span class="tag low">Little or no profit</span>':'');
-    return '<li class="card">'+img+'<div><div class="rank">#'+(n+1)+' · '+esc(i.brand)+'</div>'+(tags?'<div class="tags">'+tags+'</div>':'')+'<a class="name" href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(i.name)+'</a><dl class="facts">'+
-    '<div><dt>Price now</dt><dd>'+gbp(i.price)+(d?' <s style="color:var(--mute);font-weight:400">'+gbp(i.prevPrice)+'</s>':'')+'</dd></div>'+
-    '<div><dt>Original price</dt><dd>'+(i.rrp?'about '+gbp(i.rrp):'Unknown')+'</dd></div>'+
-    '<div><dt>Could resell for</dt><dd>'+gbp(i.resaleLow)+'–'+gbp(i.resaleHigh)+'</dd></div>'+
-    '<div class="profit"><dt>Profit after postage</dt><dd>'+(p>=0?'+':'−')+gbp(Math.abs(Math.round(p)))+'</dd></div>'+
-    '<div><dt>Risk</dt><dd><span class="risk '+esc(i.risk)+'">'+esc((i.risk||'').replace(/^./,c=>c.toUpperCase()))+'</span></dd></div>'+
+    const tags=(isNew(i)?'<span class="tag new">New today</span>':'')+(d?'<span class="tag drop">Price dropped '+gbp(d)+'</span>':'')+(p<LOW?'<span class="tag low">Small profit</span>':'');
+    const risk=(i.risk||'').replace(/^./,c=>c.toUpperCase());
+    const sat=i.saturation&&SAT[i.saturation]?SAT[i.saturation]:null;
+    return '<li class="card">'+img+'<div>'+
+    '<div class="meta"><span class="rank">'+(n+1)+'</span>'+(String(i.name||'').toLowerCase().startsWith(String(i.brand||'').toLowerCase())?'':'<span>'+esc(i.brand)+'</span>')+tags+'</div>'+
+    '<a class="name" href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(i.name)+'</a>'+
+    '<div class="ledger"><div class="trade">'+
+      '<div><span>You pay</span>'+gbp(i.price)+(d?'<s>'+gbp(i.prevPrice)+'</s>':'')+'</div>'+
+      '<div><span>Sells for</span>about '+gbp(i.resaleLow)+'–'+gbp(i.resaleHigh)+'</div>'+
+    '</div><div class="gain"><b'+(p<0?' class="neg"':'')+'>'+(p>=0?'+':'−')+gbp(Math.abs(Math.round(p)))+'</b><small>profit after postage</small></div></div>'+
+    '<dl class="facts">'+
+    '<div><dt>Risk</dt><dd class="'+esc(i.risk)+'"><span class="dot"></span>'+esc(risk)+'</dd></div>'+
+    '<div><dt>Size</dt><dd>'+esc(i.size)+'<small>'+(i.gender==='women'?'Women':'Men')+'’s '+(i.cat==='shoes'?'shoes':'clothing')+'</small></dd></div>'+
     '<div><dt>Listed</dt><dd>'+esc(ago(i.listedAt))+'</dd></div>'+
-    (i.saturation&&SAT[i.saturation]?'<div><dt>Competition</dt><dd><span class="sat '+esc(i.saturation)+'">'+SAT[i.saturation][0]+'</span><small class="sub">'+esc(i.satNote||SAT[i.saturation][1])+'</small></dd></div>':'')+
-    (typeof i.shopPrice==='number'?'<div><dt>Cheapest new in shops</dt><dd>'+gbp(i.shopPrice)+'<small class="sub">'+esc(i.shopName||'')+'</small></dd></div>':'')+
-    '<div><dt>Size</dt><dd>'+esc(i.size)+'</dd></div>'+
-    '<div><dt>For</dt><dd>'+(i.gender==='women'?'Women':'Men')+', '+(i.cat==='shoes'?'shoes':'clothes')+'</dd></div>'+
-    '</dl>'+(i.note?'<p class="note">'+esc(i.note)+'</p>':'')+'</div></li>'}).join('');
+    '<div><dt>Original price</dt><dd>'+(i.rrp?gbp(i.rrp):'Unknown')+'</dd></div>'+
+    (typeof i.shopPrice==='number'?'<div><dt>Cheapest new in shops</dt><dd>'+gbp(i.shopPrice)+'<small>'+esc(i.shopName||'')+'</small></dd></div>':'')+
+    (sat?'<div><dt>Competition</dt><dd>'+sat[0]+'<small>'+esc(i.satNote||sat[1])+'</small></dd></div>':'')+
+    '</dl>'+(i.note?'<p class="note">'+esc(i.note)+'</p>':'')+'</div></li>'
+}).join('');
   list.querySelectorAll('img.pic').forEach(im=>im.addEventListener('error',()=>{const d=document.createElement('div');d.className='pic nopic';d.textContent='Photo on Vinted';im.replaceWith(d)},{once:true}));
 }
-function setUpdated(){const u=$('#updated');if(st.meta&&st.meta.updatedAt)u.textContent='Last checked: '+when(st.meta.updatedAt);else if(st.items.length)u.textContent='Latest list loaded';}
+function setUpdated(){const u=$('#updated');if(st.meta&&st.meta.updatedAt)u.textContent='Last checked '+when(st.meta.updatedAt);else if(st.items.length)u.textContent='Latest list loaded';}
 
 async function load(manual){
   const btn=$('#refresh');btn.setAttribute('aria-busy','true');
@@ -219,7 +229,7 @@ $('#refresh').addEventListener('click',async()=>{
   if($('#updated').textContent.startsWith('Could not')||$('#updated').textContent.startsWith('Please'))return;
   const after=JSON.stringify([st.meta&&st.meta.updatedAt,st.items.map(i=>i.id+':'+i.price+':'+(i.status||'')).sort()]);
   const w=st.meta&&st.meta.updatedAt?when(st.meta.updatedAt):'';
-  $('#updated').textContent=before===after?('✓ Already up to date. Last checked: '+w):('✓ New list loaded. Last checked: '+w);
+  $('#updated').textContent=before===after?('Already up to date. Last checked '+w):('New list loaded. Last checked '+w);
 });
 syncControls();load();
 }
