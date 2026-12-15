@@ -173,8 +173,8 @@ function render(){
   if(!a.length){list.innerHTML='<li class="empty">Nothing matches these filters. Try tapping <b>All</b> and <b>Everyone</b>, or untick the boxes above.</li>';return}
   list.innerHTML=a.map((i,n)=>{
     const url=/^https:\/\/www\.vinted\.co\.uk\//.test(i.url||'')?i.url:'#';
-    const okThumb=/^data:image\/(jpeg|png|webp);base64,/.test(i.thumb||'')||/^thumbs\/\d+\.jpg$/.test(i.thumb||'');
-    const img=okThumb?'<img class="pic" alt="" src="'+esc(i.thumb)+'">':'<div class="pic nopic">Photo on Vinted</div>';
+    const okThumb=/^thumbs\/\d+\.jpg$/.test(i.thumb||'')||/^https:\/\/images1\.vinted\.net\/[^"'<>\s]+$/.test(i.thumb||'');
+    const img=okThumb?'<img class="pic" alt="" loading="lazy" referrerpolicy="no-referrer" src="'+esc(i.thumb)+'">':'<div class="pic nopic">Photo on Vinted</div>';
     const p=profit(i);
     const d=drop(i);
     const tags=(isNew(i)?'<span class="tag new">New today</span>':'')+(d?'<span class="tag drop">Price dropped '+gbp(d)+'</span>':'')+(p<LOW?'<span class="tag low">Little or no profit</span>':'');
