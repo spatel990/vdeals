@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vinted deal finder</title>
+<meta name="description" content="A simple deal finder that lists up to 20 new-with-tags items on Vinted with the best resale value. Each card shows a photo, the asking price, the original price, the likely resale price, a low, medium or high risk rating, how long ago it was listed and the size. Large buttons filter by clothes or shoes and men or women, and a refresh button loads the latest list.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0b10,#eef0f8);--soft:light-dark(#eef2ff,#141a2e);--line:light-dark(#c9d2f0,#2a3352);--blue:#1240e0;--blue2:light-dark(#1240e0,#7d9bff);--mute:light-dark(#4a5068,#a9b0c8);--good:light-dark(#0a7a3d,#4fd38a);--goodbg:light-dark(#dff5e8,#0f2b1c);--mid:light-dark(#8a5a00,#ffc65c);--midbg:light-dark(#fff1d1,#2e2410);--bad:light-dark(#b3261e,#ff8a80);--badbg:light-dark(#fde2e0,#33130f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:18px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.05;margin:0}
+a{color:var(--blue2)}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #ffb400;outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding-inline:max(16px,4vw)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--blue);color:#fff;padding-block:26px 22px}
+header h1{font-size:clamp(32px,6vw,48px)}
+header p{margin:8px 0 0;font-size:18px;max-width:60ch;opacity:.95}
+.top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+#refresh{background:#fff;color:#0b0b10;border:0;border-radius:12px;padding:14px 22px;font-weight:700;font-size:19px;min-height:56px;display:inline-flex;gap:10px;align-items:center}
+#refresh svg{width:22px;height:22px}
+#refresh[aria-busy=true] svg{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#updated{margin-top:12px;font-size:17px;font-weight:600}
+</style>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Vinted deal finder</h1>
+        <p>The best new-with-tags bargains to buy and resell, checked for fakes. Tap a name to open it on Vinted.</p>
+      </div>
+      <button id="refresh" type="button" aria-busy="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>Refresh</button>
+    </div>
+    <div id="updated">Loading the latest list…</div>
+  </div>
+</header>
+
+<style>
+.filters{background:var(--soft);border-bottom:1px solid var(--line);padding-block:16px}
+.frow{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center}
+.grp{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grp>span{font-weight:700;margin-right:4px;min-width:4.5em}
+.chip{border:2px solid var(--blue2);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 18px;min-height:48px;font-weight:600}
+.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.tog{display:flex;gap:10px;align-items:center;font-weight:600;min-height:48px}
+.tog input{width:24px;height:24px;accent-color:var(--blue)}
+select{font:inherit;font-weight:600;border:2px solid var(--blue2);border-radius:12px;padding:8px 12px;min-height:48px;background:var(--bg);color:var(--ink)}
+</style>
+<section class="filters" aria-label="Filters">
+  <div class="wrap frow">
+    <div class="grp" role="group" aria-label="Type"><span>Type</span>
+      <button class="chip" type="button" data-f="cat" data-v="all" aria-pressed="true">All</button>
+      <button class="chip" type="button" data-f="cat" data-v="clothes" aria-pressed="false">Clothes</button>
+      <button class="chip" type="button" data-f="cat" data-v="shoes" aria-pressed="false">Shoes</button>
+    </div>
+    <div class="grp" role="group" aria-label="For"><span>For</span>
+      <button class="chip" type="button" data-f="gender" data-v="all" aria-pressed="true">Everyone</button>
+      <button class="chip" type="button" data-f="gender" data-v="men" aria-pressed="false">Men</button>
+      <button class="chip" type="button" data-f="gender" data-v="women" aria-pressed="false">Women</button>
+    </div>
+    <div class="grp"><span>Sort</span>
+      <select id="sort" aria-label="Sort by">
+        <option value="profit">Biggest profit first</option>
+        <option value="price">Cheapest first</option>
+        <option value="new">Newest first</option>
+        <option value="safe">Safest first</option>
+      </select>
+    </div>
+    <label class="tog"><input type="checkbox" id="hidehigh"> Hide high-risk items</label>
+    <label class="tog"><input type="checkbox" id="hidelow"> Hide items with little or no profit</label>
+  </div>
+</section>
+
+<style>
+main{padding-block:20px 40px}
+#count{font-weight:700;font-size:19px;margin:0 0 14px}
+.list{display:grid;gap:16px;list-style:none;margin:0;padding:0}
+.card{display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px;border:2px solid var(--line);border-radius:16px;padding:14px;background:var(--bg)}
+.pic{width:132px;height:176px;border-radius:10px;object-fit:cover;background:var(--soft);display:block}
+.nopic{display:grid;place-items:center;color:var(--mute);font-size:14px;text-align:center}
+.rank{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--blue2);font-size:18px}
+.name{font-size:20px;font-weight:700;line-height:1.3;display:block;margin:2px 0 8px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px 18px;margin:0}
+.facts div{display:flex;flex-direction:column}
+.facts dt{font-size:15px;color:var(--mute)}
+.facts dd{margin:0;font-weight:700;font-size:19px}
+.profit dd{color:var(--good)}
+.risk{display:inline-block;border-radius:999px;padding:2px 12px;font-weight:700;font-size:17px}
+.risk.low{background:var(--goodbg);color:var(--good)}
+.risk.medium{background:var(--midbg);color:var(--mid)}
+.risk.high{background:var(--badbg);color:var(--bad)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 6px}
+.tag{display:inline-block;border-radius:8px;padding:3px 10px;font-weight:700;font-size:16px}
+.tag.new{background:var(--blue);color:#fff}
+.tag.drop{background:var(--goodbg);color:var(--good);border:2px solid var(--good)}
+.tag.low{background:var(--badbg);color:var(--bad)}
+.sub{display:block;font-weight:400;font-size:15px;color:var(--mute)}
+.sat{display:inline-block;border-radius:999px;padding:2px 12px;font-weight:700;font-size:17px}
+.sat.low{background:var(--goodbg);color:var(--good)}
+.sat.medium{background:var(--midbg);color:var(--mid)}
+.sat.high{background:var(--badbg);color:var(--bad)}
+.note{margin:10px 0 0;font-size:16px;color:var(--mute)}
+.empty{border:2px dashed var(--line);border-radius:16px;padding:28px;text-align:center;font-size:19px}
+@media(max-width:520px){.card{grid-template-columns:96px minmax(0,1fr)}.pic{width:96px;height:128px}.facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+</style>
+<main class="wrap">
+  <p id="count" aria-live="polite"></p>
+  <ol class="list" id="list"></ol>
+</main>
+
+<style>
+.help{background:var(--soft);border-top:1px solid var(--line);padding-block:24px 40px}
+.help h2{font-size:28px;margin-bottom:10px}
+.help ul{margin:0;padding-left:1.2em;max-width:70ch}
+.help li{margin-bottom:8px}
+</style>
+<section class="help">
+  <div class="wrap">
+    <h2>How to read this</h2>
+    <ul>
+      <li><b>Price now</b> is what you pay on Vinted, including Vinted's buyer fee but not postage.</li>
+      <li><b>Original price</b> is the full shop price, checked against the brand and big UK shops.</li>
+      <li><b>Could resell for</b> is what it is likely to sell for new. It is checked against eBay and Vinted, and it is never above the <b>cheapest new price in shops</b>, because buyers would just buy it there. It is a guide, not a promise.</li>
+      <li><b>Competition</b>: <span class="sat low">Quiet</span> few others are selling it new. <span class="sat medium">Some</span> a fair number. <span class="sat high">Busy</span> lots of identical items for sale, so prices are pushed down and it may take longer to sell.</li>
+      <li><b>Risk</b>: <span class="risk low">Low</span> trusted seller and rarely faked. <span class="risk medium">Medium</span> check the label photos first. <span class="risk high">High</span> brand often faked; only buy with clear tag photos.</li>
+      <li><b>Profit after postage</b> is the middle resale price, minus the price now, minus about £3.50 to post it on to the next buyer.</li>
+      <li><span class="tag new">New today</span> means it was listed on Vinted in the last 24 hours. <span class="tag drop">Price dropped</span> means the seller has lowered the price since the last check.</li>
+      <li><b>Refresh</b> loads the newest list. The list itself is updated each time a new Vinted check is run, so if nothing has changed it will say "Already up to date".</li>
+      <li>Always pay with Vinted's <b>Buy now</b> button so you are protected, and never pay a seller by bank transfer.</li>
+      <li>Sold items are removed at each check. Good deals sell fast, so if a link says "sold", tap Refresh for the newest list.</li>
+    </ul>
+  </div>
+</section>
+
+<script>
+{
+const st={cat:'all',gender:'all',sort:'profit',hidehigh:false,hidelow:true,items:[],meta:null};
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const gbp=n=>'£'+(Math.round(n*100)/100).toFixed(n%1?2:0);
+const ago=t=>{if(!t)return 'Unknown';const m=(Date.now()-t)/60000;if(m<60)return 'Under an hour ago';const h=m/60;if(h<24)return Math.round(h)+(Math.round(h)==1?' hour ago':' hours ago');const d=Math.round(h/24);if(d<14)return d+(d==1?' day ago':' days ago');return Math.round(d/7)+' weeks ago'};
+const when=t=>{if(!t)return '';const d=new Date(t);return d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+' at '+d.toLocaleTimeString('en-GB',{hour:'numeric',minute:'2-digit'})};
+const rk={low:0,medium:1,high:2};
+try{const s=JSON.parse(localStorage.getItem('vdf')||'{}');Object.assign(st,{cat:s.cat||'all',gender:s.gender||'all',sort:s.sort||'profit',hidehigh:!!s.hidehigh,hidelow:s.hidelow!==false})}catch(e){}
+function save(){try{localStorage.setItem('vdf',JSON.stringify({cat:st.cat,gender:st.gender,sort:st.sort,hidehigh:st.hidehigh,hidelow:st.hidelow}))}catch(e){}}
+function syncControls(){document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',String(st[b.dataset.f]===b.dataset.v)));$('#sort').value=st.sort;$('#hidehigh').checked=st.hidehigh;$('#hidelow').checked=st.hidelow}
+const POST=3.5,LOW=5;
+const SAT={low:['Quiet','Few others selling it new'],medium:['Some','A fair number of others selling it'],high:['Busy','Lots of others selling it new']};
+const isNew=i=>i.listedAt&&Date.now()-i.listedAt<86400000;
+const drop=i=>(typeof i.prevPrice==='number'&&i.prevPrice>i.price)?i.prevPrice-i.price:0;
+function profit(i){return (i.resaleLow+i.resaleHigh)/2-i.price-POST}
+function render(){
+  let a=st.items.filter(i=>i.status!=='sold'&&(st.cat==='all'||i.cat===st.cat)&&(st.gender==='all'||i.gender===st.gender)&&!(st.hidehigh&&i.risk==='high'));
+  const lowN=a.filter(i=>profit(i)<LOW).length;
+  if(st.hidelow)a=a.filter(i=>profit(i)>=LOW);
+  const f={profit:(x,y)=>profit(y)-profit(x),price:(x,y)=>x.price-y.price,new:(x,y)=>(y.listedAt||0)-(x.listedAt||0),safe:(x,y)=>(rk[x.risk]??3)-(rk[y.risk]??3)||profit(y)-profit(x)}[st.sort];
+  a=a.sort(f).slice(0,20);
+  const list=$('#list');
+  if(!st.items.length){$('#count').textContent='';list.innerHTML='<li class="empty">No deals saved yet. They appear here after the next scan.</li>';return}
+  $('#count').textContent=(a.length?('Showing '+a.length+(a.length==1?' deal':' deals')):'')+(st.hidelow&&lowN?' · '+lowN+' hidden because the profit is too small':'');
+  if(!a.length){list.innerHTML='<li class="empty">Nothing matches these filters. Try tapping <b>All</b> and <b>Everyone</b>, or untick the boxes above.</li>';return}
+  list.innerHTML=a.map((i,n)=>{
+    const url=/^https:\/\/www\.vinted\.co\.uk\//.test(i.url||'')?i.url:'#';
+    const okThumb=/^data:image\/(jpeg|png|webp);base64,/.test(i.thumb||'')||/^thumbs\/\d+\.jpg$/.test(i.thumb||'');
+    const img=okThumb?'<img class="pic" alt="" src="'+esc(i.thumb)+'">':'<div class="pic nopic">Photo on Vinted</div>';
+    const p=profit(i);
+    const d=drop(i);
+    const tags=(isNew(i)?'<span class="tag new">New today</span>':'')+(d?'<span class="tag drop">Price dropped '+gbp(d)+'</span>':'')+(p<LOW?'<span class="tag low">Little or no profit</span>':'');
+    return '<li class="card">'+img+'<div><div class="rank">#'+(n+1)+' · '+esc(i.brand)+'</div>'+(tags?'<div class="tags">'+tags+'</div>':'')+'<a class="name" href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(i.name)+'</a><dl class="facts">'+
+    '<div><dt>Price now</dt><dd>'+gbp(i.price)+(d?' <s style="color:var(--mute);font-weight:400">'+gbp(i.prevPrice)+'</s>':'')+'</dd></div>'+
+    '<div><dt>Original price</dt><dd>'+(i.rrp?'about '+gbp(i.rrp):'Unknown')+'</dd></div>'+
+    '<div><dt>Could resell for</dt><dd>'+gbp(i.resaleLow)+'–'+gbp(i.resaleHigh)+'</dd></div>'+
+    '<div class="profit"><dt>Profit after postage</dt><dd>'+(p>=0?'+':'−')+gbp(Math.abs(Math.round(p)))+'</dd></div>'+
+    '<div><dt>Risk</dt><dd><span class="risk '+esc(i.risk)+'">'+esc((i.risk||'').replace(/^./,c=>c.toUpperCase()))+'</span></dd></div>'+
+    '<div><dt>Listed</dt><dd>'+esc(ago(i.listedAt))+'</dd></div>'+
+    (i.saturation&&SAT[i.saturation]?'<div><dt>Competition</dt><dd><span class="sat '+esc(i.saturation)+'">'+SAT[i.saturation][0]+'</span><small class="sub">'+esc(i.satNote||SAT[i.saturation][1])+'</small></dd></div>':'')+
+    (typeof i.shopPrice==='number'?'<div><dt>Cheapest new in shops</dt><dd>'+gbp(i.shopPrice)+'<small class="sub">'+esc(i.shopName||'')+'</small></dd></div>':'')+
+    '<div><dt>Size</dt><dd>'+esc(i.size)+'</dd></div>'+
+    '<div><dt>For</dt><dd>'+(i.gender==='women'?'Women':'Men')+', '+(i.cat==='shoes'?'shoes':'clothes')+'</dd></div>'+
+    '</dl>'+(i.note?'<p class="note">'+esc(i.note)+'</p>':'')+'</div></li>'}).join('');
+  list.querySelectorAll('img.pic').forEach(im=>im.addEventListener('error',()=>{const d=document.createElement('div');d.className='pic nopic';d.textContent='Photo on Vinted';im.replaceWith(d)},{once:true}));
+}
+function setUpdated(){const u=$('#updated');if(st.meta&&st.meta.updatedAt)u.textContent='Last checked: '+when(st.meta.updatedAt);else if(st.items.length)u.textContent='Latest list loaded';}
+
+async function load(manual){
+  const btn=$('#refresh');btn.setAttribute('aria-busy','true');
+  const timer=setTimeout(()=>{$('#updated').textContent='Still loading… check your internet, then tap Refresh.';btn.setAttribute('aria-busy','false')},10000);
+  try{
+    const res=await fetch('data.json?t='+Date.now(),{cache:'no-store'});
+    if(!res.ok)throw new Error('http '+res.status);
+    const data=await res.json();
+    clearTimeout(timer);
+    st.items=(data.items||[]).filter(i=>i&&i.id);
+    st.meta=data.meta||null;
+    if(!manual)setUpdated();render();
+  }catch(e){clearTimeout(timer);$('#updated').textContent='Could not load the list. Tap Refresh to try again.'}
+  btn.setAttribute('aria-busy','false');
+}
+document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{st[b.dataset.f]=b.dataset.v;syncControls();save();render()}));
+$('#sort').addEventListener('change',e=>{st.sort=e.target.value;save();render()});
+$('#hidehigh').addEventListener('change',e=>{st.hidehigh=e.target.checked;save();render()});
+$('#hidelow').addEventListener('change',e=>{st.hidelow=e.target.checked;save();render()});
+$('#refresh').addEventListener('click',async()=>{
+  const before=JSON.stringify([st.meta&&st.meta.updatedAt,st.items.map(i=>i.id+':'+i.price+':'+(i.status||'')).sort()]);
+  $('#updated').textContent='Checking for new deals…';
+  await Promise.all([load(true),new Promise(r=>setTimeout(r,900))]);
+  if($('#updated').textContent.startsWith('Could not')||$('#updated').textContent.startsWith('Please'))return;
+  const after=JSON.stringify([st.meta&&st.meta.updatedAt,st.items.map(i=>i.id+':'+i.price+':'+(i.status||'')).sort()]);
+  const w=st.meta&&st.meta.updatedAt?when(st.meta.updatedAt):'';
+  $('#updated').textContent=before===after?('✓ Already up to date. Last checked: '+w):('✓ New list loaded. Last checked: '+w);
+});
+syncControls();load();
+}
+</script>
+</body>
+</html>
