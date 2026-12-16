@@ -1,6 +1,6 @@
 {
  "meta": {
-  "updatedAt": 1797341400000,
+  "updatedAt": 1797409500000,
   "note": "Scan of new-with-tags listings from the last 2 weeks, checked against shop prices and live competition"
  },
  "items": [
@@ -191,7 +191,9 @@
    "size": "M",
    "thumb": "thumbs/11186540802.jpg",
    "url": "https://www.vinted.co.uk/items/11186540802",
-   "id": "11186540802"
+   "id": "11186540802",
+   "status": "sold",
+   "soldAt": 1797409500000
   },
   {
    "brand": "Nike",
@@ -210,7 +212,9 @@
    "size": "M",
    "thumb": "thumbs/11188978389.jpg",
    "url": "https://www.vinted.co.uk/items/11188978389",
-   "id": "11188978389"
+   "id": "11188978389",
+   "status": "sold",
+   "soldAt": 1797409500000
   },
   {
    "brand": "Nike",
@@ -240,7 +244,7 @@
    "listedAt": 1797164100000,
    "name": "Patagonia Nano Puff jacket, blue",
    "note": "Seller has 128 reviews, 100% positive. XS sells a little slower.",
-   "price": 59.5,
+   "price": 56.35,
    "resaleHigh": 95,
    "resaleLow": 80,
    "risk": "low",
@@ -252,7 +256,8 @@
    "size": "XS",
    "thumb": "thumbs/11197307345.jpg",
    "url": "https://www.vinted.co.uk/items/11197307345",
-   "id": "11197307345"
+   "id": "11197307345",
+   "prevPrice": 59.5
   },
   {
    "brand": "New Balance",
@@ -357,7 +362,9 @@
    "size": "M",
    "thumb": "thumbs/11209459653.jpg",
    "url": "https://www.vinted.co.uk/items/11209459653",
-   "id": "11209459653"
+   "id": "11209459653",
+   "status": "sold",
+   "soldAt": 1797409500000
   },
   {
    "brand": "New Balance",
@@ -525,7 +532,9 @@
    "size": "UK 9.5",
    "thumb": "thumbs/11217208688.jpg",
    "url": "https://www.vinted.co.uk/items/11217208688",
-   "id": "11217208688"
+   "id": "11217208688",
+   "status": "sold",
+   "soldAt": 1797409500000
   },
   {
    "brand": "Patagonia",
@@ -546,7 +555,9 @@
    "size": "M",
    "thumb": "thumbs/11217749764.jpg",
    "url": "https://www.vinted.co.uk/items/11217749764",
-   "id": "11217749764"
+   "id": "11217749764",
+   "status": "sold",
+   "soldAt": 1797409500000
   },
   {
    "brand": "Salomon",
@@ -567,7 +578,30 @@
    "size": "UK 8",
    "thumb": "thumbs/11218502815.jpg",
    "url": "https://www.vinted.co.uk/items/11218502815",
-   "id": "11218502815"
+   "id": "11218502815",
+   "status": "sold",
+   "soldAt": 1797409500000
+  },
+  {
+   "id": "11205169917",
+   "name": "Montane Sirocco Lite insulated jacket, pebble blue",
+   "brand": "Montane",
+   "cat": "clothes",
+   "gender": "men",
+   "size": "XXL",
+   "price": 42.7,
+   "rrp": 150,
+   "resaleLow": 60,
+   "resaleHigh": 70,
+   "risk": "low",
+   "listedAt": 1797236700000,
+   "url": "https://www.vinted.co.uk/items/11205169917",
+   "thumb": "https://images1.vinted.net/t/01_0257a_hBG1pkXfNoqPLoCh2xuts8mB/f800/505907fa.webp?s=e857a1693513c4f0d213253cc9a4f4dea30a372f",
+   "note": "Seller has 268 reviews, 100% positive, 14 photos. XXL sells a little slower.",
+   "saturation": "low",
+   "satNote": "Few new on Vinted",
+   "shopPrice": 90,
+   "shopName": "Montane (40% off)"
   }
  ]
 }
