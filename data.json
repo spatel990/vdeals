@@ -1,6 +1,6 @@
 {
  "meta": {
-  "updatedAt": 1797409500000,
+  "updatedAt": 1797438900000,
   "note": "Scan of new-with-tags listings from the last 2 weeks, checked against shop prices and live competition"
  },
  "items": [
@@ -602,6 +602,69 @@
    "satNote": "Few new on Vinted",
    "shopPrice": 90,
    "shopName": "Montane (40% off)"
+  },
+  {
+   "id": "11237290644",
+   "name": "Rab Firewall Guide waterproof trousers, black (women's)",
+   "brand": "Rab",
+   "cat": "clothes",
+   "gender": "women",
+   "size": "UK 12",
+   "price": 74.2,
+   "rrp": 200,
+   "resaleLow": 100,
+   "resaleHigh": 120,
+   "risk": "low",
+   "listedAt": 1797435300000,
+   "url": "https://www.vinted.co.uk/items/11237290644",
+   "thumb": "https://images1.vinted.net/t/05_00488_CYYi7GGymQumBGn8NmfirDRG/f800/e8bb6407.webp?s=7fef2800b1a9fd1a03cb3d4bc939338e07e97931",
+   "note": "Seller has 80 reviews, 100% positive. Rab's top waterproof trousers. Ask for a photo of the label to confirm it says 'Guide'.",
+   "saturation": "low",
+   "satNote": "Only a few new on Vinted",
+   "shopPrice": 127,
+   "shopName": "Hardloop (standard Firewall)"
+  },
+  {
+   "id": "11232748728",
+   "name": "C.P. Company mercerised cotton polo shirt, cream white",
+   "brand": "C.P. Company",
+   "cat": "clothes",
+   "gender": "men",
+   "size": "M",
+   "price": 42.7,
+   "rrp": 180,
+   "resaleLow": 65,
+   "resaleHigh": 75,
+   "risk": "medium",
+   "listedAt": 1797402900000,
+   "url": "https://www.vinted.co.uk/items/11232748728",
+   "thumb": "https://images1.vinted.net/t/05_025d1_D5MEGnxo8mQgZViZdf5yWnQg/f800/1f75bf75.webp?s=dcdd51ce08ddd45d51b3ae2d970c272572dbb7e4",
+   "note": "Seller has 195 reviews, 100% positive, 15 photos. It has a Certilogo code you can check on certilogo.com before buying.",
+   "saturation": "medium",
+   "satNote": "A fair number of C.P. polos for sale",
+   "shopPrice": 105,
+   "shopName": "Sports Direct (other polo)"
+  },
+  {
+   "id": "11232725666",
+   "name": "C.P. Company mercerised cotton polo shirt, white",
+   "brand": "C.P. Company",
+   "cat": "clothes",
+   "gender": "men",
+   "size": "L",
+   "price": 42.7,
+   "rrp": 180,
+   "resaleLow": 65,
+   "resaleHigh": 75,
+   "risk": "medium",
+   "listedAt": 1797402900000,
+   "url": "https://www.vinted.co.uk/items/11232725666",
+   "thumb": "https://images1.vinted.net/t/01_00810_i6nu2NoAj37s3NiieXzrLbd7/f800/4c33e38a.webp?s=60748f1724dedfa0a19a847f75521eb5b084b5cd",
+   "note": "Same seller as the cream one (195 reviews, 100% positive). It has a Certilogo code you can check on certilogo.com before buying.",
+   "saturation": "medium",
+   "satNote": "A fair number of C.P. polos for sale",
+   "shopPrice": 105,
+   "shopName": "Sports Direct (other polo)"
   }
  ]
 }
