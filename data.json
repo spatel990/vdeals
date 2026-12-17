@@ -1,6 +1,6 @@
 {
  "meta": {
-  "updatedAt": 1797438900000,
+  "updatedAt": 1797497100000,
   "note": "Scan of new-with-tags listings from the last 2 weeks, checked against shop prices and live competition"
  },
  "items": [
@@ -436,7 +436,7 @@
    "listedAt": 1797267480000,
    "name": "Nike Tech Windrunner jacket",
    "note": "Seller has 24 reviews, 100% positive.",
-   "price": 42.7,
+   "price": 37.45,
    "resaleHigh": 65,
    "resaleLow": 55,
    "risk": "low",
@@ -448,7 +448,8 @@
    "size": "M",
    "thumb": "thumbs/11215319574.jpg",
    "url": "https://www.vinted.co.uk/items/11215319574",
-   "id": "11215319574"
+   "id": "11215319574",
+   "prevPrice": 42.7
   },
   {
    "brand": "Arc'teryx",
@@ -622,7 +623,9 @@
    "saturation": "low",
    "satNote": "Only a few new on Vinted",
    "shopPrice": 127,
-   "shopName": "Hardloop (standard Firewall)"
+   "shopName": "Hardloop (standard Firewall)",
+   "status": "sold",
+   "soldAt": 1797497100000
   },
   {
    "id": "11232748728",
