@@ -166,7 +166,7 @@ const isNew=i=>i.listedAt&&Date.now()-i.listedAt<86400000;
 const drop=i=>(typeof i.prevPrice==='number'&&i.prevPrice>i.price)?i.prevPrice-i.price:0;
 function profit(i){return (i.resaleLow+i.resaleHigh)/2-i.price-POST}
 function render(){
-  let a=st.items.filter(i=>i.status!=='sold'&&(st.cat==='all'||i.cat===st.cat)&&(st.gender==='all'||i.gender===st.gender)&&!(st.hidehigh&&i.risk==='high'));
+  let a=st.items.filter(i=>!i.status&&(st.cat==='all'||i.cat===st.cat)&&(st.gender==='all'||i.gender===st.gender)&&!(st.hidehigh&&i.risk==='high'));
   const lowN=a.filter(i=>profit(i)<LOW).length;
   if(st.hidelow)a=a.filter(i=>profit(i)>=LOW);
   const f={profit:(x,y)=>profit(y)-profit(x),price:(x,y)=>x.price-y.price,new:(x,y)=>(y.listedAt||0)-(x.listedAt||0),safe:(x,y)=>(rk[x.risk]??3)-(rk[y.risk]??3)||profit(y)-profit(x)}[st.sort];
