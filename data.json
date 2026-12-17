@@ -1,6 +1,6 @@
 {
  "meta": {
-  "updatedAt": 1797497100000,
+  "updatedAt": 1797521329158,
   "note": "Scan of new-with-tags listings from the last 2 weeks, checked against shop prices and live competition"
  },
  "items": [
@@ -435,14 +435,14 @@
    "gender": "men",
    "listedAt": 1797267480000,
    "name": "Nike Tech Windrunner jacket",
-   "note": "Seller has 24 reviews, 100% positive.",
+   "note": "Seller has good reviews. Similar new Tech Windrunners sit unsold on eBay at about £40 for months, so expect a slow sale at around £40–48.",
    "price": 37.45,
-   "resaleHigh": 65,
-   "resaleLow": 55,
+   "resaleHigh": 48,
+   "resaleLow": 40,
    "risk": "low",
    "rrp": 130,
-   "satNote": "248 new on eBay, 162 on Vinted",
-   "saturation": "medium",
+   "satNote": "Many similar new Tech Windrunners on eBay at £37–45, some unsold since June",
+   "saturation": "high",
    "shopName": "Nike (full price)",
    "shopPrice": 129.99,
    "size": "M",
@@ -670,7 +670,30 @@
    "saturation": "medium",
    "satNote": "A fair number of C.P. polos for sale",
    "shopPrice": 105,
-   "shopName": "Sports Direct (other polo)"
+   "shopName": "Sports Direct (other polo)",
+   "status": "sold",
+   "soldAt": 1797521329158
+  },
+  {
+   "id": "11247195014",
+   "name": "New Balance 993 Made in USA, grey",
+   "brand": "New Balance",
+   "cat": "shoes",
+   "gender": "men",
+   "size": "UK 10",
+   "price": 84.7,
+   "rrp": 205,
+   "resaleLow": 115,
+   "resaleHigh": 135,
+   "risk": "medium",
+   "listedAt": 1797518029158,
+   "url": "https://www.vinted.co.uk/items/11247195014",
+   "thumb": "https://images1.vinted.net/t/06_01479_NAkyfRAyq3KHzaRLDxSVRP78/f800/d0327254.webp?s=b570a5f72e5266728d7448ef3bdcc82bf6da77b3",
+   "note": "Classic grey 993, still full price (£205) in shops. Seller has 235 reviews at 94%. No box, so ask for a photo of the inside tongue label and the size label before buying.",
+   "saturation": "low",
+   "satNote": "Only a handful new on eBay UK, at £140–150",
+   "shopPrice": 205,
+   "shopName": "New Balance UK"
   }
  ]
 }
