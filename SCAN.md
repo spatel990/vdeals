@@ -5,27 +5,44 @@ This repo is a static website (GitHub Pages: https://spatel990.github.io/vdeals/
 ## Data format (`data.json`)
 
 ```
-{ "meta":  { "updatedAt": <ms epoch>, "note": "..." },
+{ "meta":  { "updatedAt": <ms epoch>, "note": "...",
+             "salesLog": [ { "id", "name", "price", "soldAt" (ms epoch), "days" (listed to sold) } ] },
   "items": [ { "id": "<vinted id>", "name", "brand", "cat": "clothes"|"shoes",
                "gender": "men"|"women", "size", "price" (total incl. buyer fee, £),
                "rrp", "resaleLow", "resaleHigh", "risk": "low"|"medium"|"high",
+               "code" (style code read from the tag or label, or omitted if not read),
+               "favs" (Vinted favourites at the last check),
+               "ebayLow" (cheapest new Buy It Now price on eBay UK, or omitted),
                "listedAt" (ms epoch), "url" ("https://www.vinted.co.uk/items/<id>"),
                "thumb" ("thumbs/<id>.jpg" or an https://images1.vinted.net/... f800 photo URL),
                "note", "saturation": "low"|"medium"|"high", "satNote",
-               "shopPrice", "shopName", optional "prevPrice", optional "status": "sold" } ] }
+               "shopPrice", "shopName", optional "prevPrice", optional "status": "sold"|"removed", optional "soldAt" } ] }
 ```
 
-The page computes profit = (resaleLow+resaleHigh)/2 − price − £3.50 postage, hides items under £5 profit by default, and shows the top 20.
+The page works out, for each item:
+- **Size adjustment**: resale is cut by 10% for less common sizes (men's shoes UK 7.5 and under or 12 and over; women's shoes UK 4 and under or 8 and over; clothes XS or XXL and up).
+- **Profit** = middle of the (adjusted) resale range − price − £3 delivery to the buyer − £3.50 postage to sell on.
+- **Risk**: shown as at least medium when `code` is missing.
+- **Offer**: about 13% under the seller's own price (price before Vinted's fee).
+- **Demand** from `favs` per week since `listedAt`: Hot 7+, Steady 2–7, Slow under 2. **Likely to sell** comes from demand, or from saturation when demand is unknown.
+- **Best buys**: the top 5 that are not high risk and clear £15 profit. The rest show under **Worth a look**. Items under £5 profit are hidden by default.
+- **Recently sold** lists the last 10 entries of `meta.salesLog`.
 
 ## Steps
 
-1. Use the Claude built-in browser on www.vinted.co.uk (fetch pages from a vinted.co.uk tab; parse with DOMParser). Space requests ~2–3 s apart; if "rate limited" appears, wait 30 s. If a fetch returns "Session refresh", navigate the tab to a Vinted catalog page once, then continue.
-2. **Recheck existing items**: fetch `/items/<id>`. If `"is_closed":true` or the page is gone, set `"status":"sold"`. If the price changed, set `prevPrice` to the old total and `price` to the new total (total = seller price × 1.05 + £0.70). Note some sellers price in AUD; use the GBP total shown in the catalog alt text.
+1. Use the Claude built-in browser on www.vinted.co.uk (fetch pages from a vinted.co.uk tab; parse with DOMParser). Space requests ~2–3 s apart; if "rate limited" (HTTP 429) appears, wait 30 s. If a fetch returns "Session refresh", navigate the tab to a Vinted catalog page once, then continue.
+2. **Recheck existing items**: fetch `/items/<id>`. Record `favs` from `favourite_count`. If `"is_closed":true` or the page is gone, set `"status":"sold"` and `soldAt` to now, and add an entry to `meta.salesLog` (days = soldAt − listedAt). If the price changed, set `prevPrice` to the old total and `price` to the new total (total = seller price × 1.05 + £0.70). Some sellers price in AUD; use the GBP total shown in the catalog alt text.
 3. **Search for new listings**: `/catalog?search_text=<q>&status_ids[]=6&order=newest_first&price_to=<cap>` (status 6 = new with tags). Grid items: `[data-testid="grid-item"]`; img alt = "title, brand, condition, size, X £, TOTAL £". Only keep listings from the last 2 weeks (Vinted item IDs are roughly chronological; also check "Uploaded … ago" on the item page).
-   Brands/models to search: Arc'teryx (Beta, Atom, Gamma), Nike ACG (Smith Summit, Five Towers), Patagonia (Retro-X, Nano Puff, Torrentshell, Synchilla), The North Face (Denali, Mountain Jacket), Salomon (XT-6 Expanse, XT-Whisper, ACS Pro), Rab (Neutrino, Microlight Alpine, Kinetic), Mountain Equipment (Lightline, Fitzroy), Norrøna, Haglöfs, Fjällräven (Keb, Expedition), Montane, Barbour (Bedale, Ashby, Beaufort wax jackets), New Balance made in USA/UK (990, 991, 992, 993), Stone Island, Nike Vomero, adidas Samba/Gazelle, Hoka Mafate Speed.
-4. **Check each candidate** on its item page. First confirm the item is the whole garment or pair: the Vinted category must match (jackets under Outerwear, shoes under Shoes), and the photos must show the full item. Reject accessories and parts (hoods, liners, laces, insoles) even if the title names a jacket model. Then check seller review count and rating, number of photos, description. Reject: sellers with 0 reviews on branded items, stock photos only, batches of identical listings at the same low price, "BNWT but wrong size, original box" Arc'teryx text, "not original"/"replica", Kayano 14 dented-box batches, Nuptse under £60.
-5. **Price it**: find the current RRP and the cheapest new price at a UK shop (brand site, END., Footpatrol, SportsShoes, Next, Sports Direct, Cotswold, Ellis Brigham, Facewest, Mr Porter). Resale estimate must not exceed the cheapest shop price; lower it when many identical new items are for sale (saturation high = hundreds of new listings on eBay/Vinted). Only add items with ≥ £15 profit after postage and risk low or medium (high only for exceptional profit, with a clear note).
-6. Write a short `note` in plain English for a 75-year-old reader: seller reviews, and what to ask the seller before buying if anything.
-7. Set `thumb` to the listing's first `images1.vinted.net/.../f800/...` photo URL.
-8. Keep at most ~40 items in the file (drop sold ones older than 3 days and the lowest-profit extras). Update `meta.updatedAt` to now.
-9. Validate `data.json` parses, then commit and push to `main`.
+   Brands/models to search:
+   - Outdoor: Arc'teryx (Beta, Atom, Gamma), Nike ACG (Smith Summit, Five Towers), Patagonia (Retro-X, Nano Puff, Torrentshell, Synchilla), The North Face (Denali, Mountain Jacket), Rab (Neutrino, Microlight Alpine, Kinetic), Mountain Equipment (Lightline, Fitzroy), Norrøna, Mammut, Houdini.
+   - Shoes: New Balance Made in USA/UK (990, 991, 992, 993), New Balance 1906R, 1000 and 2002R "Protection Pack", Salomon (XT-6 Expanse, ACS Pro), Asics (Gel-1130, GT-2160, Gel-Kayano 14), Nike Vomero, Hoka Mafate Speed.
+   - Clothing: Carhartt WIP (Detroit jacket, Active jacket), Ralph Lauren (knitwear, quarter-zips), Barbour (full wax jackets only: Bedale, Ashby, Beaufort), Stone Island, C.P. Company.
+   - Seasonal, late December to January: UGG (strict photo checks, often faked).
+   - Dropped for low yield: Fjällräven, Montane, Haglöfs, adidas Samba and Gazelle (too many cheap new pairs).
+4. **Check each candidate** on its item page. First confirm the item is the whole garment or pair: the Vinted category must match (jackets under Outerwear, shoes under Shoes), and the photos must show the full item. Reject accessories and parts (hoods, liners, laces, insoles) even if the title names a jacket model. Reject items with printed event, company or charity logos. Then check the seller's reviews and rating, the photos and the description. Reject: "not original"/"replica", batches of identical listings at the same low price, "BNWT but wrong size, original box" Arc'teryx text, Kayano 14 dented-box batches, Nuptse under £60, generic hang tags that do not name the model (for example "Arc'teryx trousers").
+5. **Read the style code** from the tag, box label or inside label photo (or the description) and set `code`. Check it matches the listing: model, colour, men's, women's or kids' (a "Y" size or GS code means kids'), and size. Price the item only from the code. If no code can be read, leave `code` out; the page then shows at least medium risk, and the resale estimate should be cautious.
+6. **Price it**: find the current RRP and the cheapest new price at a UK shop (brand site, END., Footpatrol, SportsShoes, Next, Sports Direct, Cotswold, Ellis Brigham, Facewest, Mr Porter). Search eBay UK for new, Buy It Now, UK-located listings of the same code (`/sch/i.html?_nkw=<code or model>&LH_ItemCondition=1000&LH_PrefLoc=1&LH_BIN=1&_sop=15`; ignore auctions and "results matching fewer words") and set `ebayLow`. **Resale high must not exceed the cheaper of the shop price and `ebayLow`.** Lower it further when many identical new items are for sale (saturation high). Only add items with ≥ £15 profit after both postage costs and the size adjustment, and risk low or medium (high only for exceptional profit, with a clear note).
+7. Write a short `note` in plain English for a 75-year-old reader: seller reviews, and what to ask the seller before buying if anything.
+8. Set `thumb` to the listing's first `images1.vinted.net/.../f800/...` photo URL.
+9. Keep at most ~40 items in the file (drop sold ones older than 3 days and the lowest-profit extras; their sales stay in `meta.salesLog`). Update `meta.updatedAt` to now.
+10. Validate `data.json` parses, then commit and push to `main`.

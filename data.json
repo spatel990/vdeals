@@ -1,7 +1,79 @@
 {
  "meta": {
-  "updatedAt": 1797596780949,
-  "note": "Scan of new-with-tags listings from the last 2 weeks, checked against shop prices and live competition"
+  "updatedAt": 1797606000000,
+  "note": "Scan of new-with-tags listings from the last 2 weeks, checked against shop prices and live competition",
+  "salesLog": [
+   {
+    "id": "11186540802",
+    "name": "Arc'teryx Beta Gore-Tex trousers",
+    "price": 105.7,
+    "soldAt": 1797409500000,
+    "days": 2.9
+   },
+   {
+    "id": "11188978389",
+    "name": "Nike ACG jacket, green and black",
+    "price": 53.2,
+    "soldAt": 1797409500000,
+    "days": 2.9
+   },
+   {
+    "id": "11196079875",
+    "name": "Nike ACG Five Towers UV jacket",
+    "price": 53.2,
+    "soldAt": 1797596780949,
+    "days": 5.1
+   },
+   {
+    "id": "11209459653",
+    "name": "Nike ACG Smith Summit jacket",
+    "price": 58.45,
+    "soldAt": 1797409500000,
+    "days": 1.9
+   },
+   {
+    "id": "11217208688",
+    "name": "Nike Vomero 5, grey",
+    "price": 42.7,
+    "soldAt": 1797409500000,
+    "days": 1.5
+   },
+   {
+    "id": "11217749764",
+    "name": "Patagonia Classic Retro-X fleece vest",
+    "price": 52.15,
+    "soldAt": 1797409500000,
+    "days": 1.5
+   },
+   {
+    "id": "11218502815",
+    "name": "Salomon XT-6, White Icy Morn (not Gore-Tex)",
+    "price": 74.2,
+    "soldAt": 1797409500000,
+    "days": 1.5
+   },
+   {
+    "id": "11237290644",
+    "name": "Rab Firewall Guide waterproof trousers, black (women's)",
+    "price": 74.2,
+    "soldAt": 1797497100000,
+    "days": 0.7
+   },
+   {
+    "id": "11232725666",
+    "name": "C.P. Company mercerised cotton polo shirt, white",
+    "price": 42.7,
+    "soldAt": 1797521329158,
+    "days": 1.4
+   },
+   {
+    "id": "11247195014",
+    "name": "New Balance 993 Made in USA, grey",
+    "price": 84.7,
+    "soldAt": 1797596780949,
+    "days": 0.9
+   }
+  ]
  },
  "items": [
   {
@@ -12,7 +84,7 @@
    "name": "New Balance 990v6 Made in USA, black (women's)",
    "note": "Only 5 photos. Ask for a photo of the box label and the tongue label before buying.",
    "price": 74.2,
-   "resaleHigh": 100,
+   "resaleHigh": 95,
    "resaleLow": 90,
    "risk": "medium",
    "rrp": 220,
@@ -23,7 +95,10 @@
    "size": "UK 6",
    "thumb": "thumbs/11068278571.jpg",
    "url": "https://www.vinted.co.uk/items/11068278571",
-   "id": "11068278571"
+   "id": "11068278571",
+   "favs": 5,
+   "ebayLow": 94.99,
+   "code": "W990BK6"
   },
   {
    "brand": "New Balance",
@@ -33,8 +108,8 @@
    "name": "New Balance 9060",
    "note": "No box, which lowers the resale price.",
    "price": 63.7,
-   "resaleHigh": 70,
-   "resaleLow": 60,
+   "resaleHigh": 42,
+   "resaleLow": 34,
    "risk": "low",
    "rrp": 160,
    "satNote": "753 new on eBay, 214 on Vinted",
@@ -44,7 +119,9 @@
    "size": "UK 4.5",
    "thumb": "thumbs/11073719257.jpg",
    "url": "https://www.vinted.co.uk/items/11073719257",
-   "id": "11073719257"
+   "id": "11073719257",
+   "favs": 52,
+   "ebayLow": 42.3
   },
   {
    "brand": "Salomon",
@@ -65,7 +142,10 @@
    "size": "UK 5.5",
    "thumb": "thumbs/11160373071.jpg",
    "url": "https://www.vinted.co.uk/items/11160373071",
-   "id": "11160373071"
+   "id": "11160373071",
+   "favs": 30,
+   "ebayLow": 104.7,
+   "code": "L47574500"
   },
   {
    "brand": "Arc'teryx",
@@ -86,7 +166,9 @@
    "size": "UK 12",
    "thumb": "thumbs/11168288152.jpg",
    "url": "https://www.vinted.co.uk/items/11168288152",
-   "id": "11168288152"
+   "id": "11168288152",
+   "favs": 24,
+   "ebayLow": 94.3
   },
   {
    "brand": "Nike",
@@ -96,8 +178,8 @@
    "name": "Nike Zoom Vomero 5",
    "note": "New in box. Seller has 34 reviews, 100% positive.",
    "price": 46.04,
-   "resaleHigh": 70,
-   "resaleLow": 60,
+   "resaleHigh": 40,
+   "resaleLow": 32,
    "risk": "low",
    "rrp": 145,
    "satNote": "3,000+ new on eBay, 738 on Vinted",
@@ -107,28 +189,33 @@
    "size": "UK 6",
    "thumb": "thumbs/11172395631.jpg",
    "url": "https://www.vinted.co.uk/items/11172395631",
-   "id": "11172395631"
+   "id": "11172395631",
+   "favs": 14,
+   "ebayLow": 39.99
   },
   {
    "brand": "The North Face",
    "cat": "clothes",
    "gender": "women",
    "listedAt": 1797073080000,
-   "name": "The North Face Denali fleece, pink",
+   "name": "The North Face Denali cropped fleece, pink and black (women's)",
    "note": "Seller is brand new with no reviews yet.",
    "price": 46.56,
-   "resaleHigh": 80,
-   "resaleLow": 65,
+   "resaleHigh": 52,
+   "resaleLow": 45,
    "risk": "medium",
    "rrp": 180,
-   "satNote": "38 new on Vinted",
+   "satNote": "New on eBay UK from £52",
    "saturation": "medium",
    "shopName": "The North Face",
    "shopPrice": 144,
    "size": "M (UK 10–12)",
    "thumb": "thumbs/11181588382.jpg",
    "url": "https://www.vinted.co.uk/items/11181588382",
-   "id": "11181588382"
+   "id": "11181588382",
+   "favs": 12,
+   "ebayLow": 52.0,
+   "code": "NF0A7WXY OF6"
   },
   {
    "brand": "Stone Island",
@@ -138,8 +225,8 @@
    "name": "Stone Island button-up jumper",
    "note": "Often faked. Ask for photos of the badge and the inside labels.",
    "price": 84.69,
-   "resaleHigh": 135,
-   "resaleLow": 110,
+   "resaleHigh": 48,
+   "resaleLow": 40,
    "risk": "high",
    "rrp": 229,
    "satNote": "19 new on Vinted",
@@ -149,7 +236,9 @@
    "size": "M",
    "thumb": "thumbs/11185980457.jpg",
    "url": "https://www.vinted.co.uk/items/11185980457",
-   "id": "11185980457"
+   "id": "11185980457",
+   "favs": 6,
+   "ebayLow": 47.5
   },
   {
    "brand": "Arc'teryx",
@@ -226,8 +315,8 @@
    "name": "Patagonia Nano Puff jacket, blue",
    "note": "Seller has 128 reviews, 100% positive. XS sells a little slower.",
    "price": 56.35,
-   "resaleHigh": 95,
-   "resaleLow": 80,
+   "resaleHigh": 69,
+   "resaleLow": 61,
    "risk": "low",
    "rrp": 170,
    "satNote": "Only a few new on Vinted",
@@ -238,7 +327,9 @@
    "thumb": "thumbs/11197307345.jpg",
    "url": "https://www.vinted.co.uk/items/11197307345",
    "id": "11197307345",
-   "prevPrice": 59.5
+   "prevPrice": 59.5,
+   "favs": 4,
+   "ebayLow": 69.34
   },
   {
    "brand": "New Balance",
@@ -259,28 +350,34 @@
    "size": "UK 7.5",
    "thumb": "thumbs/11199340837.jpg",
    "url": "https://www.vinted.co.uk/items/11199340837",
-   "id": "11199340837"
+   "id": "11199340837",
+   "favs": 1,
+   "ebayLow": 135.9,
+   "code": "U990BT6"
   },
   {
    "brand": "Nike",
    "cat": "shoes",
    "gender": "women",
    "listedAt": 1797245880000,
-   "name": "Nike Vomero 18, women's",
-   "note": "Seller has only 7 reviews.",
+   "name": "Nike Vomero 18, kids' (GS) pink",
+   "note": "The label shows this is the kids' (GS) version in UK 5, not a women's UK 5.5 as the listing says. Kids' versions resell for less.",
    "price": 47.95,
-   "resaleHigh": 75,
-   "resaleLow": 65,
+   "resaleHigh": 52,
+   "resaleLow": 42,
    "risk": "medium",
    "rrp": 135,
-   "satNote": "1,200+ new on eBay, 476 on Vinted",
+   "satNote": "Dozens new on eBay UK from £63",
    "saturation": "high",
    "shopName": "Nike (30% off)",
    "shopPrice": 94.49,
-   "size": "UK 5.5",
+   "size": "UK 5",
    "thumb": "thumbs/11200236945.jpg",
    "url": "https://www.vinted.co.uk/items/11200236945",
-   "id": "11200236945"
+   "id": "11200236945",
+   "favs": 8,
+   "ebayLow": 63.09,
+   "code": "HQ2157-60x"
   },
   {
    "brand": "Nike",
@@ -290,8 +387,8 @@
    "name": "Nike ACG Smith Summit jacket",
    "note": "Seller has 132 reviews, 98% positive. Small sizes sell a little slower.",
    "price": 63.7,
-   "resaleHigh": 95,
-   "resaleLow": 80,
+   "resaleHigh": 58,
+   "resaleLow": 50,
    "risk": "low",
    "rrp": 185,
    "satNote": "37 new on eBay, 22 on Vinted",
@@ -301,7 +398,9 @@
    "size": "S",
    "thumb": "thumbs/11200793155.jpg",
    "url": "https://www.vinted.co.uk/items/11200793155",
-   "id": "11200793155"
+   "id": "11200793155",
+   "favs": 21,
+   "ebayLow": 57.9
   },
   {
    "brand": "Nike",
@@ -311,8 +410,8 @@
    "name": "Nike Vomero 18, black and crimson",
    "note": "18 photos. Seller has 23 reviews, 100% positive.",
    "price": 72.1,
-   "resaleHigh": 70,
-   "resaleLow": 60,
+   "resaleHigh": 58,
+   "resaleLow": 50,
    "risk": "low",
    "rrp": 135,
    "satNote": "1,200+ new on eBay, 476 on Vinted",
@@ -322,7 +421,10 @@
    "size": "UK 10",
    "thumb": "thumbs/11203651510.jpg",
    "url": "https://www.vinted.co.uk/items/11203651510",
-   "id": "11203651510"
+   "id": "11203651510",
+   "favs": 9,
+   "ebayLow": 57.9,
+   "code": "HM6803-016"
   },
   {
    "brand": "Nike",
@@ -355,8 +457,8 @@
    "name": "New Balance 2002R",
    "note": "Only 4 photos and the colour is not stated.",
    "price": 53.2,
-   "resaleHigh": 70,
-   "resaleLow": 60,
+   "resaleHigh": 40,
+   "resaleLow": 32,
    "risk": "medium",
    "rrp": 130,
    "satNote": "936 new on eBay, 342 on Vinted",
@@ -366,7 +468,9 @@
    "size": "UK 8",
    "thumb": "thumbs/11210732395.jpg",
    "url": "https://www.vinted.co.uk/items/11210732395",
-   "id": "11210732395"
+   "id": "11210732395",
+   "favs": 5,
+   "ebayLow": 39.99
   },
   {
    "brand": "adidas",
@@ -376,8 +480,8 @@
    "name": "adidas Samba OG",
    "note": "Sambas are often faked. Check the code on the tongue label.",
    "price": 47.95,
-   "resaleHigh": 55,
-   "resaleLow": 45,
+   "resaleHigh": 26,
+   "resaleLow": 18,
    "risk": "medium",
    "rrp": 95,
    "satNote": "2,900+ new on eBay, 713 on Vinted",
@@ -387,7 +491,9 @@
    "size": "UK 6",
    "thumb": "thumbs/11210755016.jpg",
    "url": "https://www.vinted.co.uk/items/11210755016",
-   "id": "11210755016"
+   "id": "11210755016",
+   "favs": 15,
+   "ebayLow": 26.18
   },
   {
    "brand": "adidas",
@@ -397,8 +503,8 @@
    "name": "adidas Gazelle Bold, pale pink",
    "note": "Seller has 238 reviews, 100% positive.",
    "price": 42.7,
-   "resaleHigh": 45,
-   "resaleLow": 38,
+   "resaleHigh": 27,
+   "resaleLow": 19,
    "risk": "low",
    "rrp": 95,
    "satNote": "398 new on eBay, 614 on Vinted",
@@ -408,7 +514,9 @@
    "size": "UK 6",
    "thumb": "thumbs/11211871155.jpg",
    "url": "https://www.vinted.co.uk/items/11211871155",
-   "id": "11211871155"
+   "id": "11211871155",
+   "favs": 7,
+   "ebayLow": 26.7
   },
   {
    "brand": "Nike",
@@ -430,7 +538,9 @@
    "thumb": "thumbs/11215319574.jpg",
    "url": "https://www.vinted.co.uk/items/11215319574",
    "id": "11215319574",
-   "prevPrice": 37.45
+   "prevPrice": 37.45,
+   "favs": 11,
+   "code": "IF1345-328"
   },
   {
    "brand": "Arc'teryx",
@@ -475,7 +585,10 @@
    "size": "S",
    "thumb": "thumbs/11215543840.jpg",
    "url": "https://www.vinted.co.uk/items/11215543840",
-   "id": "11215543840"
+   "id": "11215543840",
+   "favs": 23,
+   "ebayLow": 99.5,
+   "code": "QDB-18-BL-S"
   },
   {
    "brand": "Nike",
@@ -485,8 +598,8 @@
    "name": "Nike ACG Smith Summit jacket, sea glass",
    "note": "Seller has 4,053 reviews, 100% positive.",
    "price": 58.45,
-   "resaleHigh": 100,
-   "resaleLow": 85,
+   "resaleHigh": 68,
+   "resaleLow": 60,
    "risk": "low",
    "rrp": 185,
    "satNote": "37 new on eBay, 22 on Vinted",
@@ -496,7 +609,9 @@
    "size": "XL",
    "thumb": "thumbs/11216400181.jpg",
    "url": "https://www.vinted.co.uk/items/11216400181",
-   "id": "11216400181"
+   "id": "11216400181",
+   "favs": 30,
+   "ebayLow": 68.29
   },
   {
    "brand": "Nike",
@@ -576,17 +691,19 @@
    "size": "XXL",
    "price": 42.7,
    "rrp": 150,
-   "resaleLow": 60,
-   "resaleHigh": 70,
+   "resaleLow": 35,
+   "resaleHigh": 45,
    "risk": "low",
    "listedAt": 1797236700000,
    "url": "https://www.vinted.co.uk/items/11205169917",
    "thumb": "https://images1.vinted.net/t/01_0257a_hBG1pkXfNoqPLoCh2xuts8mB/f800/505907fa.webp?s=e857a1693513c4f0d213253cc9a4f4dea30a372f",
-   "note": "Seller has 268 reviews, 100% positive, 14 photos. XXL sells a little slower.",
+   "note": "Has printed charity event logos (Big Change, Strive) on the chest and sleeve, which puts most buyers off. Resale is much lower than a plain one.",
    "saturation": "low",
    "satNote": "Few new on Vinted",
    "shopPrice": 90,
-   "shopName": "Montane (40% off)"
+   "shopName": "Montane (40% off)",
+   "favs": 3,
+   "ebayLow": 104.99
   },
   {
    "id": "11237290644",
@@ -620,17 +737,20 @@
    "size": "M",
    "price": 42.7,
    "rrp": 180,
-   "resaleLow": 65,
-   "resaleHigh": 75,
+   "resaleLow": 57,
+   "resaleHigh": 65,
    "risk": "medium",
    "listedAt": 1797402900000,
    "url": "https://www.vinted.co.uk/items/11232748728",
    "thumb": "https://images1.vinted.net/t/05_025d1_D5MEGnxo8mQgZViZdf5yWnQg/f800/1f75bf75.webp?s=dcdd51ce08ddd45d51b3ae2d970c272572dbb7e4",
-   "note": "Seller has 195 reviews, 100% positive, 15 photos. It has a Certilogo code you can check on certilogo.com before buying.",
+   "note": "Seller has good reviews. Comes with a Certilogo authenticity card you can scan to check it.",
    "saturation": "medium",
    "satNote": "A fair number of C.P. polos for sale",
    "shopPrice": 105,
-   "shopName": "Sports Direct (other polo)"
+   "shopName": "Sports Direct (other polo)",
+   "favs": 20,
+   "ebayLow": 64.9,
+   "code": "CMPL041A-006130G"
   },
   {
    "id": "11232725666",
@@ -697,7 +817,9 @@
    "saturation": "low",
    "satNote": "Few new in the UK; StockX sales average about £96",
    "shopPrice": 200,
-   "shopName": "New Balance (2024 release, now mostly sold out)"
+   "shopName": "New Balance (2024 release, now mostly sold out)",
+   "favs": 1,
+   "code": "U990PP6"
   }
  ]
 }

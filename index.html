@@ -77,6 +77,18 @@ main{padding-block:8px 48px}
 .low .dot,.dot.low{background:var(--sage)}.medium .dot,.dot.medium{background:var(--ochre)}.high .dot,.dot.high{background:var(--brick)}
 .note{margin:20px 0 0;font:italic 400 19px/1.5 var(--serif);color:#cfc6b6;max-width:60ch}
 .empty{padding:48px 0;color:var(--stone);font-size:19px}
+main h2{font:500 clamp(30px,4vw,38px)/1.1 var(--serif);margin:44px 0 0;letter-spacing:-.01em}
+.best h2{color:var(--ember)}
+.lede{color:var(--stone);font-size:16px;margin:8px 0 0}
+.best .list{border-bottom:2px solid var(--ember)}
+.resthead{margin-top:56px}
+.trade small.sub{color:var(--stone);font-size:15px}
+.soldbox{margin-top:56px}
+.soldbox ul{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--flint)}
+.soldbox li{display:grid;grid-template-columns:minmax(0,1fr) 90px 200px;gap:16px;padding:12px 0;border-bottom:1px solid var(--flint);font-size:17px}
+.soldbox li span:nth-child(2){text-align:right}
+.soldbox li span:last-child{color:var(--stone)}
+@media(max-width:760px){.soldbox li{grid-template-columns:minmax(0,1fr) 70px;}.soldbox li span:last-child{grid-column:1/-1}}
 @media(max-width:760px){.card{grid-template-columns:120px minmax(0,1fr);gap:20px}.pic{width:120px}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.gain{text-align:left}}
 
 /* Help */
@@ -127,7 +139,18 @@ main{padding-block:8px 48px}
 
 <main class="wrap">
   <p id="count" aria-live="polite"></p>
+  <section id="bestbox" class="best" hidden>
+    <h2>Best buys</h2>
+    <p class="lede">The strongest picks right now: at least £15 profit and not high risk.</p>
+    <ol class="list" id="best"></ol>
+  </section>
+  <h2 id="resthead" class="resthead" hidden>Worth a look</h2>
   <ol class="list" id="list"></ol>
+  <section id="soldbox" class="soldbox" hidden>
+    <h2>Recently sold</h2>
+    <p class="lede">Items from this list that other buyers snapped up, and how quickly.</p>
+    <ul id="sold"></ul>
+  </section>
 </main>
 
 <section class="help">
@@ -135,9 +158,13 @@ main{padding-block:8px 48px}
     <details>
       <summary>How to read this list</summary>
       <ul>
+        <li><b>Best buys</b> are the top five picks: at least £15 profit and not high risk. <b>Worth a look</b> are the rest.</li>
         <li><b>You pay</b> is the Vinted price, including Vinted's buyer fee but not postage.</li>
-        <li><b>Sells for</b> is what it is likely to sell for new. It is checked against eBay and Vinted, and never set above the cheapest new price in shops, because buyers would just buy it there. It is a guide, not a promise.</li>
-        <li>The big orange number is the <b>profit after postage</b>: the middle selling price, minus what you pay, minus about £3.50 to post it on.</li>
+        <li><b>Sells for</b> is what it is likely to sell for new. It is never set above the cheapest new price in shops or on eBay, because buyers would just buy it there. Less common sizes have it cut by 10%. It is a guide, not a promise.</li>
+        <li><b>Offer</b> is a sensible first offer, about 13% under the seller's price. Many sellers accept, or reply with a price in between.</li>
+        <li>The big orange number is the <b>profit after all postage</b>: the middle selling price, minus what you pay, minus about £3 for delivery to you and about £3.50 to post it on.</li>
+        <li><b>Demand</b> is how fast buyers are saving the listing as a favourite. Hot is 7 or more a week, Steady is 2 to 7, Slow is fewer. <b>Likely to sell</b> is a rough guide to how long it may take to sell on.</li>
+        <li><b>Style code</b> is the product code read from the tag or label, which confirms exactly which model and colour it is. Until it has been checked, the risk is shown as at least medium.</li>
         <li><b>Risk</b>: <span class="low"><span class="dot"></span>Low</span> trusted seller and rarely faked. <span class="medium"><span class="dot"></span>Medium</span> check the label photos first. <span class="high"><span class="dot"></span>High</span> often faked; only buy with clear tag photos.</li>
         <li><b>Competition</b>: Quiet means few others are selling it new. Busy means lots of identical items for sale, so it may sell for less or take longer.</li>
         <li><b>New today</b> means it was listed in the last 24 hours. <b>Price dropped</b> means the seller lowered the price since the last check.</li>
@@ -160,47 +187,83 @@ const rk={low:0,medium:1,high:2};
 try{const s=JSON.parse(localStorage.getItem('vdf')||'{}');Object.assign(st,{cat:s.cat||'all',gender:s.gender||'all',sort:s.sort||'profit',hidehigh:!!s.hidehigh,hidelow:s.hidelow!==false})}catch(e){}
 function save(){try{localStorage.setItem('vdf',JSON.stringify({cat:st.cat,gender:st.gender,sort:st.sort,hidehigh:st.hidehigh,hidelow:st.hidelow}))}catch(e){}}
 function syncControls(){document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',String(st[b.dataset.f]===b.dataset.v)));$('#sort').value=st.sort;$('#hidehigh').checked=st.hidehigh;$('#hidelow').checked=st.hidelow}
-const POST=3.5,LOW=5;
+const POST=3.5,INBOUND=3,LOW=5,BEST=5;
 const SAT={low:['Quiet','Few others selling it new'],medium:['Some','A fair number of others selling it'],high:['Busy','Lots of others selling it new']};
 const isNew=i=>i.listedAt&&Date.now()-i.listedAt<86400000;
 const drop=i=>(typeof i.prevPrice==='number'&&i.prevPrice>i.price)?i.prevPrice-i.price:0;
-function profit(i){return (i.resaleLow+i.resaleHigh)/2-i.price-POST}
+// Less common sizes sell slower and for less, so their resale is cut by 10%.
+function oddSize(i){
+  const s=String(i.size||'').toUpperCase();
+  if(i.cat==='shoes'){const n=parseFloat((s.match(/(\d+(?:\.\d)?)/)||[])[1]);if(isNaN(n))return false;return i.gender==='women'?(n<=4||n>=8):(n<=7.5||n>=12)}
+  return /^(XXS|XS|XXL|XXXL|2XL|3XL|4XL)\b/.test(s);
+}
+function resale(i){const f=oddSize(i)?0.9:1;return [Math.round(i.resaleLow*f),Math.round(i.resaleHigh*f)]}
+function profit(i){const [lo,hi]=resale(i);return (lo+hi)/2-i.price-INBOUND-POST}
+// Risk can only be low once the style code has been read from the tag or label.
+function risk(i){return (!i.code&&i.risk==='low')?'medium':(i.risk||'medium')}
+// Suggested offer: about 13% under the seller's own price (the price before Vinted's buyer fee).
+function offer(i){const sp=(i.price-0.7)/1.05;const o=Math.max(1,Math.round(sp*0.87));return [o,o*1.05+0.7]}
+// Demand: how fast the listing is collecting favourites.
+function demand(i){if(typeof i.favs!=='number'||!i.listedAt)return null;const wk=Math.max(1,(Date.now()-i.listedAt)/86400000)/7;const r=i.favs/Math.max(wk,1/7);return r>=7?['Hot',r]:r>=2?['Steady',r]:['Slow',r]}
+function sellTime(i){const steps=['Within a week','1–3 weeks','2–4 weeks','1–2 months'];const dm=demand(i);let k=dm?{Hot:0,Steady:1,Slow:2}[dm[0]]:({low:1,medium:2,high:3}[i.saturation]??2);if(dm&&i.saturation==='high')k++;return steps[Math.min(k,3)]}
 function render(){
   let a=st.items.filter(i=>!i.status&&(st.cat==='all'||i.cat===st.cat)&&(st.gender==='all'||i.gender===st.gender)&&!(st.hidehigh&&i.risk==='high'));
   const lowN=a.filter(i=>profit(i)<LOW).length;
   if(st.hidelow)a=a.filter(i=>profit(i)>=LOW);
-  const f={profit:(x,y)=>profit(y)-profit(x),price:(x,y)=>x.price-y.price,new:(x,y)=>(y.listedAt||0)-(x.listedAt||0),safe:(x,y)=>(rk[x.risk]??3)-(rk[y.risk]??3)||profit(y)-profit(x)}[st.sort];
+  const f={profit:(x,y)=>profit(y)-profit(x),price:(x,y)=>x.price-y.price,new:(x,y)=>(y.listedAt||0)-(x.listedAt||0),safe:(x,y)=>(rk[risk(x)]??3)-(rk[risk(y)]??3)||profit(y)-profit(x)}[st.sort];
   a=a.sort(f).slice(0,20);
-  const list=$('#list');
-  if(!st.items.length){$('#count').textContent='';list.innerHTML='<li class="empty">No deals saved yet. They appear here after the next scan.</li>';return}
+  const list=$('#list'),bestList=$('#best'),bestBox=$('#bestbox'),restHead=$('#resthead');
+  renderSold();
+  if(!st.items.length){$('#count').textContent='';bestBox.hidden=true;restHead.hidden=true;list.innerHTML='<li class="empty">No deals saved yet. They appear here after the next scan.</li>';return}
   $('#count').textContent=(a.length?('Showing '+a.length+(a.length==1?' deal':' deals')):'')+(st.hidelow&&lowN?', with '+lowN+' small-profit '+(lowN==1?'item':'items')+' hidden':'');
-  if(!a.length){list.innerHTML='<li class="empty">Nothing matches these filters. Choose <b>Everything</b> and <b>Everyone</b>, or untick the boxes above.</li>';return}
-  list.innerHTML=a.map((i,n)=>{
+  if(!a.length){bestBox.hidden=true;restHead.hidden=true;list.innerHTML='<li class="empty">Nothing matches these filters. Choose <b>Everything</b> and <b>Everyone</b>, or untick the boxes above.</li>';return}
+  // Best buys: the strongest picks that are not high risk and clear £15 profit, taken from the top of the current order.
+  const best=a.filter(i=>risk(i)!=='high'&&profit(i)>=15).slice(0,BEST);
+  const rest=a.filter(i=>!best.includes(i));
+  bestBox.hidden=!best.length;restHead.hidden=!(best.length&&rest.length);
+  bestList.innerHTML=best.map((i,n)=>card(i,n)).join('');
+  list.innerHTML=rest.map((i,n)=>card(i,n+best.length)).join('');
+  document.querySelectorAll('img.pic').forEach(im=>im.addEventListener('error',()=>{const d=document.createElement('div');d.className='pic nopic';d.textContent='Photo on Vinted';im.replaceWith(d)},{once:true}));
+}
+function card(i,n){
     const url=/^https:\/\/www\.vinted\.co\.uk\//.test(i.url||'')?i.url:'#';
     const okThumb=/^thumbs\/\d+\.jpg$/.test(i.thumb||'')||/^https:\/\/images1\.vinted\.net\/[^"'<>\s]+$/.test(i.thumb||'');
     const img=okThumb?'<img class="pic" alt="" loading="lazy" referrerpolicy="no-referrer" src="'+esc(i.thumb)+'">':'<div class="pic nopic">Photo on Vinted</div>';
     const p=profit(i);
     const d=drop(i);
+    const odd=oddSize(i);
+    const [lo,hi]=resale(i);
+    const [ofr,ofrPay]=offer(i);
+    const dm=demand(i);
+    const rv=risk(i);
     const tags=(isNew(i)?'<span class="tag new">New today</span>':'')+(d?'<span class="tag drop">Price dropped '+gbp(d)+'</span>':'')+(p<LOW?'<span class="tag low">Small profit</span>':'');
-    const risk=(i.risk||'').replace(/^./,c=>c.toUpperCase());
+    const riskLabel=rv.replace(/^./,c=>c.toUpperCase());
     const sat=i.saturation&&SAT[i.saturation]?SAT[i.saturation]:null;
+    const cheapest=[typeof i.shopPrice==='number'?gbp(i.shopPrice)+' in shops':'',typeof i.ebayLow==='number'?gbp(i.ebayLow)+' on eBay':''].filter(Boolean);
     return '<li class="card">'+img+'<div>'+
     '<div class="meta"><span class="rank">'+(n+1)+'</span>'+(String(i.name||'').toLowerCase().startsWith(String(i.brand||'').toLowerCase())?'':'<span>'+esc(i.brand)+'</span>')+tags+'</div>'+
     '<a class="name" href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(i.name)+'</a>'+
     '<div class="ledger"><div class="trade">'+
       '<div><span>You pay</span>'+gbp(i.price)+(d?'<s>'+gbp(i.prevPrice)+'</s>':'')+'</div>'+
-      '<div><span>Sells for</span>about '+gbp(i.resaleLow)+'–'+gbp(i.resaleHigh)+'</div>'+
-    '</div><div class="gain"><b'+(p<0?' class="neg"':'')+'>'+(p>=0?'+':'−')+gbp(Math.abs(Math.round(p)))+'</b><small>profit after postage</small></div></div>'+
+      '<div><span>Sells for</span>about '+gbp(lo)+'–'+gbp(hi)+'</div>'+
+      '<div><span>Offer</span>£'+ofr+'<small class="sub"> (you’d pay '+gbp(Math.round(ofrPay*100)/100)+')</small></div>'+
+    '</div><div class="gain"><b'+(p<0?' class="neg"':'')+'>'+(p>=0?'+':'−')+gbp(Math.abs(Math.round(p)))+'</b><small>profit after all postage</small></div></div>'+
     '<dl class="facts">'+
-    '<div><dt>Risk</dt><dd class="'+esc(i.risk)+'"><span class="dot"></span>'+esc(risk)+'</dd></div>'+
-    '<div><dt>Size</dt><dd>'+esc(i.size)+'<small>'+(i.gender==='women'?'Women':'Men')+'’s '+(i.cat==='shoes'?'shoes':'clothing')+'</small></dd></div>'+
+    '<div><dt>Risk</dt><dd class="'+esc(rv)+'"><span class="dot"></span>'+esc(riskLabel)+'</dd></div>'+
+    '<div><dt>Size</dt><dd>'+esc(i.size)+'<small>'+(i.gender==='women'?'Women':'Men')+'’s '+(i.cat==='shoes'?'shoes':'clothing')+(odd?' · less common size, resale cut 10%':'')+'</small></dd></div>'+
     '<div><dt>Listed</dt><dd>'+esc(ago(i.listedAt))+'</dd></div>'+
-    '<div><dt>Original price</dt><dd>'+(i.rrp?gbp(i.rrp):'Unknown')+'</dd></div>'+
-    (typeof i.shopPrice==='number'?'<div><dt>Cheapest new in shops</dt><dd>'+gbp(i.shopPrice)+'<small>'+esc(i.shopName||'')+'</small></dd></div>':'')+
+    '<div><dt>Demand</dt><dd>'+(dm?dm[0]:'Not measured')+'<small>'+(dm?(typeof i.favs==='number'?i.favs+(i.favs==1?' favourite':' favourites')+' so far':''):'')+'</small></dd></div>'+
+    '<div><dt>Likely to sell</dt><dd>'+sellTime(i)+'</dd></div>'+
     (sat?'<div><dt>Competition</dt><dd>'+sat[0]+'<small>'+esc(i.satNote||sat[1])+'</small></dd></div>':'')+
+    '<div><dt>Original price</dt><dd>'+(i.rrp?gbp(i.rrp):'Unknown')+'</dd></div>'+
+    (cheapest.length?'<div><dt>Cheapest new</dt><dd>'+cheapest[0]+(cheapest[1]?'<small>'+cheapest[1]+'</small>':'')+'</dd></div>':'')+
+    '<div><dt>Style code</dt><dd>'+(i.code?esc(i.code):'Not checked yet')+'<small>'+(i.code?'Read from the tag or label':'So risk is at least medium')+'</small></dd></div>'+
     '</dl>'+(i.note?'<p class="note">'+esc(i.note)+'</p>':'')+'</div></li>'
-}).join('');
-  list.querySelectorAll('img.pic').forEach(im=>im.addEventListener('error',()=>{const d=document.createElement('div');d.className='pic nopic';d.textContent='Photo on Vinted';im.replaceWith(d)},{once:true}));
+}
+function renderSold(){
+  const log=(st.meta&&Array.isArray(st.meta.salesLog)?st.meta.salesLog:[]).slice().sort((x,y)=>(y.soldAt||0)-(x.soldAt||0)).slice(0,10);
+  const box=$('#soldbox');box.hidden=!log.length;if(!log.length)return;
+  $('#sold').innerHTML=log.map(s=>{const d=Math.max(1,Math.round(s.days));return '<li><span>'+esc(s.name)+'</span><span>'+gbp(s.price)+'</span><span>'+(s.days<1.5?'Sold within a day':'Sold within about '+d+' days')+'</span></li>'}).join('');
 }
 function setUpdated(){const u=$('#updated');if(st.meta&&st.meta.updatedAt)u.textContent='Last checked '+when(st.meta.updatedAt);else if(st.items.length)u.textContent='Latest list loaded';}
 
