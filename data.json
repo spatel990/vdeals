@@ -1,6 +1,6 @@
 {
  "meta": {
-  "updatedAt": 1797521329158,
+  "updatedAt": 1797596780949,
   "note": "Scan of new-with-tags listings from the last 2 weeks, checked against shop prices and live competition"
  },
  "items": [
@@ -235,7 +235,9 @@
    "size": "M",
    "thumb": "thumbs/11196079875.jpg",
    "url": "https://www.vinted.co.uk/items/11196079875",
-   "id": "11196079875"
+   "id": "11196079875",
+   "status": "sold",
+   "soldAt": 1797596780949
   },
   {
    "brand": "Patagonia",
@@ -436,7 +438,7 @@
    "listedAt": 1797267480000,
    "name": "Nike Tech Windrunner jacket",
    "note": "Seller has good reviews. Similar new Tech Windrunners sit unsold on eBay at about £40 for months, so expect a slow sale at around £40–48.",
-   "price": 37.45,
+   "price": 32.2,
    "resaleHigh": 48,
    "resaleLow": 40,
    "risk": "low",
@@ -449,7 +451,7 @@
    "thumb": "thumbs/11215319574.jpg",
    "url": "https://www.vinted.co.uk/items/11215319574",
    "id": "11215319574",
-   "prevPrice": 42.7
+   "prevPrice": 37.45
   },
   {
    "brand": "Arc'teryx",
@@ -693,7 +695,51 @@
    "saturation": "low",
    "satNote": "Only a handful new on eBay UK, at £140–150",
    "shopPrice": 205,
+   "shopName": "New Balance UK",
+   "status": "sold",
+   "soldAt": 1797596780949
+  },
+  {
+   "id": "11247792733",
+   "name": "New Balance 990v6 Made in USA, Vintage Indigo",
+   "brand": "New Balance",
+   "cat": "shoes",
+   "gender": "men",
+   "size": "UK 7.5",
+   "price": 83.65,
+   "rrp": 220,
+   "resaleLow": 105,
+   "resaleHigh": 120,
+   "risk": "low",
+   "listedAt": 1797524780949,
+   "url": "https://www.vinted.co.uk/items/11247792733",
+   "thumb": "https://images1.vinted.net/t/01_01d51_57du1bHVqoqEsr9TEwZmfkiv/f800/689543db.webp?s=a1b6ba757626d908cc363ab84e38e75f46206821",
+   "note": "Seller has 221 reviews, all positive. Comes with the box and spare laces, and the photos look genuine.",
+   "saturation": "low",
+   "satNote": "Very few new on eBay UK; other 990v6 colours are on sale in shops at £130–135",
+   "shopPrice": 220,
    "shopName": "New Balance UK"
+  },
+  {
+   "id": "11249079416",
+   "name": "Arc'teryx Norvan 4 Nivalis Gore-Tex winter running shoes, grey camo",
+   "brand": "Arc'teryx",
+   "cat": "shoes",
+   "gender": "men",
+   "size": "UK 10.5",
+   "price": 137.2,
+   "rrp": 220,
+   "resaleLow": 145,
+   "resaleHigh": 165,
+   "risk": "low",
+   "listedAt": 1797531980949,
+   "url": "https://www.vinted.co.uk/items/11249079416",
+   "thumb": "https://images1.vinted.net/t/06_01afa_Si6UErpJLFntoopfXh6zynAV/f800/65f09e19.webp?s=22f120317a978b2e93dc027b969210056115afb9",
+   "note": "Seller has 543 reviews at 98%. Comes in the Arc'teryx box with the proper named hang tag. A niche winter shoe, so it may take a few weeks to sell.",
+   "saturation": "low",
+   "satNote": "None new on eBay UK",
+   "shopPrice": 220,
+   "shopName": "Arc'teryx UK"
   }
  ]
 }
