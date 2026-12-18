@@ -105,7 +105,22 @@
    "id": "11068278571",
    "favs": 5,
    "ebayLow": 94.99,
-   "code": "W990BK6"
+   "code": "W990BK6",
+   "sx": {
+    "url": "https://stockx.com/en-gb/new-balance-990v6-miusa-black-grey-white-womens?size=8W",
+    "size": "UK 6",
+    "ask": 123,
+    "last": 122,
+    "offer": 35,
+    "n6": 2,
+    "median": 122.5,
+    "sales": [
+     "10/12/26 £122",
+     "29/11/26 £123",
+     "26/04/26 £178"
+    ],
+    "checked": "2026-12-18"
+   }
   },
   {
    "brand": "New Balance",
@@ -152,7 +167,11 @@
    "id": "11160373071",
    "favs": 31,
    "ebayLow": 104.7,
-   "code": "L47574500"
+   "code": "L47574500",
+   "sx": {
+    "found": false,
+    "checked": "2026-12-18"
+   }
   },
   {
    "brand": "Arc'teryx",
@@ -360,7 +379,22 @@
    "id": "11199340837",
    "favs": 1,
    "ebayLow": 135.9,
-   "code": "U990BT6"
+   "code": "U990BT6",
+   "sx": {
+    "url": "https://stockx.com/en-gb/new-balance-990v6-miusa-teddy-santis-burgundy-tan?size=8",
+    "size": "UK 7.5",
+    "ask": 115,
+    "last": 171,
+    "offer": 8,
+    "n6": 2,
+    "median": 139,
+    "sales": [
+     "13/11/26 £171",
+     "23/08/26 £107",
+     "17/03/26 £135"
+    ],
+    "checked": "2026-12-18"
+   }
   },
   {
    "brand": "Nike",
@@ -431,7 +465,15 @@
    "id": "11203651510",
    "favs": 9,
    "ebayLow": 57.9,
-   "code": "HM6803-016"
+   "code": "HM6803-016",
+   "sx": {
+    "url": "https://stockx.com/en-gb/nike-vomero-18-black-crimson-topaz-gold?size=11",
+    "size": "UK 10",
+    "ask": 134,
+    "last": 134,
+    "n6": 0,
+    "checked": "2026-12-18"
+   }
   },
   {
    "brand": "Nike",
@@ -826,7 +868,20 @@
    "shopPrice": 200,
    "shopName": "New Balance (2024 release, now mostly sold out)",
    "favs": 3,
-   "code": "U990PP6"
+   "code": "U990PP6",
+   "sx": {
+    "url": "https://stockx.com/en-gb/new-balance-990v6-miusa-purple?size=8",
+    "size": "UK 7.5",
+    "ask": 129,
+    "last": 118,
+    "offer": 12,
+    "n6": 1,
+    "median": 118,
+    "sales": [
+     "06/10/26 £118"
+    ],
+    "checked": "2026-12-18"
+   }
   },
   {
    "id": "11230036642",
@@ -874,7 +929,23 @@
    "saturation": "low",
    "satNote": "Only one new on eBay UK (£135); mostly sold out in shops",
    "status": "sold",
-   "soldAt": 1797610500000
+   "soldAt": 1797610500000,
+   "sx": {
+    "url": "https://stockx.com/en-gb/new-balance-1906r-silver-classic-crimson?size=10.5",
+    "size": "UK 10",
+    "ask": 406,
+    "last": 233,
+    "offer": 77,
+    "n6": 4,
+    "median": 231.5,
+    "sales": [
+     "23/10/26 £233",
+     "31/08/26 £230",
+     "18/08/26 £230",
+     "30/07/26 £302"
+    ],
+    "checked": "2026-12-18"
+   }
   },
   {
    "id": "11256688782",

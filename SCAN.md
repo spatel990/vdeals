@@ -13,6 +13,7 @@ This repo is a static website (GitHub Pages: https://spatel990.github.io/vdeals/
                "code" (style code read from the tag or label, or omitted if not read),
                "favs" (Vinted favourites at the last check),
                "ebayLow" (cheapest new Buy It Now price on eBay UK, or omitted),
+               "sx" (StockX check for trainers: { url, size, ask, last, offer, n6 (sales of this size in last 6 months), median (median of those), sales[], checked } or { found:false }),
                "listedAt" (ms epoch), "url" ("https://www.vinted.co.uk/items/<id>"),
                "thumb" ("thumbs/<id>.jpg" or an https://images1.vinted.net/... f800 photo URL),
                "note", "saturation": "low"|"medium"|"high", "satNote",
@@ -26,6 +27,7 @@ The page works out, for each item:
 - **Offer**: about 13% under the seller's own price (price before Vinted's fee).
 - **Demand** from `favs` per week since `listedAt`: Hot 7+, Steady 2–7, Slow under 2. **Likely to sell** comes from demand, or from saturation when demand is unknown.
 - **Best buys**: the top 5 that are not high risk and clear £15 profit. The rest show under **Worth a look**. Items under £5 profit are hidden by default.
+- **StockX route** (trainers): used only when `sx.n6 >= 2`. Expected StockX sale = min(median, ask − £1); payout = sale × 0.88 − £5; StockX profit = payout − price − £3. Profit shown is the better of the two routes. **Rare find** tag when StockX profit ≥ £30 and ≥ £25 more than Vinted/eBay.
 - **Recently sold** lists the last 10 entries of `meta.salesLog`.
 
 ## Steps
@@ -42,7 +44,13 @@ The page works out, for each item:
 4. **Check each candidate** on its item page. First confirm the item is the whole garment or pair: the Vinted category must match (jackets under Outerwear, shoes under Shoes), and the photos must show the full item. Reject accessories and parts (hoods, liners, laces, insoles) even if the title names a jacket model. Reject items with printed event, company or charity logos. Then check the seller's reviews and rating, the photos and the description. Reject: "not original"/"replica", batches of identical listings at the same low price, "BNWT but wrong size, original box" Arc'teryx text, Kayano 14 dented-box batches, Nuptse under £60, generic hang tags that do not name the model (for example "Arc'teryx trousers").
 5. **Read the style code** from the tag, box label or inside label photo (or the description) and set `code`. Check it matches the listing: model, colour, men's, women's or kids' (a "Y" size or GS code means kids'), and size. Price the item only from the code. If no code can be read, leave `code` out; the page then shows at least medium risk, and the resale estimate should be cautious.
 6. **Price it**: find the current RRP and the cheapest new price at a UK shop (brand site, END., Footpatrol, SportsShoes, Next, Sports Direct, Cotswold, Ellis Brigham, Facewest, Mr Porter). Search eBay UK for new, Buy It Now, UK-located listings of the same code (`/sch/i.html?_nkw=<code or model>&LH_ItemCondition=1000&LH_PrefLoc=1&LH_BIN=1&_sop=15`; ignore auctions and "results matching fewer words") and set `ebayLow`. **Resale high must not exceed the cheaper of the shop price and `ebayLow`.** Lower it further when many identical new items are for sale (saturation high). Only add items with ≥ £15 profit after both postage costs and the size adjustment, and risk low or medium (high only for exceptional profit, with a clear note).
-7. Write a short `note` in plain English for a 75-year-old reader: seller reviews, and what to ask the seller before buying if anything.
-8. Set `thumb` to the listing's first `images1.vinted.net/.../f800/...` photo URL.
-9. Keep at most ~40 items in the file (drop sold ones older than 3 days and the lowest-profit extras; their sales stay in `meta.salesLog`). Update `meta.updatedAt` to now.
-10. Validate `data.json` parses, then commit and push to `main`.
+7. **StockX cross-check (all trainers with a style code, including ones below £15 profit on Vinted resale, because a rare size can change everything)**. In a stockx.com tab:
+   - Find the product: `fetch('/en-gb/search?s=<code>')` and take the first `/en-gb/<slug>` link (skip sell/search/category links). Confirm the page title shows the same style code. If none matches, set `sx = {found:false}`.
+   - Open `/en-gb/<slug>?size=<US size>`: New Balance and Salomon men's US = UK + 0.5; Nike and Jordan men's US = UK + 1; adidas men's US = UK + 0.5; women's pages use US W with a W suffix (New Balance women's US = UK + 2, e.g. UK 6 → `size=8W`; Nike women's US = UK + 2.5). Check the page shows "Size: UK x" matching the listing.
+   - Read "Buy Now for £x" (lowest ask), "Last Sale", "Highest Offer". Click **Market Data**, then the **Sales** tab, and read the dated sale rows for this size (format "dd/mm/yy | £x | New"). Set `n6` = sales in the last 6 months and `median` = their median.
+   - Ignore StockX when this size has fewer than 2 sales in 6 months. Never use "Highest Offer" as a sale price (offers are usually lowballs).
+   - Ignore the "Sell now" price, and never sell into an offer below the expected sale.
+8. Write a short `note` in plain English for a 75-year-old reader: seller reviews, and what to ask the seller before buying if anything.
+9. Set `thumb` to the listing's first `images1.vinted.net/.../f800/...` photo URL.
+10. Keep at most ~40 items in the file (drop sold ones older than 3 days and the lowest-profit extras; their sales stay in `meta.salesLog`). Update `meta.updatedAt` to now.
+11. Validate `data.json` parses, then commit and push to `main`.
