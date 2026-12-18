@@ -1,6 +1,6 @@
 {
  "meta": {
-  "updatedAt": 1797605928999,
+  "updatedAt": 1797610782135,
   "note": "Scan of new-with-tags listings from the last 2 weeks, checked against shop prices and live competition",
   "salesLog": [
    {
@@ -875,6 +875,30 @@
    "satNote": "Only one new on eBay UK (£135); mostly sold out in shops",
    "status": "sold",
    "soldAt": 1797610500000
+  },
+  {
+   "id": "11256688782",
+   "name": "Arc'teryx LEAF Atom LT Jacket Gen 2.1, black",
+   "brand": "Arc'teryx",
+   "cat": "clothes",
+   "gender": "men",
+   "size": "M",
+   "price": 205.45,
+   "rrp": 244,
+   "resaleLow": 230,
+   "resaleHigh": 244,
+   "risk": "low",
+   "code": "X000006850",
+   "favs": 2,
+   "ebayLow": 281.5,
+   "listedAt": 1797607182135,
+   "url": "https://www.vinted.co.uk/items/11256688782",
+   "thumb": "https://images1.vinted.net/t/05_00f66_qKg1ZNTTdsvRi2jV7gXwiY4C/f800/d285f3fb.webp?s=a10a46f3871d0d04c0271545e08ca117dccbd997",
+   "note": "LEAF is Arc'teryx's military and police line, which most shops cannot sell to the public. The tag code matches the LEAF Atom LT Gen 2.1. Seller has 204 reviews at 98%. Ask for a photo of the inside care label before buying.",
+   "saturation": "low",
+   "satNote": "Only a few new on eBay UK, from about £280",
+   "shopPrice": 244,
+   "shopName": "Edgar Brothers (trade and professional only)"
   }
  ]
 }
