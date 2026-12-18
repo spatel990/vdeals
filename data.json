@@ -72,6 +72,13 @@
     "price": 84.7,
     "soldAt": 1797596780949,
     "days": 0.9
+   },
+   {
+    "id": "11187625354",
+    "name": "New Balance 1906R, silver metallic and classic crimson (M1906REA)",
+    "price": 68.95,
+    "soldAt": 1797610500000,
+    "days": 5.1
    }
   ]
  },
@@ -143,7 +150,7 @@
    "thumb": "thumbs/11160373071.jpg",
    "url": "https://www.vinted.co.uk/items/11160373071",
    "id": "11160373071",
-   "favs": 30,
+   "favs": 31,
    "ebayLow": 104.7,
    "code": "L47574500"
   },
@@ -328,7 +335,7 @@
    "url": "https://www.vinted.co.uk/items/11197307345",
    "id": "11197307345",
    "prevPrice": 59.5,
-   "favs": 4,
+   "favs": 3,
    "ebayLow": 69.34
   },
   {
@@ -492,7 +499,7 @@
    "thumb": "thumbs/11210755016.jpg",
    "url": "https://www.vinted.co.uk/items/11210755016",
    "id": "11210755016",
-   "favs": 15,
+   "favs": 16,
    "ebayLow": 26.18
   },
   {
@@ -818,7 +825,7 @@
    "satNote": "Few new in the UK; StockX sales average about £96",
    "shopPrice": 200,
    "shopName": "New Balance (2024 release, now mostly sold out)",
-   "favs": 1,
+   "favs": 3,
    "code": "U990PP6"
   },
   {
@@ -834,7 +841,7 @@
    "resaleHigh": 126,
    "risk": "low",
    "code": "I036259",
-   "favs": 0,
+   "favs": 1,
    "ebayLow": 129.99,
    "listedAt": 1797433128999,
    "url": "https://www.vinted.co.uk/items/11230036642",
@@ -865,7 +872,9 @@
    "thumb": "https://images1.vinted.net/t/05_008f0_fFzvyBgrRzg8W56p7KT2ohX4/f800/b3f87d19.webp?s=85413c61e98af072ba9da01ec10236da2fb90718",
    "note": "Seller has 504 reviews, all positive, with 21 photos. Already 40 favourites, so it may go quickly. StockX sales of this colour average about £119.",
    "saturation": "low",
-   "satNote": "Only one new on eBay UK (£135); mostly sold out in shops"
+   "satNote": "Only one new on eBay UK (£135); mostly sold out in shops",
+   "status": "sold",
+   "soldAt": 1797610500000
   }
  ]
 }
