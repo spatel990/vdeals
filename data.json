@@ -1,6 +1,6 @@
 {
  "meta": {
-  "updatedAt": 1797606000000,
+  "updatedAt": 1797605928999,
   "note": "Scan of new-with-tags listings from the last 2 weeks, checked against shop prices and live competition",
   "salesLog": [
    {
@@ -820,6 +820,52 @@
    "shopName": "New Balance (2024 release, now mostly sold out)",
    "favs": 1,
    "code": "U990PP6"
+  },
+  {
+   "id": "11230036642",
+   "name": "Carhartt WIP OG Detroit Jacket, blue rigid denim",
+   "brand": "Carhartt WIP",
+   "cat": "clothes",
+   "gender": "men",
+   "size": "M",
+   "price": 95.2,
+   "rrp": 210,
+   "resaleLow": 112,
+   "resaleHigh": 126,
+   "risk": "low",
+   "code": "I036259",
+   "favs": 0,
+   "ebayLow": 129.99,
+   "listedAt": 1797433128999,
+   "url": "https://www.vinted.co.uk/items/11230036642",
+   "thumb": "https://images1.vinted.net/t/06_00b08_WmiaY7bT1ovJ4vdjeD1aLn5Y/f800/1dda8f9d.webp?s=242f95f196aa524380243119ec895d8d427112dd",
+   "note": "Seller has 1,886 reviews, all positive. Still has the Carhartt tag and a Liberty London £210 price ticket. The seller only sells to buyers with 30 or more good reviews.",
+   "saturation": "medium",
+   "satNote": "Shops have it on sale for £126–140; new on eBay UK from £130",
+   "shopPrice": 125.95,
+   "shopName": "Urban Industry (sale, other wash)"
+  },
+  {
+   "id": "11187625354",
+   "name": "New Balance 1906R, silver metallic and classic crimson (M1906REA)",
+   "brand": "New Balance",
+   "cat": "shoes",
+   "gender": "men",
+   "size": "UK 10",
+   "price": 68.95,
+   "rrp": 150,
+   "resaleLow": 85,
+   "resaleHigh": 100,
+   "risk": "low",
+   "code": "M1906REA",
+   "favs": 40,
+   "ebayLow": 134.86,
+   "listedAt": 1797173928999,
+   "url": "https://www.vinted.co.uk/items/11187625354",
+   "thumb": "https://images1.vinted.net/t/05_008f0_fFzvyBgrRzg8W56p7KT2ohX4/f800/b3f87d19.webp?s=85413c61e98af072ba9da01ec10236da2fb90718",
+   "note": "Seller has 504 reviews, all positive, with 21 photos. Already 40 favourites, so it may go quickly. StockX sales of this colour average about £119.",
+   "saturation": "low",
+   "satNote": "Only one new on eBay UK (£135); mostly sold out in shops"
   }
  ]
 }
