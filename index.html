@@ -270,7 +270,7 @@ function card(i,n){
     (sat?'<div><dt>Competition</dt><dd>'+sat[0]+'<small>'+esc(i.satNote||sat[1])+'</small></dd></div>':'')+
     '<div><dt>Original price</dt><dd>'+(i.rrp?gbp(i.rrp):'Unknown')+'</dd></div>'+
     (cheapest.length?'<div><dt>Cheapest new</dt><dd>'+cheapest[0]+(cheapest[1]?'<small>'+cheapest[1]+'</small>':'')+'</dd></div>':'')+
-    (i.sx?'<div><dt>StockX, this size</dt><dd>'+(i.sx.n6>=2?(i.sx.n6+' sales in 6 months'):(i.sx.found===false?'Not sold on StockX':'Too few sales to trust'))+'<small>'+(i.sx.found===false?'Sell on Vinted or eBay':((typeof i.sx.ask==='number'?'Cheapest ask '+gbp(i.sx.ask):'No asks')+(typeof i.sx.last==='number'?' · last sale '+gbp(i.sx.last):'')))+'</small></dd></div>':'')+
+    (i.sx?'<div><dt>StockX, this size</dt><dd>'+(i.sx.n6>=2?(i.sx.n6+' sales in 6 months'):(i.sx.found===false?'Not sold on StockX':(i.sx.n6===null?'Sales history not checked':'Too few sales to trust')))+'<small>'+(i.sx.found===false?'Sell on Vinted or eBay':((typeof i.sx.ask==='number'?'Cheapest ask '+gbp(i.sx.ask):'No asks')+(typeof i.sx.last==='number'?' · last sale '+gbp(i.sx.last):'')))+'</small></dd></div>':'')+
     '<div><dt>Best place to sell</dt><dd>'+(route==='stockx'?'StockX':'Vinted or eBay')+'<small>'+(route==='stockx'?'Pays more after fees for this size':(i.cat==='shoes'&&i.sx?'StockX would not pay more':'Best for this item'))+'</small></dd></div>'+
     '<div><dt>Style code</dt><dd>'+(i.code?esc(i.code):'Not checked yet')+'<small>'+(i.code?'Read from the tag or label':'So risk is at least medium')+'</small></dd></div>'+
     '</dl>'+(i.note?'<p class="note">'+esc(i.note)+'</p>':'')+'</div></li>'
