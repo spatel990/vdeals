@@ -1,6 +1,6 @@
 {
  "meta": {
-  "updatedAt": 1797708976232,
+  "updatedAt": 1797724220711,
   "note": "Scan of new-with-tags listings from the last 2 weeks, checked against shop prices and live competition",
   "salesLog": [
    {
@@ -93,6 +93,13 @@
     "price": 47.95,
     "soldAt": 1797708976232,
     "days": 5.4
+   },
+   {
+    "id": "11265971463",
+    "name": "Arc'teryx Atom SV Hoody, dark green",
+    "price": 168.7,
+    "soldAt": 1797724220711,
+    "days": 0.5
    }
   ]
  },
@@ -207,7 +214,7 @@
    "thumb": "thumbs/11168288152.jpg",
    "url": "https://www.vinted.co.uk/items/11168288152",
    "id": "11168288152",
-   "favs": 23,
+   "favs": 24,
    "ebayLow": 94.3
   },
   {
@@ -354,7 +361,7 @@
    "listedAt": 1797164100000,
    "name": "Patagonia Nano Puff jacket, blue",
    "note": "Seller has 128 reviews, 100% positive. XS sells a little slower.",
-   "price": 56.35,
+   "price": 53.2,
    "resaleHigh": 69,
    "resaleLow": 61,
    "risk": "low",
@@ -367,7 +374,7 @@
    "thumb": "thumbs/11197307345.jpg",
    "url": "https://www.vinted.co.uk/items/11197307345",
    "id": "11197307345",
-   "prevPrice": 59.5,
+   "prevPrice": 56.35,
    "favs": 3,
    "ebayLow": 69.34
   },
@@ -981,7 +988,7 @@
    "resaleHigh": 244,
    "risk": "low",
    "code": "X000006850",
-   "favs": 9,
+   "favs": 10,
    "ebayLow": 281.5,
    "listedAt": 1797607182135,
    "url": "https://www.vinted.co.uk/items/11256688782",
@@ -1046,7 +1053,7 @@
    "resaleHigh": 160,
    "risk": "low",
    "code": "L47866300",
-   "favs": 2,
+   "favs": 3,
    "ebayLow": 179,
    "listedAt": 1797664975213,
    "url": "https://www.vinted.co.uk/items/11261056017",
@@ -1084,7 +1091,7 @@
    "resaleHigh": 175,
    "risk": "low",
    "code": "U9929NF",
-   "favs": 10,
+   "favs": 12,
    "ebayLow": 208.7,
    "listedAt": 1797680176232,
    "url": "https://www.vinted.co.uk/items/11263330434",
@@ -1134,7 +1141,9 @@
    "thumb": "https://images1.vinted.net/t/06_0048f_xL5NCq9cSCAbpeWLvkdvcbei/f800/db39457e.webp?s=710ebe6f5baf77e850a2c3a56c579c9d1dbb48e6",
    "note": "Inside label reads Atom SV Hoody M and the swing tag is attached. Seller has 203 reviews at 100%, and says it was an unwanted gift. Ask for a clear photo of the swing tag barcode before buying.",
    "saturation": "low",
-   "satNote": "A few Atom hoodies new on eBay UK from about £210"
+   "satNote": "A few Atom hoodies new on eBay UK from about £210",
+   "status": "sold",
+   "soldAt": 1797724220711
   },
   {
    "id": "11269287884",
@@ -1148,7 +1157,7 @@
    "resaleLow": 125,
    "resaleHigh": 140,
    "risk": "low",
-   "favs": 1,
+   "favs": 4,
    "listedAt": 1797680176232,
    "url": "https://www.vinted.co.uk/items/11269287884",
    "thumb": "https://images1.vinted.net/t/06_01a56_kqHsL6uX34TvbEdW8qMkcCSE/f800/be9b5ce9.webp?s=c3cccb3c25830c0118756b426088d2432be84498",
@@ -1168,7 +1177,7 @@
    "resaleLow": 135,
    "resaleHigh": 150,
    "risk": "low",
-   "favs": 2,
+   "favs": 13,
    "ebayLow": 150,
    "listedAt": 1797680176232,
    "url": "https://www.vinted.co.uk/items/11268882385",
