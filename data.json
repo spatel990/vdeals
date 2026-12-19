@@ -1,6 +1,6 @@
 {
  "meta": {
-  "updatedAt": 1797686575213,
+  "updatedAt": 1797708976232,
   "note": "Scan of new-with-tags listings from the last 2 weeks, checked against shop prices and live competition",
   "salesLog": [
    {
@@ -86,6 +86,13 @@
     "price": 63.7,
     "soldAt": 1797685000000,
     "days": 5.1
+   },
+   {
+    "id": "11210755016",
+    "name": "adidas Samba OG",
+    "price": 47.95,
+    "soldAt": 1797708976232,
+    "days": 5.4
    }
   ]
  },
@@ -149,7 +156,7 @@
    "thumb": "thumbs/11073719257.jpg",
    "url": "https://www.vinted.co.uk/items/11073719257",
    "id": "11073719257",
-   "favs": 54,
+   "favs": 55,
    "ebayLow": 42.3
   },
   {
@@ -172,7 +179,7 @@
    "thumb": "thumbs/11160373071.jpg",
    "url": "https://www.vinted.co.uk/items/11160373071",
    "id": "11160373071",
-   "favs": 30,
+   "favs": 32,
    "ebayLow": 104.7,
    "code": "L47574500",
    "sx": {
@@ -552,7 +559,9 @@
    "url": "https://www.vinted.co.uk/items/11210755016",
    "id": "11210755016",
    "favs": 17,
-   "ebayLow": 26.18
+   "ebayLow": 26.18,
+   "status": "sold",
+   "soldAt": 1797708976232
   },
   {
    "brand": "adidas",
@@ -645,7 +654,7 @@
    "thumb": "thumbs/11215543840.jpg",
    "url": "https://www.vinted.co.uk/items/11215543840",
    "id": "11215543840",
-   "favs": 24,
+   "favs": 26,
    "ebayLow": 99.5,
    "code": "QDB-18-BL-S"
   },
@@ -879,7 +888,7 @@
    "satNote": "Few new in the UK; StockX sales average about £96",
    "shopPrice": 200,
    "shopName": "New Balance (2024 release, now mostly sold out)",
-   "favs": 4,
+   "favs": 5,
    "code": "U990PP6",
    "sx": {
     "url": "https://stockx.com/en-gb/new-balance-990v6-miusa-purple?size=8",
@@ -956,7 +965,7 @@
      "18/08/26 £230",
      "30/07/26 £302"
     ],
-    "checked": "2026-12-18"
+    "checked": "2026-12-19"
    }
   },
   {
@@ -991,19 +1000,19 @@
    "gender": "men",
    "size": "UK 8.5",
    "price": 105.7,
-   "rrp": 175,
-   "resaleLow": 170,
-   "resaleHigh": 195,
+   "rrp": 120,
+   "resaleLow": 150,
+   "resaleHigh": 175,
    "risk": "low",
    "code": "U4751UK",
-   "favs": 1,
+   "favs": 2,
    "ebayLow": 207.66,
    "listedAt": 1797664975213,
    "url": "https://www.vinted.co.uk/items/11260485108",
    "thumb": "https://images1.vinted.net/t/06_00c03_QW6iJCdNByBTXASaZTWTgsaU/f800/6b884805.webp?s=d93c809ea0741fb0f83a0862f6673a505165e747",
-   "note": "Box label says JJJJOUND X NEW BALANCE 475, U4751UK, UK 8.5. Comes with the JJJJound dust bag and plain white collab box. Seller has 64 reviews at 98%. Sold out in shops.",
+   "note": "Box label says JJJJOUND X NEW BALANCE 475, U4751UK, UK 8.5. Comes with the JJJJound dust bag and plain white collab box. Seller has 64 reviews at 98%. Sold out in shops. StockX is the best place to sell: list at about £215.",
    "saturation": "low",
-   "satNote": "None in this colour new on eBay UK; the black pair is about £208",
+   "satNote": "Only a worn pair in this size on Vinted (£127); none new on eBay UK",
    "shopPrice": null,
    "shopName": "Sold out (collab)",
    "sx": {
@@ -1012,8 +1021,16 @@
     "ask": 252,
     "last": 218,
     "offer": 37,
-    "n6": null,
-    "checked": "2026-12-19"
+    "n6": 3,
+    "checked": "2026-12-19",
+    "median": 215,
+    "sales": [
+     "01/08/26 £218",
+     "29/06/26 £179",
+     "25/06/26 £215",
+     "10/06/26 £214",
+     "12/05/26 £145"
+    ]
    }
   },
   {
@@ -1045,9 +1062,120 @@
     "ask": 292,
     "last": 276,
     "offer": 45,
-    "n6": null,
+    "n6": 1,
+    "checked": "2026-12-19",
+    "median": 276,
+    "sales": [
+     "04/10/26 £276",
+     "30/04/26 £245"
+    ]
+   }
+  },
+  {
+   "id": "11263330434",
+   "name": "New Balance 992 Made in USA, Sea Stone and Green Apple",
+   "brand": "New Balance",
+   "cat": "shoes",
+   "gender": "men",
+   "size": "UK 9",
+   "price": 136.15,
+   "rrp": 200,
+   "resaleLow": 160,
+   "resaleHigh": 175,
+   "risk": "low",
+   "code": "U9929NF",
+   "favs": 10,
+   "ebayLow": 208.7,
+   "listedAt": 1797680176232,
+   "url": "https://www.vinted.co.uk/items/11263330434",
+   "thumb": "https://images1.vinted.net/t/05_00c67_9av1QB4mu7gwQhQgvVNXkXg8/f800/d3d3f11f.webp?s=93c56ac88a1d02b8d0d9c9861b8af70a7caf080a",
+   "note": "Box label matches: U9929NF, UK 9, Made in USA. Seller has 232 reviews at 100%. Popular colour that sells every week.",
+   "saturation": "low",
+   "satNote": "Only one new on eBay UK (£209, size 11.5)",
+   "shopPrice": null,
+   "shopName": "Sold out",
+   "sx": {
+    "url": "https://stockx.com/en-gb/new-balance-992-miusa-sea-stone-green-apple?size=9.5",
+    "size": "UK 9",
+    "ask": 179,
+    "last": 233,
+    "offer": 54,
+    "n6": 8,
+    "median": 183,
+    "sales": [
+     "17/12/26 £233",
+     "09/12/26 £186",
+     "29/11/26 £181",
+     "16/11/26 £180",
+     "15/11/26 £175",
+     "06/11/26 £235",
+     "31/10/26 £178",
+     "25/10/26 £186"
+    ],
     "checked": "2026-12-19"
    }
+  },
+  {
+   "id": "11265971463",
+   "name": "Arc'teryx Atom SV Hoody, dark green",
+   "brand": "Arc'teryx",
+   "cat": "clothes",
+   "gender": "men",
+   "size": "M",
+   "price": 168.7,
+   "rrp": 300,
+   "resaleLow": 200,
+   "resaleHigh": 215,
+   "risk": "medium",
+   "favs": 11,
+   "ebayLow": 210,
+   "listedAt": 1797680176232,
+   "url": "https://www.vinted.co.uk/items/11265971463",
+   "thumb": "https://images1.vinted.net/t/06_0048f_xL5NCq9cSCAbpeWLvkdvcbei/f800/db39457e.webp?s=710ebe6f5baf77e850a2c3a56c579c9d1dbb48e6",
+   "note": "Inside label reads Atom SV Hoody M and the swing tag is attached. Seller has 203 reviews at 100%, and says it was an unwanted gift. Ask for a clear photo of the swing tag barcode before buying.",
+   "saturation": "low",
+   "satNote": "A few Atom hoodies new on eBay UK from about £210"
+  },
+  {
+   "id": "11269287884",
+   "name": "Arc'teryx Atom Vest, blue",
+   "brand": "Arc'teryx",
+   "cat": "clothes",
+   "gender": "men",
+   "size": "L",
+   "price": 105.7,
+   "rrp": 170,
+   "resaleLow": 125,
+   "resaleHigh": 140,
+   "risk": "low",
+   "favs": 1,
+   "listedAt": 1797680176232,
+   "url": "https://www.vinted.co.uk/items/11269287884",
+   "thumb": "https://images1.vinted.net/t/06_01a56_kqHsL6uX34TvbEdW8qMkcCSE/f800/be9b5ce9.webp?s=c3cccb3c25830c0118756b426088d2432be84498",
+   "note": "17 clear photos with swing tags, care label and branded zip pulls. Seller has 40 reviews at 100%.",
+   "saturation": "low",
+   "satNote": "None new on eBay UK apart from the LEAF version"
+  },
+  {
+   "id": "11268882385",
+   "name": "Carhartt WIP OG Detroit Jacket, Blue Grind wash denim",
+   "brand": "Carhartt WIP",
+   "cat": "clothes",
+   "gender": "men",
+   "size": "M",
+   "price": 105.7,
+   "rrp": 235,
+   "resaleLow": 135,
+   "resaleHigh": 150,
+   "risk": "low",
+   "favs": 2,
+   "ebayLow": 150,
+   "listedAt": 1797680176232,
+   "url": "https://www.vinted.co.uk/items/11268882385",
+   "thumb": "https://images1.vinted.net/t/01_01416_4Q3TqUeexQhahhj4zJD874tZ/f800/fb46395e.webp?s=8e4323268fb9b5d8142e9275d0e63dd583718ec7",
+   "note": "Brand new with tags. Seller has 395 reviews at 100%. Seller says no offers.",
+   "saturation": "low",
+   "satNote": "One new on eBay UK at £150"
   }
  ]
 }
