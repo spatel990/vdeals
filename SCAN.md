@@ -104,3 +104,7 @@ The page shows Shoes and Clothes as separate sections, each with its own Best bu
 - Compare eBay sold prices only against the exact version. Barbour: the tag code shows it. MWX means wax; MCA, MQU and MTA mean casual, quilted or tech. Never price a casual Ashby or Bedale using wax sold prices (casual Ashby new sells for about £55–85, wax for about £185).
 - In eBay sold results, exclude titles with words that change the version (wax / casual / showerproof / tech / puffer). Need at least 4 sales from different sellers. One shop's repeated listing counts once.
 - Read the price tag in the photos: if the RRP on it is far below the model's usual RRP, it is a different version.
+
+### Favourites must be refreshed every time (added 20 Dec 2026)
+- On every refresh, re-read `favourite_count` from each live item's page and update `favs`, not just price and sold status. The Demand bar is favourites per week since listing, so a stale count makes it wrong (the 2002R showed 0 when it had 14).
+- For a new item, set `listedAt` to when it was uploaded on Vinted (from "Uploaded … ago" on the page), not when we found it.
