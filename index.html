@@ -154,8 +154,13 @@ main{padding-block:6px 48px}
   .card{grid-template-columns:minmax(0,1fr)}
   .picwrap{display:grid;grid-template-columns:130px minmax(0,1fr);gap:16px;align-items:end}
   .pic{width:130px}
-  .head{grid-template-columns:minmax(0,1fr)}
-  .ring{justify-self:start}.ringcap{grid-column:1;text-align:left;margin-top:0}
+  .filters{position:static}
+  .best{padding:4px 14px;border-radius:18px}
+  .head{grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:start}
+  .trade{font-size:16.5px}.trade span{min-width:0;width:100%;font-size:13.5px}.trade>div{gap:0 6px}
+  .ring{width:108px;height:108px}.ring b{font-size:27px}.ring small{font-size:12px}
+  .ringcap{font-size:12px;margin-top:4px;max-width:108px}
+  .mkt{padding:14px 14px 12px}.sigs{gap:8px}.sig{padding:12px 11px 10px}
   .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
   .soldbox li{grid-template-columns:minmax(0,1fr) 70px}.soldbox li span:last-child{grid-column:1/-1}
 }
