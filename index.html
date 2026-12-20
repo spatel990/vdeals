@@ -124,8 +124,10 @@ main{padding-block:6px 48px}
 .sigs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
 .sig{padding:14px 14px 12px;border:1px solid var(--rule);border-radius:14px}
 .pips{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:10px 0 8px}
-.pips i{height:7px;border-radius:4px;background:var(--rule)}
-.sig.good .on{background:var(--glass)}.sig.mid .on{background:var(--brass)}.sig.bad .on{background:var(--rust)}
+.pips i{height:7px;border-radius:4px;opacity:.22}
+.pips i:nth-child(1){background:var(--glass)}.pips i:nth-child(2){background:var(--brass)}.pips i:nth-child(3){background:var(--rust)}
+.pips i.on{opacity:1;box-shadow:0 0 0 2px var(--night),0 0 0 3px currentColor}
+.sig.good .pips{color:var(--glass)}.sig.mid .pips{color:var(--brass)}.sig.bad .pips{color:var(--rust)}
 .sig strong{display:block;font-weight:600;font-size:17px}
 .sig.good strong{color:var(--glass)}.sig.mid strong{color:var(--brass)}.sig.bad strong{color:var(--rust)}
 .sig small{display:block;color:var(--dune);font-size:13.5px;line-height:1.35;margin-top:2px}
@@ -232,7 +234,7 @@ main{padding-block:6px 48px}
         <li><b>Offer</b> is a sensible first offer, about 13% under the seller's price. Many sellers accept, or reply with a price in between.</li>
         <li>The <b>ring</b> shows the profit after all postage (the middle selling price, minus what you pay, minus about £3 for delivery to you and about £3.50 to post it on). The more of the ring is filled, the bigger the return on what you pay: a full ring is double your money. Green means the return is good for the price, gold means it is below target, red means a loss.</li>
         <li>The <b>price line</b> shows where the Vinted price (the large sand dot) sits against what it sells for (the green band), StockX (gold diamond), the cheapest new price in shops or on eBay (grey square) and the original price (open circle). The further left the sand dot is from the rest, the better the deal.</li>
-        <li>The four <b>meters</b> (Speed, Demand, Competition, Risk) each light one, two or three bars. Green is good, gold is middling, red needs care.</li>
+        <li>The four <b>meters</b> (Speed, Demand, Competition, Risk) are gauges from green on the left (good) through gold (middling) to red on the right (needs care). The lit bar shows where the item sits.</li>
         <li><b>Demand</b> is how fast buyers are saving the listing as a favourite. Hot is 7 or more a week, Steady is 2 to 7, Slow is fewer. <b>Likely to sell</b> is a rough guide to how long it may take to sell on.</li>
         <li><b>On StockX</b> shows what this exact size has been selling for on StockX, and what you would receive after StockX's fees (about 12%) and shipping. It is only used when that size has sold at least twice in the last 6 months. If StockX pays more, the profit uses StockX and the card says so. <b>Rare find</b> means StockX pays at least £25 more than selling on Vinted or eBay.</li>
         <li><b>Style code</b> is the product code read from the tag or label, which confirms exactly which model and colour it is. Until it has been checked, the risk is shown as at least medium.</li>
@@ -373,7 +375,7 @@ function marketHTML(i){
   t+='<div class="mk pay" style="left:'+pos(i.price)+'"><i></i></div></div>';
   const lg='<div class="legend"><span class="pay"><i></i>You pay <b>'+gbp(i.price)+'</b></span><span class="sell"><i></i>Sells for <b>'+gbp(lo)+'–'+gbp(hi)+'</b></span>'+(sx!=null?'<span class="sx"><i></i>StockX <b>'+gbp(Math.round(sx))+'</b></span>':'')+(cheap!=null?'<span class="shop"><i></i>Cheapest new <b>'+gbp(cheap)+'</b></span>':'')+(i.rrp?'<span class="rrp"><i></i>Original <b>'+gbp(i.rrp)+'</b></span>':'')+'</div>';
   return '<div class="mkt"><h4>Price against the market</h4>'+t+lg+'</div>'}
-function sig(title,level,word,sub){const n={good:1,mid:2,bad:3,none:0}[level];const pips=[0,1,2].map(k=>'<i'+(level!=='none'&&k<n?' class="on"':'')+'></i>').join('');
+function sig(title,level,word,sub){const n={good:1,mid:2,bad:3,none:0}[level];const pips=[0,1,2].map(k=>'<i'+(level!=='none'&&k===n-1?' class="on"':'')+'></i>').join('');
   return '<div class="sig '+level+'"><h4>'+title+'</h4><div class="pips" aria-hidden="true">'+pips+'</div><strong>'+word+'</strong>'+(sub?'<small>'+sub+'</small>':'')+'</div>'}
 function card(i,n){
     const url=/^https:\/\/www\.vinted\.co\.uk\//.test(i.url||'')?i.url:'#';
