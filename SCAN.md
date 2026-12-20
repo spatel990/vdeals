@@ -99,3 +99,8 @@ The page shows Shoes and Clothes as separate sections, each with its own Best bu
 - **Season:** the page speeds up warm outerwear and knitwear (puffers, fleeces, insulated jackets, knits) from October to February and slows it from April to August, and does the opposite for light shells, polos and T-shirts.
 - **Authenticity:** read the style code from the tag. Arc'teryx tags must spell "Arc'teryx" and match the official model code format; reject tags laid out as "Model: x000…, SKU:, Size:, Color: (002291), MSRP USD", the known fake tag. Stone Island and C.P. Company need a Certilogo code or a clear badge photo. Reject Moncler and Canada Goose unless the seller shows a receipt.
 - **Must be new with tags.** Tags must be in the photos (not just "new" in the title).
+
+### Same model, same version (added after the Ashby mistake)
+- Compare eBay sold prices only against the exact version. Barbour: the tag code shows it. MWX means wax; MCA, MQU and MTA mean casual, quilted or tech. Never price a casual Ashby or Bedale using wax sold prices (casual Ashby new sells for about £55–85, wax for about £185).
+- In eBay sold results, exclude titles with words that change the version (wax / casual / showerproof / tech / puffer). Need at least 4 sales from different sellers. One shop's repeated listing counts once.
+- Read the price tag in the photos: if the RRP on it is far below the model's usual RRP, it is a different version.

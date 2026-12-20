@@ -1611,68 +1611,6 @@
    "trend": "flat"
   },
   {
-   "id": "11276781681",
-   "name": "Barbour Ashby wax jacket, Mist",
-   "brand": "Barbour",
-   "cat": "clothes",
-   "gender": "men",
-   "size": "XL",
-   "price": 74.2,
-   "rrp": 259,
-   "resaleLow": 150,
-   "resaleHigh": 170,
-   "risk": "medium",
-   "favs": 2,
-   "ebayLow": 150,
-   "thumb": "https://images1.vinted.net/t/03_01a75_QqH2nU3C33y69UNmEKAz9gJH/f800/9e48008f.webp?s=94114d36264e7992abc9c635fabe8e6568b149f5",
-   "note": "New with tags. Seller has 75 reviews. Very cheap for a new Ashby, so before buying ask for photos of the inside label, the care label with the MWX code, and the Barbour tag.",
-   "saturation": "medium",
-   "satNote": "Plenty of Ashbys on eBay, but they sell quickly",
-   "velocity": {
-    "ebaySold90": 64
-   },
-   "ebaySold": {
-    "n": 64,
-    "days": 90,
-    "median": 185,
-    "note": "new, UK sellers"
-   },
-   "url": "https://www.vinted.co.uk/items/11276781681",
-   "listedAt": 1797781865021,
-   "trend": "steady"
-  },
-  {
-   "id": "11219367826",
-   "name": "Barbour Winter Beaufort waterproof parka",
-   "brand": "Barbour",
-   "cat": "clothes",
-   "gender": "men",
-   "size": "S",
-   "price": 121.45,
-   "rrp": 299,
-   "resaleLow": 150,
-   "resaleHigh": 165,
-   "risk": "low",
-   "favs": 15,
-   "ebayLow": 150,
-   "thumb": "https://images1.vinted.net/t/05_01250_jPYnHofErQrtfyib9TcoBQwX/f800/504c0c4c.webp?s=3bab084882e401f5bd125682ad2d848e93bfaaf0",
-   "note": "New with tags. Seller has 327 reviews. Not a wax jacket: this is the quilted waterproof parka. Size S, but the seller says it fits generously (38-inch chest).",
-   "saturation": "medium",
-   "satNote": "Sells steadily on eBay in winter",
-   "velocity": {
-    "ebaySold90": 30
-   },
-   "ebaySold": {
-    "n": 58,
-    "days": 90,
-    "median": 187.9,
-    "note": "new, UK sellers; includes other Beaufort parkas"
-   },
-   "url": "https://www.vinted.co.uk/items/11219367826",
-   "listedAt": 1797781865021,
-   "trend": "steady"
-  },
-  {
    "id": "11221749593",
    "name": "Carhartt WIP Michigan chore jacket",
    "brand": "Carhartt WIP",
