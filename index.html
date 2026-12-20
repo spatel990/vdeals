@@ -272,6 +272,7 @@ function render(){
   let best=a.filter(isBest).slice(0,BEST);
   // If fewer than three pass every rule, top up with the strongest near misses (pass the hard rules, miss one soft rule).
   if(best.length<MINBEST){const near=a.filter(i=>!best.includes(i)&&hardOK(i)&&misses(i).length===1).sort((x,y)=>perWeek(y)-perWeek(x));best=best.concat(near.slice(0,MINBEST-best.length))}
+  st.bestIds=new Set(best.map(i=>i.id));
   const rest=a.filter(i=>!best.includes(i));
   bestBox.hidden=!best.length;restHead.hidden=!(best.length&&rest.length);
   bestList.innerHTML=best.map((i,n)=>card(i,n)).join('');
@@ -290,8 +291,8 @@ function card(i,n){
     const dm=demand(i);
     const rv=risk(i);
     const route=bestRoute(i),sxp=sxPayout(i);
-    const nm=(!isBest(i)&&hardOK(i)&&misses(i).length===1)?misses(i)[0]:null;
-    const tags=(nm&&n<BEST?'<span class="tag low">Nearly: '+esc(nm)+'</span>':'')+(isRare(i)?'<span class="tag rare">Rare find: sells higher on StockX</span>':'')+(isNew(i)?'<span class="tag new">New today</span>':'')+(d?'<span class="tag drop">Price dropped '+gbp(d)+'</span>':'')+(p<LOW?'<span class="tag low">Small profit</span>':'');
+    const nm=(st.bestIds&&st.bestIds.has(i.id)&&!isBest(i))?misses(i)[0]:null;
+    const tags=(nm?'<span class="tag low">Nearly: '+esc(nm)+'</span>':'')+(isRare(i)?'<span class="tag rare">Rare find: sells higher on StockX</span>':'')+(isNew(i)?'<span class="tag new">New today</span>':'')+(d?'<span class="tag drop">Price dropped '+gbp(d)+'</span>':'')+(p<LOW?'<span class="tag low">Small profit</span>':'');
     const riskLabel=rv.replace(/^./,c=>c.toUpperCase());
     const sat=i.saturation&&SAT[i.saturation]?SAT[i.saturation]:null;
     const cheapest=[typeof i.shopPrice==='number'?gbp(i.shopPrice)+' in shops':'',typeof i.ebayLow==='number'?gbp(i.ebayLow)+' on eBay':''].filter(Boolean);
