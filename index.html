@@ -144,7 +144,7 @@ main h2{font:500 clamp(30px,4vw,38px)/1.1 var(--serif);margin:44px 0 0;letter-sp
   <p id="count" aria-live="polite"></p>
   <section id="bestbox" class="best" hidden>
     <h2>Best buys</h2>
-    <p class="lede">The strongest picks right now: at least £15 profit, quick to sell, and no loss even at the safe exit price.</p>
+    <p class="lede">The strongest picks right now: at least £15 profit, quick to sell, and no loss even at the safe exit price. If fewer than three pass every check, the closest ones are added and marked “Nearly”.</p>
     <ol class="list" id="best"></ol>
   </section>
   <h2 id="resthead" class="resthead" hidden>Worth a look</h2>
@@ -161,7 +161,7 @@ main h2{font:500 clamp(30px,4vw,38px)/1.1 var(--serif);margin:44px 0 0;letter-sp
     <details>
       <summary>How to read this list</summary>
       <ul>
-        <li><b>Best buys</b> are the top five picks that sell quickly: at least £15 profit, enough return on what you pay (25% under £100, 20% for £100–200, 15% above), not slow to sell, no loss even at the safe exit price, prices not falling, and not high risk. <b>Worth a look</b> are the rest.</li>
+        <li><b>Best buys</b> are the top five picks that sell quickly: at least £15 profit, enough return on what you pay (25% under £100, 20% for £100–200, 15% above), not slow to sell, no loss even at the safe exit price, prices not falling, and not high risk. If fewer than three pass, the closest ones are added and marked <b>Nearly</b> with the one check they miss. <b>Worth a look</b> are the rest.</li>
         <li><b>Speed</b> estimates how many days it takes to sell, using StockX and eBay sales of the same model, how fast people are saving the Vinted listing, how many others are selling it, and how fast our past picks from the same brand sold.</li>
         <li><b>Profit per week</b> is the profit divided by the expected weeks to sell. The list is sorted by this, so quick small wins can beat slow big ones.</li>
         <li><b>Safe exit</b> is a quick-sale price: about 10% under the cheapest new one elsewhere, or about 8% under the usual StockX price for trainers that sell there, whichever leaves you more. It should sell within a week, so it is what you can fall back on.</li>
@@ -251,7 +251,12 @@ const roi=i=>profit(i)/i.price;
 // Return needed: 25% under £100, 20% for £100–200, 15% above £200.
 const roiNeed=i=>i.price<100?0.25:i.price<=200?0.2:0.15;
 // Best buys: not high risk, at least £15 profit, enough return for the price, not slow, no loss at the safe exit price, and prices not falling.
-function isBest(i){return risk(i)!=='high'&&profit(i)>=15&&roi(i)>=roiNeed(i)&&speed(i)!=='Slow'&&exitProfit(i)>=0&&i.trend!=='falling'}
+// Hard rules (never broken): not high risk, at least £12 profit, and no more than a £5 loss at the safe exit price.
+// Soft rules (a Best buy meets all of them; a near miss fails one): £15 profit, enough return, not slow, no loss at the safe exit, prices not falling.
+function hardOK(i){return risk(i)!=='high'&&profit(i)>=12&&exitProfit(i)>=-5}
+function misses(i){const m=[];if(profit(i)<15)m.push('profit under £15');if(roi(i)<roiNeed(i))m.push('lower return for the price');if(speed(i)==='Slow')m.push('slow to sell');if(exitProfit(i)<0)m.push('small loss at the safe exit price');if(i.trend==='falling')m.push('prices falling');return m}
+function isBest(i){return hardOK(i)&&!misses(i).length}
+const MINBEST=3;
 function render(){
   let a=st.items.filter(i=>!i.status&&(st.cat==='all'||i.cat===st.cat)&&(st.gender==='all'||i.gender===st.gender)&&!(st.hidehigh&&i.risk==='high'));
   const lowN=a.filter(i=>profit(i)<LOW).length;
@@ -264,7 +269,9 @@ function render(){
   $('#count').textContent=(a.length?('Showing '+a.length+(a.length==1?' deal':' deals')):'')+(st.hidelow&&lowN?', with '+lowN+' small-profit '+(lowN==1?'item':'items')+' hidden':'');
   if(!a.length){bestBox.hidden=true;restHead.hidden=true;list.innerHTML='<li class="empty">Nothing matches these filters. Choose <b>Everything</b> and <b>Everyone</b>, or untick the boxes above.</li>';return}
   // Best buys: the strongest picks that are not high risk and clear £15 profit, taken from the top of the current order.
-  const best=a.filter(isBest).slice(0,BEST);
+  let best=a.filter(isBest).slice(0,BEST);
+  // If fewer than three pass every rule, top up with the strongest near misses (pass the hard rules, miss one soft rule).
+  if(best.length<MINBEST){const near=a.filter(i=>!best.includes(i)&&hardOK(i)&&misses(i).length===1).sort((x,y)=>perWeek(y)-perWeek(x));best=best.concat(near.slice(0,MINBEST-best.length))}
   const rest=a.filter(i=>!best.includes(i));
   bestBox.hidden=!best.length;restHead.hidden=!(best.length&&rest.length);
   bestList.innerHTML=best.map((i,n)=>card(i,n)).join('');
@@ -283,7 +290,8 @@ function card(i,n){
     const dm=demand(i);
     const rv=risk(i);
     const route=bestRoute(i),sxp=sxPayout(i);
-    const tags=(isRare(i)?'<span class="tag rare">Rare find: sells higher on StockX</span>':'')+(isNew(i)?'<span class="tag new">New today</span>':'')+(d?'<span class="tag drop">Price dropped '+gbp(d)+'</span>':'')+(p<LOW?'<span class="tag low">Small profit</span>':'');
+    const nm=(!isBest(i)&&hardOK(i)&&misses(i).length===1)?misses(i)[0]:null;
+    const tags=(nm&&n<BEST?'<span class="tag low">Nearly: '+esc(nm)+'</span>':'')+(isRare(i)?'<span class="tag rare">Rare find: sells higher on StockX</span>':'')+(isNew(i)?'<span class="tag new">New today</span>':'')+(d?'<span class="tag drop">Price dropped '+gbp(d)+'</span>':'')+(p<LOW?'<span class="tag low">Small profit</span>':'');
     const riskLabel=rv.replace(/^./,c=>c.toUpperCase());
     const sat=i.saturation&&SAT[i.saturation]?SAT[i.saturation]:null;
     const cheapest=[typeof i.shopPrice==='number'?gbp(i.shopPrice)+' in shops':'',typeof i.ebayLow==='number'?gbp(i.ebayLow)+' on eBay':''].filter(Boolean);
