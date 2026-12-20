@@ -27,7 +27,7 @@ The page works out, for each item:
 - **Offer**: about 13% under the seller's own price (price before Vinted's fee).
 - **Demand** from `favs` per week since `listedAt`: Hot 7+, Steady 2–7, Slow under 2. **Likely to sell** comes from demand, or from saturation when demand is unknown.
 - **Best buys**: the top 5 that are not high risk and clear £15 profit. The rest show under **Worth a look**. Items under £5 profit are hidden by default.
-- **StockX route** (trainers): used only when `sx.n6 >= 2`. Expected StockX sale = min(median, ask − £1); payout = sale × 0.88 − £5; StockX profit = payout − price − £3. Profit shown is the better of the two routes. **Rare find** tag when StockX profit ≥ £30 and ≥ £25 more than Vinted/eBay.
+- **StockX route** (trainers): used only when `sx.n6 >= 2`. Expected StockX sale = min(median, ask − £1); payout = sale × 0.88 − £4 (StockX UK seller postage); StockX profit = payout − price − £3. Profit shown is the better of the two routes. **Rare find** tag when StockX profit ≥ £30 and ≥ £25 more than Vinted/eBay.
 - **Recently sold** lists the last 10 entries of `meta.salesLog`.
 
 ## Steps

@@ -203,7 +203,7 @@ function resale(i){const f=oddSize(i)?0.9:1;return [Math.round(i.resaleLow*f),Ma
 function profitLocal(i){const [lo,hi]=resale(i);return (lo+hi)/2-i.price-INBOUND-POST}
 // StockX route: only trusted when this exact size sold at least twice in the last 6 months.
 // Expected sale = the lower of the median recent sale and £1 under the cheapest ask; payout = 88% (fees) minus about £5 shipping.
-const SXFEE=0.12,SXSHIP=5;
+const SXFEE=0.12,SXSHIP=4;
 function sxSale(i){const s=i.sx;if(!s||!(s.n6>=2)||typeof s.median!=='number')return null;return typeof s.ask==='number'?Math.min(s.median,s.ask-1):s.median}
 function sxPayout(i){const p=sxSale(i);return p==null?null:p*(1-SXFEE)-SXSHIP}
 function profitSX(i){const p=sxPayout(i);return p==null?null:p-i.price-INBOUND}
