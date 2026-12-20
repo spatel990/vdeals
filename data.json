@@ -1,6 +1,6 @@
 {
  "meta": {
-  "updatedAt": 1797777388907,
+  "updatedAt": 1797779172181,
   "note": "Scan of new-with-tags listings from the last 2 weeks, checked against shop prices and live competition",
   "salesLog": [
    {
@@ -1243,18 +1243,18 @@
    "size": "UK 6.5",
    "price": 89.95,
    "rrp": 170,
-   "resaleLow": 140,
-   "resaleHigh": 160,
+   "resaleLow": 110,
+   "resaleHigh": 125,
    "risk": "low",
    "code": "L47866300",
-   "favs": 3,
+   "favs": 4,
    "ebayLow": 179,
    "listedAt": 1797664975213,
    "url": "https://www.vinted.co.uk/items/11261056017",
    "thumb": "https://images1.vinted.net/t/06_0145d_u9k4DXWw2b6zFztvFbrsPsJs/f800/1c5a3088.webp?s=bad220eb24ec303e75735994a4a147d252fc9c14",
    "note": "Box label shows XT-4 OG, Lunar Rock / Alloy / Ftw Silver, UK 6.5, tags on. Seller has 47 reviews at 100%. Small size, so it may take longer to sell.",
    "saturation": "low",
-   "satNote": "None in this colour new on eBay UK; other XT-4 OGs from £179",
+   "satNote": "XT-4 OGs sell new on eBay UK for about £89–130 (a Lunar Rock pair went for £120 on 18 Dec); Scorpion Shoes has sold some at £99",
    "shopPrice": null,
    "shopName": "Mostly sold out",
    "sx": {
@@ -1279,8 +1279,8 @@
    "ebaySold": {
     "n": 23,
     "days": 90,
-    "median": 104.95,
-    "note": "similar new items, UK sellers"
+    "median": 113,
+    "note": "XT-4 OG, all colours, new, UK sellers"
    },
    "trend": "flat",
    "trendNote": "Last two StockX sales £245 and £276"
@@ -1407,7 +1407,7 @@
    "resaleLow": 135,
    "resaleHigh": 150,
    "risk": "low",
-   "favs": 30,
+   "favs": 33,
    "ebayLow": 150,
    "listedAt": 1797680176232,
    "url": "https://www.vinted.co.uk/items/11268882385",
@@ -1488,7 +1488,7 @@
    "resaleHigh": 135,
    "risk": "low",
    "code": "U993WS",
-   "favs": 10,
+   "favs": 11,
    "ebayLow": 137.02,
    "listedAt": 1796552468796.0,
    "url": "https://www.vinted.co.uk/items/11180191974",
@@ -1545,7 +1545,7 @@
    "resaleLow": 115,
    "resaleHigh": 135,
    "risk": "medium",
-   "favs": 0,
+   "favs": 1,
    "ebayLow": 176.46,
    "listedAt": 1797688966846.0,
    "url": "https://www.vinted.co.uk/items/11274508347",
@@ -1575,6 +1575,39 @@
    },
    "trend": "falling",
    "trendNote": "Released in October; StockX asks have dropped to £150–180 and Footpatrol has it on sale at £135"
+  },
+  {
+   "id": "11260487729",
+   "name": "New Balance 991 Made in England, off-white (M991OW)",
+   "brand": "New Balance",
+   "cat": "shoes",
+   "gender": "men",
+   "size": "UK 8",
+   "price": 95.2,
+   "rrp": 220,
+   "resaleLow": 115,
+   "resaleHigh": 130,
+   "risk": "low",
+   "code": "M991OW",
+   "favs": 5,
+   "listedAt": 1797433572181.0,
+   "url": "https://www.vinted.co.uk/items/11260487729",
+   "thumb": "https://images1.vinted.net/t/01_004f6_HbPkkKZ3jWGHQjNJ6AzrqYyR/f800/e945243a.webp?s=ee83bf756159d7ab6244ec8db3a62498aa7e0007",
+   "note": "Box label reads M991OW, UK 8, Made in England. Seller has 909 reviews and offers proof of purchase. Scorpion Shoes sold this colour new for £133 in October.",
+   "saturation": "low",
+   "satNote": "Few new on eBay UK; recent sales £94–133",
+   "shopPrice": 133.49,
+   "shopName": "Scorpion Shoes (sale, October)",
+   "ebaySold": {
+    "n": 3,
+    "days": 90,
+    "median": 119.99,
+    "note": "991 Made in England, new, UK sellers"
+   },
+   "velocity": {
+    "ebaySold90": 3
+   },
+   "trend": "flat"
   }
  ]
 }
