@@ -10,108 +10,170 @@
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;
-  --bark:#1c1a17;--loam:#24211d;--flint:#3a352e;--bone:#eee7da;--stone:#a39a8c;--ember:#d06a2c;--ember-soft:#3a2617;
-  --sage:#a3b98a;--ochre:#d9ab4c;--brick:#df7258;
+  --night:#13203a;--deep:#0f1a30;--panel:#1a2946;--rule:#2a3b5c;--rule2:#344770;
+  --sand:#ebdfc6;--dune:#a8a28f;--dune2:#c9bfa8;
+  --glass:#8cc2ad;--brass:#d9b36a;--rust:#d9774f;
+  --glass-d:rgba(140,194,173,.16);--brass-d:rgba(217,179,106,.16);--rust-d:rgba(217,119,79,.16);
   --serif:"Newsreader",Georgia,serif;--sans:"Instrument Sans",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bark);color:var(--bone);font:18px/1.55 var(--sans);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+body{background:var(--night);color:var(--sand);font:17px/1.55 var(--sans);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 button,select{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:2px solid var(--ember);outline-offset:3px;border-radius:2px}
-.wrap{max-width:1000px;margin:0 auto;padding-inline:clamp(20px,4vw,40px)}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:clamp(18px,4vw,40px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* Masthead */
-header{padding-block:48px 28px}
-.top{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:flex-end;justify-content:space-between}
-h1{font:500 clamp(44px,6vw,64px)/1 var(--serif);letter-spacing:-.02em;margin:0;font-optical-sizing:auto}
-.status{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-#updated{color:var(--stone);font-size:16px}
-#refresh{display:inline-flex;align-items:center;gap:10px;background:transparent;border:1.5px solid var(--ember);color:var(--bone);border-radius:6px;padding:11px 20px;font-weight:600;font-size:17px;min-height:48px;transition:background .15s}
-#refresh:hover{background:var(--ember-soft)}
-#refresh svg{width:18px;height:18px;color:var(--ember)}
+header{padding-block:56px 30px;background:linear-gradient(180deg,var(--deep),var(--night))}
+.top{display:flex;flex-wrap:wrap;gap:22px 32px;align-items:flex-end;justify-content:space-between}
+h1{font:400 clamp(46px,6.4vw,70px)/.95 var(--serif);letter-spacing:-.025em;margin:0}
+h1 em{font-style:italic;color:var(--brass)}
+.sub1{color:var(--dune);font-size:16px;margin:12px 0 0;max-width:46ch}
+.status{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+#updated{color:var(--dune);font-size:15px}
+#refresh{display:inline-flex;align-items:center;gap:10px;background:var(--sand);border:0;color:var(--night);border-radius:999px;padding:12px 22px;font-weight:600;font-size:16px;min-height:48px;transition:background .15s}
+#refresh:hover{background:#fff4dc}
+#refresh svg{width:17px;height:17px}
 #refresh[aria-busy=true] svg{animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 /* Filters */
-.filters{border-block:1px solid var(--flint)}
-.frow{display:flex;flex-wrap:wrap;align-items:center;gap:14px 36px;padding-block:16px}
-.grp{display:flex;align-items:center;gap:4px}
-.grp>span{color:var(--stone);font-size:16px;margin-right:10px}
-.chip{background:none;border:0;border-bottom:2px solid transparent;padding:8px 10px;min-height:44px;font-size:17px;color:var(--stone);font-weight:500}
-.chip:hover{color:var(--bone)}
-.chip[aria-pressed=true]{color:var(--bone);border-bottom-color:var(--ember)}
-select{background:var(--loam);border:1px solid var(--flint);border-radius:6px;padding:9px 12px;min-height:44px;font-size:17px}
-.tog{display:flex;gap:10px;align-items:center;font-size:16px;color:var(--stone);min-height:44px;cursor:pointer}
-.tog input{width:20px;height:20px;accent-color:var(--ember);cursor:pointer}
+.filters{position:sticky;top:0;z-index:5;background:rgba(19,32,58,.94);backdrop-filter:blur(8px);border-block:1px solid var(--rule)}
+.frow{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding-block:14px}
+.grp{display:flex;align-items:center;gap:10px}
+.grp>span{color:var(--dune);font-size:15px}
+.seg{display:inline-flex;background:var(--deep);border:1px solid var(--rule);border-radius:999px;padding:3px}
+.chip{background:none;border:0;border-radius:999px;padding:7px 16px;min-height:40px;font-size:16px;color:var(--dune);font-weight:500;transition:background .15s,color .15s}
+.chip:hover{color:var(--sand)}
+.chip[aria-pressed=true]{background:var(--sand);color:var(--night)}
+select{background:var(--deep);border:1px solid var(--rule);border-radius:999px;padding:9px 16px;min-height:44px;font-size:16px}
+.tog{display:flex;gap:9px;align-items:center;font-size:15px;color:var(--dune);min-height:44px;cursor:pointer}
+.tog input{width:19px;height:19px;accent-color:var(--brass);cursor:pointer}
 
-/* List */
-main{padding-block:8px 48px}
-#count{color:var(--stone);font-size:16px;margin:22px 0 0}
+/* Sections */
+main{padding-block:6px 48px}
+#count{color:var(--dune);font-size:15px;margin:22px 0 0}
+.jump{display:flex;gap:10px;margin:14px 0 0}
+.jump a{font-size:15px;text-decoration:none;border:1px solid var(--rule2);border-radius:999px;padding:6px 14px;color:var(--dune2)}
+.jump a:hover{border-color:var(--sand);color:var(--sand)}
+.catsec{margin-top:52px}
+.cathead{display:flex;align-items:baseline;gap:14px;font:400 clamp(40px,5.4vw,56px)/1 var(--serif);letter-spacing:-.02em;margin:0;padding-bottom:16px;border-bottom:1px solid var(--rule2)}
+.cathead small{font:500 15px/1 var(--sans);color:var(--dune);letter-spacing:0}
+.best{margin-top:26px;padding:6px clamp(16px,3vw,30px) 4px;background:linear-gradient(180deg,rgba(217,179,106,.07),rgba(217,179,106,0) 220px);border:1px solid rgba(217,179,106,.28);border-radius:22px}
+.best>h3,.resthead{font:500 clamp(24px,3vw,30px)/1.1 var(--serif);margin:22px 0 0}
+.best>h3{color:var(--brass)}
+.lede{color:var(--dune);font-size:15px;margin:6px 0 0;max-width:70ch}
+.resthead{margin-top:44px}
 .list{list-style:none;margin:0;padding:0}
-.card{display:grid;grid-template-columns:210px minmax(0,1fr);gap:36px;padding-block:36px;border-bottom:1px solid var(--flint)}
-.pic{width:210px;aspect-ratio:3/4;height:auto;border-radius:4px;object-fit:cover;background:var(--loam);display:block}
-.nopic{display:grid;place-items:center;color:var(--stone);font-size:15px}
-.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;color:var(--stone);font-size:16px}
-.rank{font:italic 400 20px/1 var(--serif);color:var(--stone)}
-.tag{font-size:14px;font-weight:600;border-radius:4px;padding:2px 8px;border:1px solid currentColor}
-.tag.new{color:var(--ember)}
-.tag.drop{color:var(--sage)}
-.tag.low{color:var(--brick)}
-.tag.rare{color:var(--ochre)}
-.name{display:block;font:500 clamp(24px,3vw,30px)/1.2 var(--serif);text-decoration:none;margin:8px 0 22px;max-width:28ch;text-wrap:balance}
-.name:hover{text-decoration:underline;text-decoration-color:var(--ember);text-underline-offset:5px;text-decoration-thickness:2px}
-.ledger{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px;padding-bottom:22px;border-bottom:1px solid var(--flint)}
-.trade{display:grid;gap:2px;font-size:19px}
-.trade span{color:var(--stone);display:inline-block;min-width:7.5em}
-.trade s{color:var(--stone);font-size:16px;margin-left:6px}
-.gain{text-align:right}
-.gain b{display:block;font:500 clamp(48px,6vw,64px)/.9 var(--serif);color:var(--ember);letter-spacing:-.02em}
-.gain b.neg{color:var(--brick)}
-.gain small{color:var(--stone);font-size:15px}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 28px;margin:20px 0 0}
-.facts dt{color:var(--stone);font-size:15px}
-.facts dd{margin:2px 0 0;font-size:17px;font-weight:500}
-.facts dd small{display:block;font-weight:400;color:var(--stone);font-size:15px}
-.spd.fast{color:var(--sage)}.spd.slow{color:var(--brick)}.facts dd.high{color:var(--brick)}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;vertical-align:1px}
-.low .dot,.dot.low{background:var(--sage)}.medium .dot,.dot.medium{background:var(--ochre)}.high .dot,.dot.high{background:var(--brick)}
-.note{margin:20px 0 0;font:italic 400 19px/1.5 var(--serif);color:#cfc6b6;max-width:60ch}
-.empty{padding:48px 0;color:var(--stone);font-size:19px}
-main h2{font:500 clamp(30px,4vw,38px)/1.1 var(--serif);margin:44px 0 0;letter-spacing:-.01em}
-.best h2{color:var(--ember)}
-.lede{color:var(--stone);font-size:16px;margin:8px 0 0}
-.best .list{border-bottom:2px solid var(--ember)}
-.resthead{margin-top:56px}
-.catsec{margin-top:40px;padding-top:8px;border-top:3px solid var(--bone)}
-.catsec>h2.cathead{font-size:clamp(38px,5vw,52px);margin-top:20px}
-.catsec .best h2,.catsec .resthead{font-size:clamp(24px,3vw,30px)}
-.catsec .best h2{margin-top:24px}
-.jump{display:flex;gap:16px;margin:10px 0 0;font-size:16px}.jump a{color:var(--bone)}
-.trade small.sub{color:var(--stone);font-size:15px}
-.soldbox{margin-top:56px}
-.soldbox ul{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--flint)}
-.soldbox li{display:grid;grid-template-columns:minmax(0,1fr) 90px 200px;gap:16px;padding:12px 0;border-bottom:1px solid var(--flint);font-size:17px}
+.empty{padding:40px 0;color:var(--dune);font-size:18px}
+
+/* Card */
+.card{display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(20px,3.4vw,38px);padding-block:32px;border-bottom:1px solid var(--rule)}
+.best .card:last-child{border-bottom:0}
+.picwrap{position:relative;align-self:start}
+.pic{width:200px;aspect-ratio:3/4;height:auto;border-radius:16px;object-fit:cover;background:var(--panel);display:block}
+.nopic{display:grid;place-items:center;color:var(--dune);font-size:14px}
+.badge{position:absolute;left:10px;bottom:10px;display:flex;align-items:center;gap:6px;background:rgba(15,26,48,.86);backdrop-filter:blur(6px);border-radius:999px;padding:5px 10px 5px 7px;font-size:13px;font-weight:600}
+.badge svg{width:16px;height:16px}
+.badge.ok{color:var(--glass)}.badge.chk{color:var(--brass)}
+.rank{position:absolute;top:10px;left:10px;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:var(--sand);color:var(--night);font:600 15px/1 var(--sans)}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:var(--dune);font-size:15px}
+.tag{font-size:13px;font-weight:600;border-radius:999px;padding:4px 11px}
+.tag.new{background:var(--glass-d);color:var(--glass)}
+.tag.drop{background:var(--glass-d);color:var(--glass)}
+.tag.low{background:var(--rust-d);color:var(--rust)}
+.tag.rare{background:var(--brass-d);color:var(--brass)}
+.name{display:block;font:400 clamp(25px,3vw,31px)/1.18 var(--serif);text-decoration:none;margin:10px 0 22px;max-width:30ch;text-wrap:balance}
+.name:hover{text-decoration:underline;text-decoration-color:var(--brass);text-underline-offset:6px;text-decoration-thickness:1.5px}
+
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 30px;align-items:center}
+.trade{display:grid;gap:6px;font-size:18px}
+.trade>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}
+.trade span{color:var(--dune);font-size:15px;min-width:6.6em}
+.trade s{color:var(--dune);font-size:15px}
+.trade small{color:var(--dune);font-size:14px}
+.ring{display:grid;place-items:center;position:relative;width:150px;height:150px}
+.ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ring .inner{text-align:center;position:relative}
+.ring b{display:block;font:400 38px/1 var(--serif);letter-spacing:-.02em}
+.ring small{display:block;color:var(--dune);font-size:13px;margin-top:4px;line-height:1.25}
+.ring.good b{color:var(--glass)}.ring.mid b{color:var(--brass)}.ring.bad b{color:var(--rust)}
+.ringcap{grid-column:2;text-align:center;color:var(--dune);font-size:13px;margin-top:-10px}
+
+/* Price vs market */
+.mkt{margin:26px 0 0;padding:18px 20px 16px;background:var(--panel);border-radius:16px}
+.mkt h4,.sig h4{margin:0;font:500 14px/1.2 var(--sans);color:var(--dune)}
+.track{position:relative;height:40px;margin:14px 6px 4px}
+.track .line{position:absolute;left:0;right:0;top:18px;height:3px;border-radius:3px;background:var(--rule2)}
+.track .band{position:absolute;top:13px;height:13px;border-radius:7px;background:rgba(140,194,173,.38);border:1px solid var(--glass)}
+.track .mk{position:absolute;top:8px;width:0;height:24px}
+.track .mk i{position:absolute;left:-7px;top:5px;width:14px;height:14px;border-radius:50%;border:2.5px solid var(--night)}
+.track .mk.pay i{background:var(--sand);width:18px;height:18px;left:-9px;top:3px}
+.track .mk.sx i{background:var(--brass);border-radius:3px;transform:rotate(45deg)}
+.track .mk.shop i{background:var(--dune);border-radius:3px}
+.track .mk.rrp i{background:transparent;border:2px solid var(--dune2)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--dune2);margin-top:6px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%}
+.legend .pay i{background:var(--sand)}.legend .sell i{background:rgba(140,194,173,.5);border:1px solid var(--glass);border-radius:4px;width:16px}
+.legend .sx i{background:var(--brass);border-radius:2px;transform:rotate(45deg)}.legend .shop i{background:var(--dune);border-radius:2px}.legend .rrp i{border:2px solid var(--dune2)}
+.legend b{color:var(--sand);font-weight:600}
+
+/* Signals */
+.sigs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.sig{padding:14px 14px 12px;border:1px solid var(--rule);border-radius:14px}
+.pips{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:10px 0 8px}
+.pips i{height:7px;border-radius:4px;background:var(--rule)}
+.sig.good .on{background:var(--glass)}.sig.mid .on{background:var(--brass)}.sig.bad .on{background:var(--rust)}
+.sig strong{display:block;font-weight:600;font-size:17px}
+.sig.good strong{color:var(--glass)}.sig.mid strong{color:var(--brass)}.sig.bad strong{color:var(--rust)}
+.sig small{display:block;color:var(--dune);font-size:13.5px;line-height:1.35;margin-top:2px}
+
+/* Facts */
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 26px;margin:22px 0 0}
+.facts dt{color:var(--dune);font-size:14px}
+.facts dd{margin:2px 0 0;font-size:16.5px;font-weight:500}
+.facts dd small{display:block;font-weight:400;color:var(--dune);font-size:14px;line-height:1.4}
+.facts dd.high{color:var(--rust)}
+.note{margin:22px 0 0;padding-left:16px;border-left:2px solid var(--brass);font:italic 400 18.5px/1.5 var(--serif);color:var(--dune2);max-width:62ch}
+
+/* Sold */
+.soldbox{margin-top:64px}
+.soldbox h2{font:400 clamp(30px,4vw,40px)/1.1 var(--serif);margin:0}
+.soldbox ul{list-style:none;margin:18px 0 0;padding:0}
+.soldbox li{display:grid;grid-template-columns:minmax(0,1fr) 80px 190px;gap:16px;align-items:center;padding:13px 0;border-bottom:1px solid var(--rule);font-size:16px}
 .soldbox li span:nth-child(2){text-align:right}
-.soldbox li span:last-child{color:var(--stone)}
-@media(max-width:760px){.soldbox li{grid-template-columns:minmax(0,1fr) 70px;}.soldbox li span:last-child{grid-column:1/-1}}
-@media(max-width:760px){.card{grid-template-columns:120px minmax(0,1fr);gap:20px}.pic{width:120px}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.gain{text-align:left}}
+.soldbox li span:last-child{color:var(--dune)}
+.soldbox .fast{color:var(--glass)!important}
+
+@media(max-width:820px){.sigs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+  .card{grid-template-columns:minmax(0,1fr)}
+  .picwrap{display:grid;grid-template-columns:130px minmax(0,1fr);gap:16px;align-items:end}
+  .pic{width:130px}
+  .head{grid-template-columns:minmax(0,1fr)}
+  .ring{justify-self:start}.ringcap{grid-column:1;text-align:left;margin-top:0}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .soldbox li{grid-template-columns:minmax(0,1fr) 70px}.soldbox li span:last-child{grid-column:1/-1}
+}
 
 /* Help */
-.help{border-top:1px solid var(--flint);padding-block:28px 64px}
-.help summary{cursor:pointer;font:500 24px/1.3 var(--serif);list-style:none;display:flex;align-items:center;gap:12px;min-height:44px}
-.help summary::before{content:"+";color:var(--ember);font:400 28px/1 var(--sans);width:20px}
+.help{border-top:1px solid var(--rule);padding-block:28px 64px;background:var(--deep)}
+.help summary{cursor:pointer;font:400 25px/1.3 var(--serif);list-style:none;display:flex;align-items:center;gap:12px;min-height:44px}
+.help summary::before{content:"+";color:var(--brass);font:400 26px/1 var(--sans);width:20px}
 .help details[open] summary::before{content:"−"}
-.help ul{margin:16px 0 0;padding-left:1.1em;max-width:66ch;color:#d8d0c2}
+.help ul{margin:16px 0 0;padding-left:1.1em;max-width:68ch;color:var(--dune2)}
 .help li{margin-bottom:10px}
-.help b{color:var(--bone);font-weight:600}
+.help b{color:var(--sand);font-weight:600}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.dot.low{background:var(--glass)}.dot.medium{background:var(--brass)}.dot.high{background:var(--rust)}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap top">
-    <h1>Deal Finder</h1>
+    <div><h1>Deal <em>Finder</em></h1><p class="sub1">New-with-tags finds on Vinted that resell for more, with the numbers that matter at a glance.</p></div>
     <div class="status">
       <span id="updated" aria-live="polite">Loading the latest list…</span>
       <button id="refresh" type="button" aria-busy="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>Refresh</button>
@@ -121,16 +183,16 @@ main h2{font:500 clamp(30px,4vw,38px)/1.1 var(--serif);margin:44px 0 0;letter-sp
 
 <section class="filters" aria-label="Filters">
   <div class="wrap frow">
-    <div class="grp" role="group" aria-label="Type"><span>Show</span>
+    <div class="grp" role="group" aria-label="Type"><span>Show</span><div class="seg">
       <button class="chip" type="button" data-f="cat" data-v="all" aria-pressed="true">Everything</button>
       <button class="chip" type="button" data-f="cat" data-v="clothes" aria-pressed="false">Clothes</button>
       <button class="chip" type="button" data-f="cat" data-v="shoes" aria-pressed="false">Shoes</button>
-    </div>
-    <div class="grp" role="group" aria-label="For"><span>For</span>
+    </div></div>
+    <div class="grp" role="group" aria-label="For"><span>For</span><div class="seg">
       <button class="chip" type="button" data-f="gender" data-v="all" aria-pressed="true">Everyone</button>
       <button class="chip" type="button" data-f="gender" data-v="men" aria-pressed="false">Men</button>
       <button class="chip" type="button" data-f="gender" data-v="women" aria-pressed="false">Women</button>
-    </div>
+    </div></div>
     <div class="grp"><span>Sort</span>
       <select id="sort" aria-label="Sort by">
         <option value="week">Best profit per week</option>
@@ -168,11 +230,13 @@ main h2{font:500 clamp(30px,4vw,38px)/1.1 var(--serif);margin:44px 0 0;letter-sp
         <li><b>You pay</b> is the Vinted price, including Vinted's buyer fee but not postage.</li>
         <li><b>Sells for</b> is what it is likely to sell for new. It is never set above the cheapest new price in shops or on eBay, because buyers would just buy it there. Less common sizes have it cut by 10%. It is a guide, not a promise.</li>
         <li><b>Offer</b> is a sensible first offer, about 13% under the seller's price. Many sellers accept, or reply with a price in between.</li>
-        <li>The big orange number is the <b>profit after all postage</b>: the middle selling price, minus what you pay, minus about £3 for delivery to you and about £3.50 to post it on.</li>
+        <li>The <b>ring</b> shows the profit after all postage (the middle selling price, minus what you pay, minus about £3 for delivery to you and about £3.50 to post it on). The more of the ring is filled, the bigger the return on what you pay: a full ring is double your money. Green means the return is good for the price, gold means it is below target, red means a loss.</li>
+        <li>The <b>price line</b> shows where the Vinted price (the large sand dot) sits against what it sells for (the green band), StockX (gold diamond), the cheapest new price in shops or on eBay (grey square) and the original price (open circle). The further left the sand dot is from the rest, the better the deal.</li>
+        <li>The four <b>meters</b> (Speed, Demand, Competition, Risk) each light one, two or three bars. Green is good, gold is middling, red needs care.</li>
         <li><b>Demand</b> is how fast buyers are saving the listing as a favourite. Hot is 7 or more a week, Steady is 2 to 7, Slow is fewer. <b>Likely to sell</b> is a rough guide to how long it may take to sell on.</li>
         <li><b>On StockX</b> shows what this exact size has been selling for on StockX, and what you would receive after StockX's fees (about 12%) and shipping. It is only used when that size has sold at least twice in the last 6 months. If StockX pays more, the profit uses StockX and the card says so. <b>Rare find</b> means StockX pays at least £25 more than selling on Vinted or eBay.</li>
         <li><b>Style code</b> is the product code read from the tag or label, which confirms exactly which model and colour it is. Until it has been checked, the risk is shown as at least medium.</li>
-        <li><b>Risk</b>: <span class="low"><span class="dot"></span>Low</span> trusted seller and rarely faked. <span class="medium"><span class="dot"></span>Medium</span> check the label photos first. <span class="high"><span class="dot"></span>High</span> often faked; only buy with clear tag photos.</li>
+        <li><b>Risk</b>: <span><span class="dot low"></span>Low</span> trusted seller and rarely faked. <span><span class="dot medium"></span>Medium</span> check the label photos first. <span><span class="dot high"></span>High</span> often faked; only buy with clear tag photos.</li>
         <li><b>Competition</b>: Quiet means few others are selling it new. Busy means lots of identical items for sale, so it may sell for less or take longer.</li>
         <li><b>New today</b> means it was listed in the last 24 hours. <b>Price dropped</b> means the seller lowered the price since the last check.</li>
         <li><b>Refresh</b> loads the newest list. The list is updated after each Vinted check, so if nothing has changed it says "Already up to date". Sold items are removed at each check.</li>
@@ -276,56 +340,80 @@ function render(){
     if(best.length<MINBEST){const near=a.filter(i=>!best.includes(i)&&hardOK(i)&&misses(i).length===1).sort((x,y)=>perWeek(y)-perWeek(x));best=best.concat(near.slice(0,MINBEST-best.length))}
     best.forEach(i=>st.bestIds.add(i.id));
     const rest=a.filter(i=>!best.includes(i));
-    let h='<section class="catsec" id="sec-'+c+'"><h2 class="cathead">'+label+'</h2>';
+    let h='<section class="catsec" id="sec-'+c+'"><h2 class="cathead">'+label+'<small>'+a.length+(a.length==1?' deal':' deals')+'</small></h2>';
     if(!a.length)h+='<ol class="list"><li class="empty">No '+label.toLowerCase()+' match these filters right now.</li></ol>';
-    if(best.length)h+='<div class="best"><h2>Best buys</h2><p class="lede">The strongest '+label.toLowerCase()+' right now: at least £15 profit, quick to sell, and no loss even at the safe exit price. If fewer than three pass every check, the closest ones are added and marked “Nearly”.</p><ol class="list">'+best.map((i,n)=>card(i,n)).join('')+'</ol></div>';
-    if(rest.length)h+=(best.length?'<h2 class="resthead">Worth a look</h2>':'')+'<ol class="list">'+rest.map((i,n)=>card(i,n+best.length)).join('')+'</ol>';
+    if(best.length)h+='<div class="best"><h3>Best buys</h3><p class="lede">The strongest '+label.toLowerCase()+' right now: at least £15 profit, quick to sell, and no loss even at the safe exit price. If fewer than three pass every check, the closest ones are added and marked “Nearly”.</p><ol class="list">'+best.map((i,n)=>card(i,n)).join('')+'</ol></div>';
+    if(rest.length)h+=(best.length?'<h3 class="resthead">Worth a look</h3>':'')+'<ol class="list">'+rest.map((i,n)=>card(i,n+best.length)).join('')+'</ol>';
     parts.push(h+'</section>');
   }
   box.innerHTML=(cats.length>1?'<nav class="jump" aria-label="Jump to"><a href="#sec-shoes">Shoes</a><a href="#sec-clothes">Clothes</a></nav>':'')+parts.join('');
   $('#count').textContent=(shown?('Showing '+shown+(shown==1?' deal':' deals')):'No deals match')+(hidden?', with '+hidden+' small-profit '+(hidden==1?'item':'items')+' hidden':'');
   document.querySelectorAll('img.pic').forEach(im=>im.addEventListener('error',()=>{const d=document.createElement('div');d.className='pic nopic';d.textContent='Photo on Vinted';im.replaceWith(d)},{once:true}));
 }
+// ---- Visual pieces ----
+const SHIELD='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/>';
+function ringHTML(i,p,route){
+  const r=roi(i),need=roiNeed(i);const cls=p<0?'bad':(r>=need?'good':'mid');
+  const frac=Math.max(0,Math.min(1,r/1)),C=2*Math.PI*64;
+  const col={good:'var(--glass)',mid:'var(--brass)',bad:'var(--rust)'}[cls];
+  return '<div><div class="ring '+cls+'" role="img" aria-label="Profit '+(p>=0?'':'minus ')+gbp(Math.abs(Math.round(p)))+', '+Math.round(r*100)+' percent return">'+
+    '<svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="64" fill="none" stroke="var(--rule)" stroke-width="9"/>'+
+    '<circle cx="75" cy="75" r="64" fill="none" stroke="'+col+'" stroke-width="9" stroke-linecap="round" stroke-dasharray="'+(C*frac).toFixed(1)+' '+C.toFixed(1)+'"/></svg>'+
+    '<div class="inner"><b>'+(p>=0?'+':'−')+gbp(Math.abs(Math.round(p)))+'</b><small>'+Math.round(r*100)+'% return</small></div></div>'+
+    '<div class="ringcap">'+(route==='stockx'?'profit selling on StockX':'profit after all postage')+'</div></div>'}
+function marketHTML(i){
+  const [lo,hi]=resale(i);const sx=sxSale(i);
+  const shop=[typeof i.shopPrice==='number'?i.shopPrice:null,typeof i.ebayLow==='number'?i.ebayLow:null].filter(x=>x!=null);const cheap=shop.length?Math.min(...shop):null;
+  const vals=[i.price,lo,hi,sx,cheap,i.rrp].filter(x=>typeof x==='number'&&x>0);
+  const mn=Math.min(...vals)*0.85,mx=Math.max(...vals)*1.04;const pos=v=>((v-mn)/(mx-mn)*100).toFixed(1)+'%';
+  let t='<div class="track" aria-hidden="true"><div class="line"></div><div class="band" style="left:'+pos(lo)+';width:calc('+pos(hi)+' - '+pos(lo)+' + 2px)"></div>';
+  if(i.rrp)t+='<div class="mk rrp" style="left:'+pos(i.rrp)+'"><i></i></div>';
+  if(cheap!=null)t+='<div class="mk shop" style="left:'+pos(cheap)+'"><i></i></div>';
+  if(sx!=null)t+='<div class="mk sx" style="left:'+pos(sx)+'"><i></i></div>';
+  t+='<div class="mk pay" style="left:'+pos(i.price)+'"><i></i></div></div>';
+  const lg='<div class="legend"><span class="pay"><i></i>You pay <b>'+gbp(i.price)+'</b></span><span class="sell"><i></i>Sells for <b>'+gbp(lo)+'–'+gbp(hi)+'</b></span>'+(sx!=null?'<span class="sx"><i></i>StockX <b>'+gbp(Math.round(sx))+'</b></span>':'')+(cheap!=null?'<span class="shop"><i></i>Cheapest new <b>'+gbp(cheap)+'</b></span>':'')+(i.rrp?'<span class="rrp"><i></i>Original <b>'+gbp(i.rrp)+'</b></span>':'')+'</div>';
+  return '<div class="mkt"><h4>Price against the market</h4>'+t+lg+'</div>'}
+function sig(title,level,word,sub){const n={good:1,mid:2,bad:3,none:0}[level];const pips=[0,1,2].map(k=>'<i'+(level!=='none'&&k<n?' class="on"':'')+'></i>').join('');
+  return '<div class="sig '+level+'"><h4>'+title+'</h4><div class="pips" aria-hidden="true">'+pips+'</div><strong>'+word+'</strong>'+(sub?'<small>'+sub+'</small>':'')+'</div>'}
 function card(i,n){
     const url=/^https:\/\/www\.vinted\.co\.uk\//.test(i.url||'')?i.url:'#';
     const okThumb=/^thumbs\/\d+\.jpg$/.test(i.thumb||'')||/^https:\/\/images1\.vinted\.net\/[^"'<>\s]+$/.test(i.thumb||'');
     const img=okThumb?'<img class="pic" alt="" loading="lazy" referrerpolicy="no-referrer" src="'+esc(i.thumb)+'">':'<div class="pic nopic">Photo on Vinted</div>';
-    const p=profit(i);
-    const d=drop(i);
-    const odd=oddSize(i);
-    const [lo,hi]=resale(i);
+    const p=profit(i),d=drop(i),odd=oddSize(i);
     const [ofr,ofrPay]=offer(i);
-    const dm=demand(i);
-    const rv=risk(i);
-    const route=bestRoute(i),sxp=sxPayout(i);
+    const dm=demand(i),rv=risk(i),route=bestRoute(i),sxp=sxPayout(i);
     const nm=(st.bestIds&&st.bestIds.has(i.id)&&!isBest(i))?misses(i)[0]:null;
     const tags=(nm?'<span class="tag low">Nearly: '+esc(nm)+'</span>':'')+(isRare(i)?'<span class="tag rare">Rare find: sells higher on StockX</span>':'')+(isNew(i)?'<span class="tag new">New today</span>':'')+(d?'<span class="tag drop">Price dropped '+gbp(d)+'</span>':'')+(p<LOW?'<span class="tag low">Small profit</span>':'');
-    const riskLabel=rv.replace(/^./,c=>c.toUpperCase());
     const sat=i.saturation&&SAT[i.saturation]?SAT[i.saturation]:null;
-    const cheapest=[typeof i.shopPrice==='number'?gbp(i.shopPrice)+' in shops':'',typeof i.ebayLow==='number'?gbp(i.ebayLow)+' on eBay':''].filter(Boolean);
-    return '<li class="card">'+img+'<div>'+
-    '<div class="meta"><span class="rank">'+(n+1)+'</span>'+(String(i.name||'').toLowerCase().startsWith(String(i.brand||'').toLowerCase())?'':'<span>'+esc(i.brand)+'</span>')+tags+'</div>'+
+    const cheapest=[typeof i.shopPrice==='number'?gbp(i.shopPrice)+' in shops'+(i.shopName?' ('+esc(i.shopName)+')':''):'',typeof i.ebayLow==='number'?gbp(i.ebayLow)+' on eBay':''].filter(Boolean);
+    const sp=speed(i),ws=weeklySales(i);
+    const badge=i.code?'<span class="badge ok">'+SHIELD+'<path d="M9 12l2 2 4-4"/></svg>Code checked</span>':'<span class="badge chk">'+SHIELD+'<path d="M12 8v4M12 16h.01"/></svg>Check label</span>';
+    const sigs='<div class="sigs">'+
+      sig('Speed',{Fast:'good',Medium:'mid',Slow:'bad'}[sp],sp,'About '+expDays(i)+' days'+(ws!=null?'<br>'+(Math.round(ws*10)/10)+' similar sales a week':''))+
+      sig('Demand',dm?{Hot:'good',Steady:'mid',Slow:'bad'}[dm[0]]:'none',dm?dm[0]:'Not measured',typeof i.favs==='number'?i.favs+(i.favs==1?' favourite':' favourites')+' so far':'')+
+      sig('Competition',sat?{low:'good',medium:'mid',high:'bad'}[i.saturation]:'none',sat?sat[0]:'Not checked',sat?esc(i.satNote||sat[1]):'')+
+      sig('Risk',{low:'good',medium:'mid',high:'bad'}[rv],rv.replace(/^./,c=>c.toUpperCase()),{low:'Trusted seller, rarely faked',medium:'Check the label photos first',high:'Often faked: clear tag photos only'}[rv])+
+    '</div>';
+    return '<li class="card"><div class="picwrap"><div style="position:relative">'+img+'<span class="rank">'+(n+1)+'</span>'+badge+'</div></div><div>'+
+    '<div class="meta">'+(String(i.name||'').toLowerCase().startsWith(String(i.brand||'').toLowerCase())?'':'<span>'+esc(i.brand)+'</span>')+tags+'</div>'+
     '<a class="name" href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(i.name)+'</a>'+
-    '<div class="ledger"><div class="trade">'+
-      '<div><span>You pay</span>'+gbp(i.price)+(d?'<s>'+gbp(i.prevPrice)+'</s>':'')+'</div>'+
-      '<div><span>Sells for</span>about '+gbp(lo)+'–'+gbp(hi)+'</div>'+
-      '<div><span>Offer</span>£'+ofr+'<small class="sub"> (you’d pay '+gbp(Math.round(ofrPay*100)/100)+')</small></div>'+
-      (sxp!=null?'<div><span>On StockX</span>about '+gbp(Math.round(sxSale(i)))+'<small class="sub"> (you’d get about '+gbp(Math.round(sxp))+')</small></div>':'')+
-    '</div><div class="gain"><b'+(p<0?' class="neg"':'')+'>'+(p>=0?'+':'−')+gbp(Math.abs(Math.round(p)))+'</b><small>'+(route==='stockx'?'profit selling on StockX':'profit after all postage')+'</small></div></div>'+
+    '<div class="head"><div class="trade">'+
+      '<div><span>You pay</span>'+gbp(i.price)+(d?' <s>'+gbp(i.prevPrice)+'</s>':'')+'</div>'+
+      '<div><span>Sells for</span>about '+gbp(resale(i)[0])+'–'+gbp(resale(i)[1])+'</div>'+
+      '<div><span>Offer</span>£'+ofr+' <small>you’d pay '+gbp(Math.round(ofrPay*100)/100)+'</small></div>'+
+      (sxp!=null?'<div><span>On StockX</span>about '+gbp(Math.round(sxSale(i)))+' <small>you’d get about '+gbp(Math.round(sxp))+'</small></div>':'')+
+    '</div>'+ringHTML(i,p,route)+'</div>'+
+    marketHTML(i)+sigs+
     '<dl class="facts">'+
-    '<div><dt>Risk</dt><dd class="'+esc(rv)+'"><span class="dot"></span>'+esc(riskLabel)+'</dd></div>'+
-    '<div><dt>Size</dt><dd>'+esc(i.size)+'<small>'+(i.gender==='women'?'Women':'Men')+'’s '+(i.cat==='shoes'?'shoes':'clothing')+(odd?' · less common size, resale cut 10%':'')+'</small></dd></div>'+
+    '<div><dt>Size</dt><dd>'+esc(i.size)+'<small>'+(i.gender==='women'?'Women':'Men')+'’s '+(i.cat==='shoes'?'shoes':'clothing')+(odd?', less common size (resale cut 10%)':'')+'</small></dd></div>'+
     '<div><dt>Listed</dt><dd>'+esc(ago(i.listedAt))+'</dd></div>'+
-    '<div><dt>Demand</dt><dd>'+(dm?dm[0]:'Not measured')+'<small>'+(dm?(typeof i.favs==='number'?i.favs+(i.favs==1?' favourite':' favourites')+' so far':''):'')+'</small></dd></div>'+
-    '<div><dt>Speed</dt><dd class="spd '+speed(i).toLowerCase()+'">'+speed(i)+'<small>About '+expDays(i)+' days to sell'+(weeklySales(i)!=null?' · about '+(Math.round(weeklySales(i)*10)/10)+' similar sales a week':'')+'</small></dd></div>'+
-    '<div><dt>Profit per week</dt><dd>'+(p>=0?'+':'−')+gbp(Math.abs(Math.round(perWeek(i))))+'<small>'+Math.round(roi(i)*100)+'% return on what you pay</small></dd></div>'+
-    '<div><dt>Safe exit</dt><dd'+(exitProfit(i)<0?' class="high"':'')+'>'+(exitRoute(i)==='stockx'?'StockX at '+gbp(Math.round(sxSale(i)*0.92)):'Sell for '+gbp(exitPrice(i)))+'<small>Should go within a week; '+(exitProfit(i)>=0?'still +':'a loss of ')+gbp(Math.abs(Math.round(exitProfit(i))))+'</small></dd></div>'+
-    (i.trend?'<div><dt>Price trend</dt><dd>'+({rising:'Rising',flat:'Steady',falling:'Falling'}[i.trend]||esc(i.trend))+(i.trendNote?'<small>'+esc(i.trendNote)+'</small>':'')+'</dd></div>':'')+
-    (i.ebaySold?'<div><dt>eBay UK, sold</dt><dd>'+i.ebaySold.n+' similar sold new'+(i.ebaySold.days?' in '+i.ebaySold.days+' days':'')+'<small>'+(typeof i.ebaySold.median==='number'?'Typical price '+gbp(i.ebaySold.median):'')+'</small></dd></div>':'')+
-    (sat?'<div><dt>Competition</dt><dd>'+sat[0]+'<small>'+esc(i.satNote||sat[1])+'</small></dd></div>':'')+
+    '<div><dt>Profit per week</dt><dd>'+(p>=0?'+':'−')+gbp(Math.abs(Math.round(perWeek(i))))+'<small>if it sells in about '+expDays(i)+' days</small></dd></div>'+
+    '<div><dt>Safe exit</dt><dd'+(exitProfit(i)<0?' class="high"':'')+'>'+(exitRoute(i)==='stockx'?'StockX at '+gbp(Math.round(sxSale(i)*0.92)):'Sell for '+gbp(exitPrice(i)))+'<small>A quick-sale price; '+(exitProfit(i)>=0?'still +':'a loss of ')+gbp(Math.abs(Math.round(exitProfit(i))))+'</small></dd></div>'+
+    (i.trend?'<div><dt>Price trend</dt><dd>'+({rising:'Rising',flat:'Steady',steady:'Steady',falling:'Falling'}[i.trend]||esc(i.trend))+(i.trendNote?'<small>'+esc(i.trendNote)+'</small>':'')+'</dd></div>':'')+
+    (i.ebaySold?'<div><dt>eBay UK, sold</dt><dd>'+i.ebaySold.n+' sold new'+(i.ebaySold.days?' in '+i.ebaySold.days+' days':'')+'<small>'+(typeof i.ebaySold.median==='number'?'Typical price '+gbp(i.ebaySold.median):'')+'</small></dd></div>':'')+
     '<div><dt>Original price</dt><dd>'+(i.rrp?gbp(i.rrp):'Unknown')+'</dd></div>'+
     (cheapest.length?'<div><dt>Cheapest new</dt><dd>'+cheapest[0]+(cheapest[1]?'<small>'+cheapest[1]+'</small>':'')+'</dd></div>':'')+
-    (i.sx?'<div><dt>StockX, this size</dt><dd>'+(i.sx.n6>=2?(i.sx.n6+' sales in 6 months'):(i.sx.found===false?'Not sold on StockX':(i.sx.n6===null?'Sales history not checked':'Too few sales to trust')))+'<small>'+(i.sx.found===false?'Sell on Vinted or eBay':((typeof i.sx.ask==='number'?'Cheapest ask '+gbp(i.sx.ask):'No asks')+(typeof i.sx.last==='number'?' · last sale '+gbp(i.sx.last):'')))+'</small></dd></div>':'')+
+    (i.sx?'<div><dt>StockX, this size</dt><dd>'+(i.sx.n6>=2?(i.sx.n6+' sales in 6 months'):(i.sx.found===false?'Not sold on StockX':(i.sx.n6===null?'Sales not checked':'Too few sales to trust')))+'<small>'+(i.sx.found===false?'Sell on Vinted or eBay':((typeof i.sx.ask==='number'?'Cheapest ask '+gbp(i.sx.ask):'No asks')+(typeof i.sx.last==='number'?', last sale '+gbp(i.sx.last):'')))+'</small></dd></div>':'')+
     '<div><dt>Best place to sell</dt><dd>'+(route==='stockx'?'StockX':'Vinted or eBay')+'<small>'+(route==='stockx'?'Pays more after fees for this size':(i.cat==='shoes'&&i.sx?'StockX would not pay more':'Best for this item'))+'</small></dd></div>'+
     '<div><dt>Style code</dt><dd>'+(i.code?esc(i.code):'Not checked yet')+'<small>'+(i.code?'Read from the tag or label':'So risk is at least medium')+'</small></dd></div>'+
     '</dl>'+(i.note?'<p class="note">'+esc(i.note)+'</p>':'')+'</div></li>'
@@ -333,7 +421,7 @@ function card(i,n){
 function renderSold(){
   const log=(st.meta&&Array.isArray(st.meta.salesLog)?st.meta.salesLog:[]).slice().sort((x,y)=>(y.soldAt||0)-(x.soldAt||0)).slice(0,10);
   const box=$('#soldbox');box.hidden=!log.length;if(!log.length)return;
-  $('#sold').innerHTML=log.map(s=>{const d=Math.max(1,Math.round(s.days));return '<li><span>'+esc(s.name)+'</span><span>'+gbp(s.price)+'</span><span>'+(s.days<1.5?'Sold within a day':'Sold within about '+d+' days')+'</span></li>'}).join('');
+  $('#sold').innerHTML=log.map(s=>{const d=Math.max(1,Math.round(s.days));return '<li><span>'+esc(s.name)+'</span><span>'+gbp(s.price)+'</span><span'+(s.days<=7?' class="fast"':'')+'>'+(s.days<1.5?'Sold within a day':'Sold within about '+d+' days')+'</span></li>'}).join('');
 }
 function setUpdated(){const u=$('#updated');if(st.meta&&st.meta.updatedAt)u.textContent='Last checked '+when(st.meta.updatedAt);else if(st.items.length)u.textContent='Latest list loaded';}
 
