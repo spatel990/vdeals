@@ -1,6 +1,6 @@
 {
  "meta": {
-  "updatedAt": 1797762068796,
+  "updatedAt": 1797762381733,
   "note": "Scan of new-with-tags listings from the last 2 weeks, checked against shop prices and live competition",
   "salesLog": [
    {
@@ -1195,19 +1195,32 @@
    "size": "UK 7",
    "price": 63.7,
    "rrp": 200,
-   "resaleLow": 105,
-   "resaleHigh": 125,
+   "resaleLow": 85,
+   "resaleHigh": 100,
    "risk": "low",
    "code": "URAINXA1",
    "favs": 10,
    "listedAt": 1796898068796.0,
    "url": "https://www.vinted.co.uk/items/11212741333",
    "thumb": "https://images1.vinted.net/t/04_02443_PeJrtfpeQTC3veSsDUw8dQQS/f800/8aaa1416.webp?s=7076a777afbda644d41925f9cad3d689d933a1a6",
-   "note": "Aimé Leon Dore collab boot with the ALD box, Cordura tag and Vibram sole. Seller has 11 reviews at 100%. Worn pairs sell for about £70–105 on eBay; none new listed.",
+   "note": "Aimé Leon Dore collab boot with the ALD box, Cordura tag and Vibram sole. Seller has 11 reviews at 100%. Last StockX sales in this size were £53–94, the latest over a year ago, so price cautiously.",
    "saturation": "low",
    "satNote": "No new pairs on eBay UK; worn ones £70–105",
    "shopPrice": null,
-   "shopName": "Sold out (collab)"
+   "shopName": "Sold out (collab)",
+   "sx": {
+    "url": "https://stockx.com/en-gb/new-balance-rainier-aime-leon-dore-tan?size=7.5",
+    "size": "UK 7",
+    "last": 94,
+    "n6": 0,
+    "sales": [
+     "12/10/25 £94",
+     "03/02/25 £88",
+     "12/12/24 £61",
+     "05/12/24 £53"
+    ],
+    "checked": "2026-12-20"
+   }
   },
   {
    "id": "11180191974",
@@ -1227,9 +1240,32 @@
    "listedAt": 1796552468796.0,
    "url": "https://www.vinted.co.uk/items/11180191974",
    "thumb": "https://images1.vinted.net/t/01_00b7d_6keo7UmFHForwBs1LEcHkTzH/f800/da506ba3.webp?s=073c1e5b68ea016a99a0ae7f673e0721e6432073",
-   "note": "Tags on, original box and spare laces. Seller has 32 reviews at 100%. Not yet checked on StockX.",
+   "note": "Tags on, original box and spare laces. Seller has 32 reviews at 100%. Sells about twice a month on StockX in this size (mostly £226–260); the cheapest there now is £178, so list at about £177.",
    "saturation": "low",
-   "satNote": "New on eBay from about £137"
+   "satNote": "New on eBay from about £137",
+   "sx": {
+    "url": "https://stockx.com/en-gb/new-balance-993-miusa-teddy-santis-sea-salt-black?size=9",
+    "size": "UK 8.5",
+    "ask": 178,
+    "last": 244,
+    "offer": 71,
+    "n6": 11,
+    "median": 241,
+    "sales": [
+     "07/12/26 £244",
+     "26/11/26 £248",
+     "12/10/26 £260",
+     "02/10/26 £230",
+     "01/09/26 £172",
+     "23/08/26 £242",
+     "19/08/26 £230",
+     "19/08/26 £254",
+     "15/07/26 £241",
+     "13/07/26 £226",
+     "30/06/26 £97"
+    ],
+    "checked": "2026-12-20"
+   }
   }
  ]
 }
