@@ -1,6 +1,6 @@
 {
  "meta": {
-  "updatedAt": 1797762381733,
+  "updatedAt": 1797775366846,
   "note": "Scan of new-with-tags listings from the last 2 weeks, checked against shop prices and live competition",
   "salesLog": [
    {
@@ -100,6 +100,20 @@
     "price": 168.7,
     "soldAt": 1797724220711,
     "days": 0.5
+   },
+   {
+    "id": "11215319574",
+    "name": "Nike Tech Shori Knit Windrunner jacket, Silver Sage (IF1345-328)",
+    "price": 32.2,
+    "soldAt": 1797775366846,
+    "days": 5.9
+   },
+   {
+    "id": "11260485108",
+    "name": "New Balance x JJJJound 475, Yellow",
+    "price": 105.7,
+    "soldAt": 1797775366846,
+    "days": 1.3
    }
   ]
  },
@@ -214,7 +228,7 @@
    "thumb": "thumbs/11168288152.jpg",
    "url": "https://www.vinted.co.uk/items/11168288152",
    "id": "11168288152",
-   "favs": 24,
+   "favs": 25,
    "ebayLow": 94.3
   },
   {
@@ -260,7 +274,7 @@
    "thumb": "thumbs/11181588382.jpg",
    "url": "https://www.vinted.co.uk/items/11181588382",
    "id": "11181588382",
-   "favs": 14,
+   "favs": 15,
    "ebayLow": 52.0,
    "code": "NF0A7WXY OF6"
   },
@@ -398,7 +412,7 @@
    "thumb": "thumbs/11199340837.jpg",
    "url": "https://www.vinted.co.uk/items/11199340837",
    "id": "11199340837",
-   "favs": 3,
+   "favs": 4,
    "ebayLow": 135.9,
    "code": "U990BT6",
    "sx": {
@@ -615,7 +629,9 @@
    "id": "11215319574",
    "prevPrice": 37.45,
    "favs": 10,
-   "code": "IF1345-328"
+   "code": "IF1345-328",
+   "status": "sold",
+   "soldAt": 1797775366846
   },
   {
    "brand": "Arc'teryx",
@@ -661,7 +677,7 @@
    "thumb": "thumbs/11215543840.jpg",
    "url": "https://www.vinted.co.uk/items/11215543840",
    "id": "11215543840",
-   "favs": 26,
+   "favs": 25,
    "ebayLow": 99.5,
    "code": "QDB-18-BL-S"
   },
@@ -924,7 +940,7 @@
    "resaleHigh": 126,
    "risk": "low",
    "code": "I036259",
-   "favs": 2,
+   "favs": 3,
    "ebayLow": 129.99,
    "listedAt": 1797433128999,
    "url": "https://www.vinted.co.uk/items/11230036642",
@@ -1038,7 +1054,9 @@
      "10/06/26 £214",
      "12/05/26 £145"
     ]
-   }
+   },
+   "status": "sold",
+   "soldAt": 1797775366846
   },
   {
    "id": "11261056017",
@@ -1091,7 +1109,7 @@
    "resaleHigh": 175,
    "risk": "low",
    "code": "U9929NF",
-   "favs": 11,
+   "favs": 12,
    "ebayLow": 208.7,
    "listedAt": 1797680176232,
    "url": "https://www.vinted.co.uk/items/11263330434",
@@ -1177,7 +1195,7 @@
    "resaleLow": 135,
    "resaleHigh": 150,
    "risk": "low",
-   "favs": 22,
+   "favs": 30,
    "ebayLow": 150,
    "listedAt": 1797680176232,
    "url": "https://www.vinted.co.uk/items/11268882385",
@@ -1264,6 +1282,36 @@
      "13/07/26 £226",
      "30/06/26 £97"
     ],
+    "checked": "2026-12-20"
+   }
+  },
+  {
+   "id": "11274508347",
+   "name": "New Balance 992 Made in USA x Aminé 'Outdoor School', chocolate and amber",
+   "brand": "New Balance",
+   "cat": "shoes",
+   "gender": "men",
+   "size": "UK 5.5",
+   "price": 84.7,
+   "rrp": 200,
+   "resaleLow": 140,
+   "resaleHigh": 160,
+   "risk": "medium",
+   "favs": 0,
+   "ebayLow": 176.46,
+   "listedAt": 1797688966846.0,
+   "url": "https://www.vinted.co.uk/items/11274508347",
+   "thumb": "https://images1.vinted.net/t/06_01c33_HBbVkEz3QbHQh59AUiV162es/f800/affac77d.webp?s=bb1debe5e9657ad4c8ff0a8223dde1cc9166d06e",
+   "note": "October 2026 collab (style code U992NE). Brown suede with burgundy patent, matching the real pair. Seller has 51 reviews at 100%. It comes in a standard New Balance box, while the release had special tackle-box packaging and a wooden hang tag, so ask for a photo of the box label showing U992NE and the tongue label before buying.",
+   "saturation": "low",
+   "satNote": "No new UK 5.5 on eBay UK; other sizes from about £176",
+   "shopPrice": null,
+   "shopName": "Sold out",
+   "sx": {
+    "url": "https://stockx.com/en-gb/new-balance-992-miusa-amine-chocolate-amber?size=6",
+    "size": "UK 5.5",
+    "ask": 182,
+    "n6": 0,
     "checked": "2026-12-20"
    }
   }
