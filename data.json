@@ -168,7 +168,9 @@
     "median": 100.0,
     "note": "similar new items, UK sellers"
    },
-   "trend": "flat"
+   "trend": "flat",
+   "status": "sold",
+   "soldNote": "Bought by us 20 Dec 2026 for £52.97"
   },
   {
    "brand": "New Balance",
