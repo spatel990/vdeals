@@ -115,7 +115,8 @@
     "soldAt": 1797775366846,
     "days": 1.3
    }
-  ]
+  ],
+  "checked": 1797781865021
  },
  "items": [
   {
@@ -125,7 +126,7 @@
    "listedAt": 1796732100000,
    "name": "New Balance 990v6 Made in USA, black (women's)",
    "note": "Only 5 photos. Ask for a photo of the box label and the tongue label before buying.",
-   "price": 74.2,
+   "price": 46.04,
    "resaleHigh": 95,
    "resaleLow": 90,
    "risk": "medium",
@@ -270,7 +271,7 @@
    "listedAt": 1796986680000,
    "name": "Nike Zoom Vomero 5",
    "note": "New in box. Seller has 34 reviews, 100% positive.",
-   "price": 46.04,
+   "price": 89.95,
    "resaleHigh": 40,
    "resaleLow": 32,
    "risk": "low",
@@ -1407,7 +1408,7 @@
    "resaleLow": 135,
    "resaleHigh": 150,
    "risk": "low",
-   "favs": 33,
+   "favs": 35,
    "ebayLow": 150,
    "listedAt": 1797680176232,
    "url": "https://www.vinted.co.uk/items/11268882385",
@@ -1608,6 +1609,161 @@
     "ebaySold90": 3
    },
    "trend": "flat"
+  },
+  {
+   "id": "11276781681",
+   "name": "Barbour Ashby wax jacket, Mist",
+   "brand": "Barbour",
+   "cat": "clothes",
+   "gender": "men",
+   "size": "XL",
+   "price": 74.2,
+   "rrp": 259,
+   "resaleLow": 150,
+   "resaleHigh": 170,
+   "risk": "medium",
+   "favs": 2,
+   "ebayLow": 150,
+   "thumb": "https://images1.vinted.net/t/03_01a75_QqH2nU3C33y69UNmEKAz9gJH/f800/9e48008f.webp?s=94114d36264e7992abc9c635fabe8e6568b149f5",
+   "note": "New with tags. Seller has 75 reviews. Very cheap for a new Ashby, so before buying ask for photos of the inside label, the care label with the MWX code, and the Barbour tag.",
+   "saturation": "medium",
+   "satNote": "Plenty of Ashbys on eBay, but they sell quickly",
+   "velocity": {
+    "ebaySold90": 64
+   },
+   "ebaySold": {
+    "n": 64,
+    "days": 90,
+    "median": 185,
+    "note": "new, UK sellers"
+   },
+   "url": "https://www.vinted.co.uk/items/11276781681",
+   "listedAt": 1797781865021,
+   "trend": "steady"
+  },
+  {
+   "id": "11219367826",
+   "name": "Barbour Winter Beaufort waterproof parka",
+   "brand": "Barbour",
+   "cat": "clothes",
+   "gender": "men",
+   "size": "S",
+   "price": 121.45,
+   "rrp": 299,
+   "resaleLow": 150,
+   "resaleHigh": 165,
+   "risk": "low",
+   "favs": 15,
+   "ebayLow": 150,
+   "thumb": "https://images1.vinted.net/t/05_01250_jPYnHofErQrtfyib9TcoBQwX/f800/504c0c4c.webp?s=3bab084882e401f5bd125682ad2d848e93bfaaf0",
+   "note": "New with tags. Seller has 327 reviews. Not a wax jacket: this is the quilted waterproof parka. Size S, but the seller says it fits generously (38-inch chest).",
+   "saturation": "medium",
+   "satNote": "Sells steadily on eBay in winter",
+   "velocity": {
+    "ebaySold90": 30
+   },
+   "ebaySold": {
+    "n": 58,
+    "days": 90,
+    "median": 187.9,
+    "note": "new, UK sellers; includes other Beaufort parkas"
+   },
+   "url": "https://www.vinted.co.uk/items/11219367826",
+   "listedAt": 1797781865021,
+   "trend": "steady"
+  },
+  {
+   "id": "11221749593",
+   "name": "Carhartt WIP Michigan chore jacket",
+   "brand": "Carhartt WIP",
+   "cat": "clothes",
+   "gender": "men",
+   "size": "M",
+   "price": 89.95,
+   "rrp": 220,
+   "resaleLow": 115,
+   "resaleHigh": 130,
+   "risk": "medium",
+   "favs": 11,
+   "ebayLow": 120,
+   "thumb": "https://images1.vinted.net/t/06_020fa_DAQKApAEao4fCm4F3N7Bx6Kf/f800/1673c792.webp?s=872839fd992e5cc68b7e2ab75b3c6a05b0b4186d",
+   "note": "Seller says it has only been tried on. Ask whether the tags are still attached, because it sells for less without them.",
+   "saturation": "medium",
+   "satNote": "About two a week sell new on eBay UK",
+   "velocity": {
+    "ebaySold90": 22
+   },
+   "ebaySold": {
+    "n": 22,
+    "days": 90,
+    "median": 139.75,
+    "note": "new, UK sellers"
+   },
+   "url": "https://www.vinted.co.uk/items/11221749593",
+   "listedAt": 1797781865021,
+   "trend": "steady"
+  },
+  {
+   "id": "11238265970",
+   "name": "C.P. Company Lens overshirt, sage",
+   "brand": "C.P. Company",
+   "cat": "clothes",
+   "gender": "men",
+   "size": "S",
+   "price": 105.65,
+   "rrp": 260,
+   "resaleLow": 125,
+   "resaleHigh": 140,
+   "risk": "low",
+   "favs": 22,
+   "ebayLow": 125,
+   "thumb": "https://images1.vinted.net/t/04_01eb0_oop9LJ5RxjuzwcUUGgG8djxF/f800/a3419116.webp?s=a2357b06bebe36bc9c2ca5cad971d97378f7dc80",
+   "note": "New with tags. Seller has 344 reviews. Ask for a photo of the Certilogo code. Small sizes sell more slowly.",
+   "saturation": "medium",
+   "satNote": "C.P. overshirts sell almost daily on eBay UK",
+   "velocity": {
+    "ebaySold90": 85
+   },
+   "ebaySold": {
+    "n": 85,
+    "days": 90,
+    "median": 146.3,
+    "note": "new, UK sellers"
+   },
+   "url": "https://www.vinted.co.uk/items/11238265970",
+   "listedAt": 1797781865021,
+   "trend": "steady"
+  },
+  {
+   "id": "11245291309",
+   "name": "Nike ACG Five Towers jacket",
+   "brand": "Nike",
+   "cat": "clothes",
+   "gender": "men",
+   "size": "S",
+   "price": 53.19,
+   "rrp": 165,
+   "resaleLow": 70,
+   "resaleHigh": 78,
+   "risk": "low",
+   "favs": 23,
+   "ebayLow": 70,
+   "thumb": "https://images1.vinted.net/t/06_0146b_nDrdVgXZeYusSDs8Lu5B57nn/f800/31048c64.webp?s=087e8cc1a279269675b58fe660dfb8ac11d338cc",
+   "note": "Brand new. The seller has only 10 reviews, but 23 people have saved it. Open to offers, so try £45.",
+   "saturation": "medium",
+   "satNote": "Sells about every three days on eBay UK",
+   "velocity": {
+    "ebaySold90": 33
+   },
+   "ebaySold": {
+    "n": 33,
+    "days": 90,
+    "median": 74.99,
+    "note": "new, UK sellers"
+   },
+   "url": "https://www.vinted.co.uk/items/11245291309",
+   "listedAt": 1797781865021,
+   "trend": "steady"
   }
  ]
 }
