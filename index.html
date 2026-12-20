@@ -84,6 +84,11 @@ main h2{font:500 clamp(30px,4vw,38px)/1.1 var(--serif);margin:44px 0 0;letter-sp
 .lede{color:var(--stone);font-size:16px;margin:8px 0 0}
 .best .list{border-bottom:2px solid var(--ember)}
 .resthead{margin-top:56px}
+.catsec{margin-top:40px;padding-top:8px;border-top:3px solid var(--bone)}
+.catsec>h2.cathead{font-size:clamp(38px,5vw,52px);margin-top:20px}
+.catsec .best h2,.catsec .resthead{font-size:clamp(24px,3vw,30px)}
+.catsec .best h2{margin-top:24px}
+.jump{display:flex;gap:16px;margin:10px 0 0;font-size:16px}.jump a{color:var(--bone)}
 .trade small.sub{color:var(--stone);font-size:15px}
 .soldbox{margin-top:56px}
 .soldbox ul{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--flint)}
@@ -142,13 +147,7 @@ main h2{font:500 clamp(30px,4vw,38px)/1.1 var(--serif);margin:44px 0 0;letter-sp
 
 <main class="wrap">
   <p id="count" aria-live="polite"></p>
-  <section id="bestbox" class="best" hidden>
-    <h2>Best buys</h2>
-    <p class="lede">The strongest picks right now: at least £15 profit, quick to sell, and no loss even at the safe exit price. If fewer than three pass every check, the closest ones are added and marked “Nearly”.</p>
-    <ol class="list" id="best"></ol>
-  </section>
-  <h2 id="resthead" class="resthead" hidden>Worth a look</h2>
-  <ol class="list" id="list"></ol>
+  <div id="sections"></div>
   <section id="soldbox" class="soldbox" hidden>
     <h2>Recently sold</h2>
     <p class="lede">Items from this list that other buyers snapped up, and how quickly.</p>
@@ -161,7 +160,8 @@ main h2{font:500 clamp(30px,4vw,38px)/1.1 var(--serif);margin:44px 0 0;letter-sp
     <details>
       <summary>How to read this list</summary>
       <ul>
-        <li><b>Best buys</b> are the top five picks that sell quickly: at least £15 profit, enough return on what you pay (25% under £100, 20% for £100–200, 15% above), not slow to sell, no loss even at the safe exit price, prices not falling, and not high risk. If fewer than three pass, the closest ones are added and marked <b>Nearly</b> with the one check they miss. <b>Worth a look</b> are the rest.</li>
+        <li>The list is split into <b>Shoes</b> and <b>Clothes</b>, each with its own Best buys. Use <b>Show</b> at the top to see just one.</li>
+        <li><b>Best buys</b> are the top five picks in each section that sell quickly: at least £15 profit, enough return on what you pay (25% under £100, 20% for £100–200, 15% above), not slow to sell, no loss even at the safe exit price, prices not falling, and not high risk. If fewer than three pass, the closest ones are added and marked <b>Nearly</b> with the one check they miss. <b>Worth a look</b> are the rest.</li>
         <li><b>Speed</b> estimates how many days it takes to sell, using StockX and eBay sales of the same model, how fast people are saving the Vinted listing, how many others are selling it, and how fast our past picks from the same brand sold.</li>
         <li><b>Profit per week</b> is the profit divided by the expected weeks to sell. The list is sorted by this, so quick small wins can beat slow big ones.</li>
         <li><b>Safe exit</b> is a quick-sale price: about 10% under the cheapest new one elsewhere, or about 8% under the usual StockX price for trainers that sell there, whichever leaves you more. It should sell within a week, so it is what you can fall back on.</li>
@@ -236,6 +236,8 @@ function expDays(i){
   const bd=brandDays(i);if(bd!=null)d=(d*2+Math.max(bd,1)*3)/3;
   const sw=supplyWeeks(i);if(sw!=null){if(sw>12)d*=1.5;else if(sw<4)d*=0.85}
   if(oddSize(i))d*=1.3;if(i.trend==='falling')d*=1.2;if(i.trend==='rising')d*=0.9;
+  // Season: warm outerwear sells faster from October to February and slower from April to August; light shells the other way round.
+  if(i.cat==='clothes'){const m=new Date().getMonth();const warm=/puffer|down|parka|coat|fleece|gilet|vest|insulat|atom|nuptse|synchilla|retro-x|nano puff|denali|microlight|knit|jumper|cardigan|wool/i.test(i.name||'');const light=/shell|rain|waterproof|gore-tex|windbreaker|windrunner|shorts|polo|t-shirt|tee/i.test(i.name||'');const cold=m>=9||m<=1,warmM=m>=3&&m<=7;if(warm&&cold||light&&warmM)d*=0.85;else if(warm&&warmM||light&&cold)d*=1.15}
   return Math.max(2,Math.min(90,Math.round(d)))}
 function speed(i){const d=expDays(i);return d<=10?'Fast':d<=25?'Medium':'Slow'}
 function perWeek(i){return profit(i)/Math.max(expDays(i)/7,0.5)}
@@ -258,25 +260,30 @@ function misses(i){const m=[];if(profit(i)<15)m.push('profit under £15');if(roi
 function isBest(i){return hardOK(i)&&!misses(i).length}
 const MINBEST=3;
 function render(){
-  let a=st.items.filter(i=>!i.status&&(st.cat==='all'||i.cat===st.cat)&&(st.gender==='all'||i.gender===st.gender)&&!(st.hidehigh&&i.risk==='high'));
-  const lowN=a.filter(i=>profit(i)<LOW).length;
-  if(st.hidelow)a=a.filter(i=>profit(i)>=LOW);
+  const base=st.items.filter(i=>!i.status&&(st.gender==='all'||i.gender===st.gender)&&!(st.hidehigh&&i.risk==='high'));
   const f={week:(x,y)=>perWeek(y)-perWeek(x),profit:(x,y)=>profit(y)-profit(x),price:(x,y)=>x.price-y.price,new:(x,y)=>(y.listedAt||0)-(x.listedAt||0),safe:(x,y)=>(rk[risk(x)]??3)-(rk[risk(y)]??3)||profit(y)-profit(x)}[st.sort];
-  a=a.sort(f).slice(0,20);
-  const list=$('#list'),bestList=$('#best'),bestBox=$('#bestbox'),restHead=$('#resthead');
-  renderSold();
-  if(!st.items.length){$('#count').textContent='';bestBox.hidden=true;restHead.hidden=true;list.innerHTML='<li class="empty">No deals saved yet. They appear here after the next scan.</li>';return}
-  $('#count').textContent=(a.length?('Showing '+a.length+(a.length==1?' deal':' deals')):'')+(st.hidelow&&lowN?', with '+lowN+' small-profit '+(lowN==1?'item':'items')+' hidden':'');
-  if(!a.length){bestBox.hidden=true;restHead.hidden=true;list.innerHTML='<li class="empty">Nothing matches these filters. Choose <b>Everything</b> and <b>Everyone</b>, or untick the boxes above.</li>';return}
-  // Best buys: the strongest picks that are not high risk and clear £15 profit, taken from the top of the current order.
-  let best=a.filter(isBest).slice(0,BEST);
-  // If fewer than three pass every rule, top up with the strongest near misses (pass the hard rules, miss one soft rule).
-  if(best.length<MINBEST){const near=a.filter(i=>!best.includes(i)&&hardOK(i)&&misses(i).length===1).sort((x,y)=>perWeek(y)-perWeek(x));best=best.concat(near.slice(0,MINBEST-best.length))}
-  st.bestIds=new Set(best.map(i=>i.id));
-  const rest=a.filter(i=>!best.includes(i));
-  bestBox.hidden=!best.length;restHead.hidden=!(best.length&&rest.length);
-  bestList.innerHTML=best.map((i,n)=>card(i,n)).join('');
-  list.innerHTML=rest.map((i,n)=>card(i,n+best.length)).join('');
+  const box=$('#sections');renderSold();
+  if(!st.items.length){$('#count').textContent='';box.innerHTML='<ol class="list"><li class="empty">No deals saved yet. They appear here after the next scan.</li></ol>';return}
+  const cats=[['shoes','Shoes'],['clothes','Clothes']].filter(([c])=>st.cat==='all'||st.cat===c);
+  st.bestIds=new Set();let shown=0,hidden=0;const parts=[];
+  for(const [c,label] of cats){
+    let a=base.filter(i=>i.cat===c);
+    const lowN=a.filter(i=>profit(i)<LOW).length;hidden+=st.hidelow?lowN:0;
+    if(st.hidelow)a=a.filter(i=>profit(i)>=LOW);
+    a=a.sort(f).slice(0,15);shown+=a.length;
+    // Best buys for this section: every check passed, topped up to three with near misses (pass the hard rules, miss one soft rule).
+    let best=a.filter(isBest).slice(0,BEST);
+    if(best.length<MINBEST){const near=a.filter(i=>!best.includes(i)&&hardOK(i)&&misses(i).length===1).sort((x,y)=>perWeek(y)-perWeek(x));best=best.concat(near.slice(0,MINBEST-best.length))}
+    best.forEach(i=>st.bestIds.add(i.id));
+    const rest=a.filter(i=>!best.includes(i));
+    let h='<section class="catsec" id="sec-'+c+'"><h2 class="cathead">'+label+'</h2>';
+    if(!a.length)h+='<ol class="list"><li class="empty">No '+label.toLowerCase()+' match these filters right now.</li></ol>';
+    if(best.length)h+='<div class="best"><h2>Best buys</h2><p class="lede">The strongest '+label.toLowerCase()+' right now: at least £15 profit, quick to sell, and no loss even at the safe exit price. If fewer than three pass every check, the closest ones are added and marked “Nearly”.</p><ol class="list">'+best.map((i,n)=>card(i,n)).join('')+'</ol></div>';
+    if(rest.length)h+=(best.length?'<h2 class="resthead">Worth a look</h2>':'')+'<ol class="list">'+rest.map((i,n)=>card(i,n+best.length)).join('')+'</ol>';
+    parts.push(h+'</section>');
+  }
+  box.innerHTML=(cats.length>1?'<nav class="jump" aria-label="Jump to"><a href="#sec-shoes">Shoes</a><a href="#sec-clothes">Clothes</a></nav>':'')+parts.join('');
+  $('#count').textContent=(shown?('Showing '+shown+(shown==1?' deal':' deals')):'No deals match')+(hidden?', with '+hidden+' small-profit '+(hidden==1?'item':'items')+' hidden':'');
   document.querySelectorAll('img.pic').forEach(im=>im.addEventListener('error',()=>{const d=document.createElement('div');d.className='pic nopic';d.textContent='Photo on Vinted';im.replaceWith(d)},{once:true}));
 }
 function card(i,n){
