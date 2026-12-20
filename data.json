@@ -1,6 +1,6 @@
 {
  "meta": {
-  "updatedAt": 1797775366846,
+  "updatedAt": 1797776359835,
   "note": "Scan of new-with-tags listings from the last 2 weeks, checked against shop prices and live competition",
   "salesLog": [
    {
@@ -1293,20 +1293,20 @@
    "gender": "men",
    "size": "UK 5.5",
    "price": 84.7,
-   "rrp": 200,
-   "resaleLow": 140,
-   "resaleHigh": 160,
+   "rrp": 210,
+   "resaleLow": 115,
+   "resaleHigh": 135,
    "risk": "medium",
    "favs": 0,
    "ebayLow": 176.46,
    "listedAt": 1797688966846.0,
    "url": "https://www.vinted.co.uk/items/11274508347",
    "thumb": "https://images1.vinted.net/t/06_01c33_HBbVkEz3QbHQh59AUiV162es/f800/affac77d.webp?s=bb1debe5e9657ad4c8ff0a8223dde1cc9166d06e",
-   "note": "October 2026 collab (style code U992NE). Brown suede with burgundy patent, matching the real pair. Seller has 51 reviews at 100%. It comes in a standard New Balance box, while the release had special tackle-box packaging and a wooden hang tag, so ask for a photo of the box label showing U992NE and the tongue label before buying.",
+   "note": "October 2026 collab, now on sale at Footpatrol for £135 in bigger sizes (style code U992NE). Brown suede with burgundy patent, matching the real pair. Seller has 51 reviews at 100%. It comes in a standard New Balance box, while the release had special tackle-box packaging and a wooden hang tag, so ask for a photo of the box label showing U992NE and the tongue label before buying.",
    "saturation": "low",
-   "satNote": "No new UK 5.5 on eBay UK; other sizes from about £176",
-   "shopPrice": null,
-   "shopName": "Sold out",
+   "satNote": "Footpatrol has it on sale at £135 in UK 7–11 (not 5.5); eBay UK from about £176",
+   "shopPrice": 135,
+   "shopName": "Footpatrol sale (UK 7–11 only)",
    "sx": {
     "url": "https://stockx.com/en-gb/new-balance-992-miusa-amine-chocolate-amber?size=6",
     "size": "UK 5.5",
