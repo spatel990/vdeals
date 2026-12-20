@@ -70,9 +70,16 @@ Collect these for every serious candidate (anything likely to clear £15), and r
 - Cheapest new UK price: The Sole Supplier product page, Google Shopping, and each shop's own site search including sale sections (see step 6).
 
 How the page uses them:
-- Expected days to sell starts from Vinted saves per day (Hot 6, Steady 14, Slow 30 days), is shortened when weekly sales are high (at least 2 a week: ×0.6) and lengthened when low (under 1 every 4 weeks: ×1.6), is blended with the average days our past picks from the same brand took to sell (`meta.salesLog`), and is adjusted for competition (weeks of supply over 12: ×1.5), less common sizes (×1.3) and trend (falling ×1.2, rising ×0.9).
+- Expected days to sell starts from Vinted saves per day (Hot 6, Steady 14, Slow 30 days), is shortened when weekly sales are high (at least 2 a week: ×0.6) and lengthened when low (under 1 every 4 weeks: ×1.6, but not when the size has sold at least twice on StockX), is blended with the average days our past picks from the same brand took to sell (`meta.salesLog`), and is adjusted for competition (weeks of supply over 12: ×1.5), less common sizes (×1.3) and trend (falling ×1.2, rising ×0.9).
 - Speed: Fast (10 days or less), Medium (up to 25), Slow.
 - Profit per week = profit ÷ expected weeks; the default sort.
-- Safe exit price = 10% under the cheapest new alternative (shop, eBay, or the low resale estimate).
-- Best buys must have: at least £15 profit, at least 25% return on the price, speed not Slow, no loss at the safe exit price, trend not falling, and risk not high.
+- Safe exit = the better of: 10% under the cheapest new alternative (shop, eBay, or the low resale estimate), or a quick StockX sale at 8% under the expected StockX price (after fees and £4 postage).
+- Best buys must have: at least £15 profit, a return of at least 25% (price under £100), 20% (£100–200) or 15% (over £200), speed not Slow, no loss at the safe exit price, trend not falling, and risk not high.
 - Your own stock: keep no more than 3–4 unsold items; anything unsold after 6 weeks gets listed at the safe exit price.
+
+## Search widening (added 20 Dec 2026)
+
+- Vague-listing searches, 2–3 pages each, all genders: "new balance trainers", "new balance made in usa", "miusa", "new balance 990", "991", "992", "993", "1906r", "2002r", "salomon xt", "asics gel", "nike acg", price cap £400. Open listings whose photos show a box or tongue label and read the style code; unnamed collabs are the best buys.
+- Style-code searches: U990, U991, U992, U993, U9060, M1906R, U2002R, M2002R, L47 (Salomon), 1203A and 1201A (Asics).
+- Collab names (price cap £400, 2 pages): JJJJound, Aimé Leon Dore, Teddy Santis, Kith, Joe Freshgoods, Salehe Bembury, Action Bronson, Bodega, Concepts, Patta, Stüssy, Auralee, Comme des Garçons, Junya Watanabe, Thisisneverthat, Nanamica, Ganni, Miu Miu, Wales Bonner, Sacai, Clot, Union, Aminé.
+- For collab trainers, read StockX's all-sizes "Number of Sales, last 3 months" (Historical Data with no size selected) and store it as `velocity.sxModel90`.
