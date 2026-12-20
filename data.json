@@ -1,6 +1,6 @@
 {
  "meta": {
-  "updatedAt": 1797724220711,
+  "updatedAt": 1797762068796,
   "note": "Scan of new-with-tags listings from the last 2 weeks, checked against shop prices and live competition",
   "salesLog": [
    {
@@ -260,7 +260,7 @@
    "thumb": "thumbs/11181588382.jpg",
    "url": "https://www.vinted.co.uk/items/11181588382",
    "id": "11181588382",
-   "favs": 13,
+   "favs": 14,
    "ebayLow": 52.0,
    "code": "NF0A7WXY OF6"
   },
@@ -398,7 +398,7 @@
    "thumb": "thumbs/11199340837.jpg",
    "url": "https://www.vinted.co.uk/items/11199340837",
    "id": "11199340837",
-   "favs": 2,
+   "favs": 3,
    "ebayLow": 135.9,
    "code": "U990BT6",
    "sx": {
@@ -1091,7 +1091,7 @@
    "resaleHigh": 175,
    "risk": "low",
    "code": "U9929NF",
-   "favs": 12,
+   "favs": 11,
    "ebayLow": 208.7,
    "listedAt": 1797680176232,
    "url": "https://www.vinted.co.uk/items/11263330434",
@@ -1157,7 +1157,7 @@
    "resaleLow": 125,
    "resaleHigh": 140,
    "risk": "low",
-   "favs": 4,
+   "favs": 7,
    "listedAt": 1797680176232,
    "url": "https://www.vinted.co.uk/items/11269287884",
    "thumb": "https://images1.vinted.net/t/06_01a56_kqHsL6uX34TvbEdW8qMkcCSE/f800/be9b5ce9.webp?s=c3cccb3c25830c0118756b426088d2432be84498",
@@ -1177,7 +1177,7 @@
    "resaleLow": 135,
    "resaleHigh": 150,
    "risk": "low",
-   "favs": 13,
+   "favs": 22,
    "ebayLow": 150,
    "listedAt": 1797680176232,
    "url": "https://www.vinted.co.uk/items/11268882385",
@@ -1185,6 +1185,51 @@
    "note": "Brand new with tags. Seller has 395 reviews at 100%. Seller says no offers.",
    "saturation": "low",
    "satNote": "One new on eBay UK at £150"
+  },
+  {
+   "id": "11212741333",
+   "name": "New Balance x Aimé Leon Dore Rainier Gore-Tex boots, tan and plum",
+   "brand": "New Balance",
+   "cat": "shoes",
+   "gender": "men",
+   "size": "UK 7",
+   "price": 63.7,
+   "rrp": 200,
+   "resaleLow": 105,
+   "resaleHigh": 125,
+   "risk": "low",
+   "code": "URAINXA1",
+   "favs": 10,
+   "listedAt": 1796898068796.0,
+   "url": "https://www.vinted.co.uk/items/11212741333",
+   "thumb": "https://images1.vinted.net/t/04_02443_PeJrtfpeQTC3veSsDUw8dQQS/f800/8aaa1416.webp?s=7076a777afbda644d41925f9cad3d689d933a1a6",
+   "note": "Aimé Leon Dore collab boot with the ALD box, Cordura tag and Vibram sole. Seller has 11 reviews at 100%. Worn pairs sell for about £70–105 on eBay; none new listed.",
+   "saturation": "low",
+   "satNote": "No new pairs on eBay UK; worn ones £70–105",
+   "shopPrice": null,
+   "shopName": "Sold out (collab)"
+  },
+  {
+   "id": "11180191974",
+   "name": "New Balance 993 Made in USA x Teddy Santis, Sea Salt and black",
+   "brand": "New Balance",
+   "cat": "shoes",
+   "gender": "men",
+   "size": "UK 8.5",
+   "price": 105.7,
+   "rrp": 215,
+   "resaleLow": 125,
+   "resaleHigh": 135,
+   "risk": "low",
+   "code": "U993WS",
+   "favs": 10,
+   "ebayLow": 137.02,
+   "listedAt": 1796552468796.0,
+   "url": "https://www.vinted.co.uk/items/11180191974",
+   "thumb": "https://images1.vinted.net/t/01_00b7d_6keo7UmFHForwBs1LEcHkTzH/f800/da506ba3.webp?s=073c1e5b68ea016a99a0ae7f673e0721e6432073",
+   "note": "Tags on, original box and spare laces. Seller has 32 reviews at 100%. Not yet checked on StockX.",
+   "saturation": "low",
+   "satNote": "New on eBay from about £137"
   }
  ]
 }
