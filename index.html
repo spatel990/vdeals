@@ -74,6 +74,7 @@ main{padding-block:8px 48px}
 .facts dt{color:var(--stone);font-size:15px}
 .facts dd{margin:2px 0 0;font-size:17px;font-weight:500}
 .facts dd small{display:block;font-weight:400;color:var(--stone);font-size:15px}
+.spd.fast{color:var(--sage)}.spd.slow{color:var(--brick)}.facts dd.high{color:var(--brick)}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;vertical-align:1px}
 .low .dot,.dot.low{background:var(--sage)}.medium .dot,.dot.medium{background:var(--ochre)}.high .dot,.dot.high{background:var(--brick)}
 .note{margin:20px 0 0;font:italic 400 19px/1.5 var(--serif);color:#cfc6b6;max-width:60ch}
@@ -127,6 +128,7 @@ main h2{font:500 clamp(30px,4vw,38px)/1.1 var(--serif);margin:44px 0 0;letter-sp
     </div>
     <div class="grp"><span>Sort</span>
       <select id="sort" aria-label="Sort by">
+        <option value="week">Best profit per week</option>
         <option value="profit">Biggest profit first</option>
         <option value="price">Cheapest first</option>
         <option value="new">Newest first</option>
@@ -159,7 +161,10 @@ main h2{font:500 clamp(30px,4vw,38px)/1.1 var(--serif);margin:44px 0 0;letter-sp
     <details>
       <summary>How to read this list</summary>
       <ul>
-        <li><b>Best buys</b> are the top five picks: at least £15 profit and not high risk. <b>Worth a look</b> are the rest.</li>
+        <li><b>Best buys</b> are the top five picks that sell quickly: at least £15 profit, at least 25% return on what you pay, not slow to sell, no loss even at the safe exit price, prices not falling, and not high risk. <b>Worth a look</b> are the rest.</li>
+        <li><b>Speed</b> estimates how many days it takes to sell, using StockX and eBay sales of the same model, how fast people are saving the Vinted listing, how many others are selling it, and how fast our past picks from the same brand sold.</li>
+        <li><b>Profit per week</b> is the profit divided by the expected weeks to sell. The list is sorted by this, so quick small wins can beat slow big ones.</li>
+        <li><b>Safe exit</b> is a price about 10% under the cheapest new one elsewhere, which should sell within a week. If you are stuck with it, this is what you can fall back on.</li>
         <li><b>You pay</b> is the Vinted price, including Vinted's buyer fee but not postage.</li>
         <li><b>Sells for</b> is what it is likely to sell for new. It is never set above the cheapest new price in shops or on eBay, because buyers would just buy it there. Less common sizes have it cut by 10%. It is a guide, not a promise.</li>
         <li><b>Offer</b> is a sensible first offer, about 13% under the seller's price. Many sellers accept, or reply with a price in between.</li>
@@ -179,15 +184,15 @@ main h2{font:500 clamp(30px,4vw,38px)/1.1 var(--serif);margin:44px 0 0;letter-sp
 
 <script>
 {
-const st={cat:'all',gender:'all',sort:'profit',hidehigh:false,hidelow:true,items:[],meta:null};
+const st={cat:'all',gender:'all',sort:'week',hidehigh:false,hidelow:true,items:[],meta:null};
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const gbp=n=>'£'+(Math.round(n*100)/100).toFixed(n%1?2:0);
 const ago=t=>{if(!t)return 'Unknown';const m=(Date.now()-t)/60000;if(m<60)return 'Under an hour ago';const h=m/60;if(h<24)return Math.round(h)+(Math.round(h)==1?' hour ago':' hours ago');const d=Math.round(h/24);if(d<14)return d+(d==1?' day ago':' days ago');return Math.round(d/7)+' weeks ago'};
 const when=t=>{if(!t)return '';const d=new Date(t);return d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+' at '+d.toLocaleTimeString('en-GB',{hour:'numeric',minute:'2-digit'})};
 const rk={low:0,medium:1,high:2};
-try{const s=JSON.parse(localStorage.getItem('vdf')||'{}');Object.assign(st,{cat:s.cat||'all',gender:s.gender||'all',sort:s.sort||'profit',hidehigh:!!s.hidehigh,hidelow:s.hidelow!==false})}catch(e){}
-function save(){try{localStorage.setItem('vdf',JSON.stringify({cat:st.cat,gender:st.gender,sort:st.sort,hidehigh:st.hidehigh,hidelow:st.hidelow}))}catch(e){}}
+try{const s=JSON.parse(localStorage.getItem('vdf')||'{}');Object.assign(st,{cat:s.cat||'all',gender:s.gender||'all',sort:(s.v===2&&s.sort)||'week',hidehigh:!!s.hidehigh,hidelow:s.hidelow!==false})}catch(e){}
+function save(){try{localStorage.setItem('vdf',JSON.stringify({v:2,cat:st.cat,gender:st.gender,sort:st.sort,hidehigh:st.hidehigh,hidelow:st.hidelow}))}catch(e){}}
 function syncControls(){document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',String(st[b.dataset.f]===b.dataset.v)));$('#sort').value=st.sort;$('#hidehigh').checked=st.hidehigh;$('#hidelow').checked=st.hidelow}
 const POST=3.5,INBOUND=3,LOW=5,BEST=5;
 const SAT={low:['Quiet','Few others selling it new'],medium:['Some','A fair number of others selling it'],high:['Busy','Lots of others selling it new']};
@@ -217,11 +222,34 @@ function offer(i){const sp=(i.price-0.7)/1.05;const o=Math.max(1,Math.round(sp*0
 // Demand: how fast the listing is collecting favourites.
 function demand(i){if(typeof i.favs!=='number'||!i.listedAt)return null;const wk=Math.max(1,(Date.now()-i.listedAt)/86400000)/7;const r=i.favs/Math.max(wk,1/7);return r>=7?['Hot',r]:r>=2?['Steady',r]:['Slow',r]}
 function sellTime(i){const steps=['Within a week','1–3 weeks','2–4 weeks','1–2 months'];const dm=demand(i);let k=dm?{Hot:0,Steady:1,Slow:2}[dm[0]]:({low:1,medium:2,high:3}[i.saturation]??2);if(dm&&i.saturation==='high')k++;return steps[Math.min(k,3)]}
+
+// ---- Speed model ----
+// Weekly sales: StockX sales in this size (last 3 months) plus eBay UK sold listings of similar new items (last 90 days).
+function weeklySales(i){const v=i.velocity||{};const a=typeof v.sxSize90==='number'?v.sxSize90/13:null,b=typeof v.ebaySold90==='number'?v.ebaySold90/13:null;if(a==null&&b==null)return null;return (a||0)+(b||0)}
+// How many weeks of competing stock there is: identical new listings divided by weekly sales.
+function supplyWeeks(i){const v=i.velocity||{};const w=weeklySales(i);const n=(v.vintedActive||0)+(v.ebayActive||0);if(w==null||!n)return null;return n/Math.max(w,0.1)}
+// Average days our own past picks from the same brand took to sell.
+function brandDays(i){const log=(st.meta&&st.meta.salesLog)||[];const b=String(i.brand||'').toLowerCase().split(' ')[0];const m=log.filter(s=>String(s.name||'').toLowerCase().includes(b)&&typeof s.days==='number');if(m.length<2)return null;return m.reduce((a,s)=>a+s.days,0)/m.length}
+function expDays(i){
+  const dm=demand(i);let d=dm?{Hot:6,Steady:14,Slow:30}[dm[0]]:({low:14,medium:21,high:35}[i.saturation]??21);
+  const w=weeklySales(i);if(w!=null){if(w>=2)d*=0.6;else if(w>=0.75)d*=0.85;else if(w<0.25)d*=1.6}
+  const bd=brandDays(i);if(bd!=null)d=(d*2+Math.max(bd,1)*3)/3;
+  const sw=supplyWeeks(i);if(sw!=null){if(sw>12)d*=1.5;else if(sw<4)d*=0.85}
+  if(oddSize(i))d*=1.3;if(i.trend==='falling')d*=1.2;if(i.trend==='rising')d*=0.9;
+  return Math.max(2,Math.min(90,Math.round(d)))}
+function speed(i){const d=expDays(i);return d<=10?'Fast':d<=25?'Medium':'Slow'}
+function perWeek(i){return profit(i)/Math.max(expDays(i)/7,0.5)}
+// Safe exit: price that should sell within about a week, 10% under the cheapest new alternative (shop, eBay, or the low resale estimate).
+function exitPrice(i){if(typeof i.exitPrice==='number')return i.exitPrice;const c=[typeof i.shopPrice==='number'?i.shopPrice:null,typeof i.ebayLow==='number'?i.ebayLow:null,resale(i)[0]].filter(x=>x!=null);return Math.round(Math.min(...c)*0.9)}
+function exitProfit(i){return exitPrice(i)-i.price-INBOUND-POST}
+const roi=i=>profit(i)/i.price;
+// Best buys: not high risk, at least £15 profit, at least 25% return, not slow, no loss at the safe exit price, and prices not falling.
+function isBest(i){return risk(i)!=='high'&&profit(i)>=15&&roi(i)>=0.25&&speed(i)!=='Slow'&&exitProfit(i)>=0&&i.trend!=='falling'}
 function render(){
   let a=st.items.filter(i=>!i.status&&(st.cat==='all'||i.cat===st.cat)&&(st.gender==='all'||i.gender===st.gender)&&!(st.hidehigh&&i.risk==='high'));
   const lowN=a.filter(i=>profit(i)<LOW).length;
   if(st.hidelow)a=a.filter(i=>profit(i)>=LOW);
-  const f={profit:(x,y)=>profit(y)-profit(x),price:(x,y)=>x.price-y.price,new:(x,y)=>(y.listedAt||0)-(x.listedAt||0),safe:(x,y)=>(rk[risk(x)]??3)-(rk[risk(y)]??3)||profit(y)-profit(x)}[st.sort];
+  const f={week:(x,y)=>perWeek(y)-perWeek(x),profit:(x,y)=>profit(y)-profit(x),price:(x,y)=>x.price-y.price,new:(x,y)=>(y.listedAt||0)-(x.listedAt||0),safe:(x,y)=>(rk[risk(x)]??3)-(rk[risk(y)]??3)||profit(y)-profit(x)}[st.sort];
   a=a.sort(f).slice(0,20);
   const list=$('#list'),bestList=$('#best'),bestBox=$('#bestbox'),restHead=$('#resthead');
   renderSold();
@@ -229,7 +257,7 @@ function render(){
   $('#count').textContent=(a.length?('Showing '+a.length+(a.length==1?' deal':' deals')):'')+(st.hidelow&&lowN?', with '+lowN+' small-profit '+(lowN==1?'item':'items')+' hidden':'');
   if(!a.length){bestBox.hidden=true;restHead.hidden=true;list.innerHTML='<li class="empty">Nothing matches these filters. Choose <b>Everything</b> and <b>Everyone</b>, or untick the boxes above.</li>';return}
   // Best buys: the strongest picks that are not high risk and clear £15 profit, taken from the top of the current order.
-  const best=a.filter(i=>risk(i)!=='high'&&profit(i)>=15).slice(0,BEST);
+  const best=a.filter(isBest).slice(0,BEST);
   const rest=a.filter(i=>!best.includes(i));
   bestBox.hidden=!best.length;restHead.hidden=!(best.length&&rest.length);
   bestList.innerHTML=best.map((i,n)=>card(i,n)).join('');
@@ -266,7 +294,11 @@ function card(i,n){
     '<div><dt>Size</dt><dd>'+esc(i.size)+'<small>'+(i.gender==='women'?'Women':'Men')+'’s '+(i.cat==='shoes'?'shoes':'clothing')+(odd?' · less common size, resale cut 10%':'')+'</small></dd></div>'+
     '<div><dt>Listed</dt><dd>'+esc(ago(i.listedAt))+'</dd></div>'+
     '<div><dt>Demand</dt><dd>'+(dm?dm[0]:'Not measured')+'<small>'+(dm?(typeof i.favs==='number'?i.favs+(i.favs==1?' favourite':' favourites')+' so far':''):'')+'</small></dd></div>'+
-    '<div><dt>Likely to sell</dt><dd>'+sellTime(i)+'</dd></div>'+
+    '<div><dt>Speed</dt><dd class="spd '+speed(i).toLowerCase()+'">'+speed(i)+'<small>About '+expDays(i)+' days to sell'+(weeklySales(i)!=null?' · about '+(Math.round(weeklySales(i)*10)/10)+' similar sales a week':'')+'</small></dd></div>'+
+    '<div><dt>Profit per week</dt><dd>'+(p>=0?'+':'−')+gbp(Math.abs(Math.round(perWeek(i))))+'<small>'+Math.round(roi(i)*100)+'% return on what you pay</small></dd></div>'+
+    '<div><dt>Safe exit</dt><dd'+(exitProfit(i)<0?' class="high"':'')+'>Sell for '+gbp(exitPrice(i))+'<small>Should go within a week; '+(exitProfit(i)>=0?'still +':'a loss of ')+gbp(Math.abs(Math.round(exitProfit(i))))+'</small></dd></div>'+
+    (i.trend?'<div><dt>Price trend</dt><dd>'+({rising:'Rising',flat:'Steady',falling:'Falling'}[i.trend]||esc(i.trend))+(i.trendNote?'<small>'+esc(i.trendNote)+'</small>':'')+'</dd></div>':'')+
+    (i.ebaySold?'<div><dt>eBay UK, sold</dt><dd>'+i.ebaySold.n+' similar sold new'+(i.ebaySold.days?' in '+i.ebaySold.days+' days':'')+'<small>'+(typeof i.ebaySold.median==='number'?'Typical price '+gbp(i.ebaySold.median):'')+'</small></dd></div>':'')+
     (sat?'<div><dt>Competition</dt><dd>'+sat[0]+'<small>'+esc(i.satNote||sat[1])+'</small></dd></div>':'')+
     '<div><dt>Original price</dt><dd>'+(i.rrp?gbp(i.rrp):'Unknown')+'</dd></div>'+
     (cheapest.length?'<div><dt>Cheapest new</dt><dd>'+cheapest[0]+(cheapest[1]?'<small>'+cheapest[1]+'</small>':'')+'</dd></div>':'')+

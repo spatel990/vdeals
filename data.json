@@ -1,6 +1,6 @@
 {
  "meta": {
-  "updatedAt": 1797776359835,
+  "updatedAt": 1797777388907,
   "note": "Scan of new-with-tags listings from the last 2 weeks, checked against shop prices and live competition",
   "salesLog": [
    {
@@ -155,7 +155,19 @@
      "26/04/26 £178"
     ],
     "checked": "2026-12-18"
-   }
+   },
+   "velocity": {
+    "ebaySold90": 28,
+    "ebayActive": 2,
+    "sxSize90": 2
+   },
+   "ebaySold": {
+    "n": 28,
+    "days": 90,
+    "median": 100.0,
+    "note": "similar new items, UK sellers"
+   },
+   "trend": "flat"
   },
   {
    "brand": "New Balance",
@@ -206,6 +218,16 @@
    "sx": {
     "found": false,
     "checked": "2026-12-18"
+   },
+   "velocity": {
+    "ebaySold90": 13,
+    "ebayActive": 73
+   },
+   "ebaySold": {
+    "n": 13,
+    "days": 90,
+    "median": 86.5,
+    "note": "similar new items, UK sellers"
    }
   },
   {
@@ -229,7 +251,17 @@
    "url": "https://www.vinted.co.uk/items/11168288152",
    "id": "11168288152",
    "favs": 25,
-   "ebayLow": 94.3
+   "ebayLow": 94.3,
+   "velocity": {
+    "ebaySold90": 2,
+    "ebayActive": 2
+   },
+   "ebaySold": {
+    "n": 2,
+    "days": 90,
+    "median": 149.0,
+    "note": "similar new items, UK sellers"
+   }
   },
   {
    "brand": "Nike",
@@ -252,7 +284,17 @@
    "url": "https://www.vinted.co.uk/items/11172395631",
    "id": "11172395631",
    "favs": 15,
-   "ebayLow": 39.99
+   "ebayLow": 39.99,
+   "velocity": {
+    "ebaySold90": 47,
+    "ebayActive": 94
+   },
+   "ebaySold": {
+    "n": 47,
+    "days": 90,
+    "median": 68.3,
+    "note": "similar new items, UK sellers"
+   }
   },
   {
    "brand": "The North Face",
@@ -276,7 +318,17 @@
    "id": "11181588382",
    "favs": 15,
    "ebayLow": 52.0,
-   "code": "NF0A7WXY OF6"
+   "code": "NF0A7WXY OF6",
+   "velocity": {
+    "ebaySold90": 21,
+    "ebayActive": 23
+   },
+   "ebaySold": {
+    "n": 21,
+    "days": 90,
+    "median": 57.9,
+    "note": "similar new items, UK sellers"
+   }
   },
   {
    "brand": "Stone Island",
@@ -299,7 +351,17 @@
    "url": "https://www.vinted.co.uk/items/11185980457",
    "id": "11185980457",
    "favs": 6,
-   "ebayLow": 47.5
+   "ebayLow": 47.5,
+   "velocity": {
+    "ebaySold90": 120,
+    "ebayActive": 122
+   },
+   "ebaySold": {
+    "n": 120,
+    "days": 90,
+    "median": 95.0,
+    "note": "similar new items, UK sellers"
+   }
   },
   {
    "brand": "Arc'teryx",
@@ -390,7 +452,17 @@
    "id": "11197307345",
    "prevPrice": 56.35,
    "favs": 3,
-   "ebayLow": 69.34
+   "ebayLow": 69.34,
+   "velocity": {
+    "ebaySold90": 15,
+    "ebayActive": 79
+   },
+   "ebaySold": {
+    "n": 15,
+    "days": 90,
+    "median": 104.97,
+    "note": "similar new items, UK sellers"
+   }
   },
   {
    "brand": "New Balance",
@@ -429,7 +501,19 @@
      "17/03/26 £135"
     ],
     "checked": "2026-12-18"
-   }
+   },
+   "velocity": {
+    "ebaySold90": 1,
+    "ebayActive": 9,
+    "sxSize90": 2
+   },
+   "ebaySold": {
+    "n": 1,
+    "days": 90,
+    "median": 125.0,
+    "note": "similar new items, UK sellers"
+   },
+   "trend": "flat"
   },
   {
    "brand": "Nike",
@@ -453,7 +537,17 @@
    "id": "11200236945",
    "favs": 10,
    "ebayLow": 63.09,
-   "code": "HQ2157-60x"
+   "code": "HQ2157-60x",
+   "velocity": {
+    "ebaySold90": 31,
+    "ebayActive": 46
+   },
+   "ebaySold": {
+    "n": 31,
+    "days": 90,
+    "median": 49.99,
+    "note": "similar new items, UK sellers"
+   }
   },
   {
    "brand": "Nike",
@@ -476,7 +570,17 @@
    "url": "https://www.vinted.co.uk/items/11200793155",
    "id": "11200793155",
    "favs": 22,
-   "ebayLow": 57.9
+   "ebayLow": 57.9,
+   "velocity": {
+    "ebaySold90": 11,
+    "ebayActive": 35
+   },
+   "ebaySold": {
+    "n": 11,
+    "days": 90,
+    "median": 74.99,
+    "note": "similar new items, UK sellers"
+   }
   },
   {
    "brand": "Nike",
@@ -557,7 +661,17 @@
    "url": "https://www.vinted.co.uk/items/11210732395",
    "id": "11210732395",
    "favs": 5,
-   "ebayLow": 39.99
+   "ebayLow": 39.99,
+   "velocity": {
+    "ebaySold90": 107,
+    "ebayActive": 121
+   },
+   "ebaySold": {
+    "n": 107,
+    "days": 90,
+    "median": 75.0,
+    "note": "similar new items, UK sellers"
+   }
   },
   {
    "brand": "adidas",
@@ -605,7 +719,17 @@
    "url": "https://www.vinted.co.uk/items/11211871155",
    "id": "11211871155",
    "favs": 7,
-   "ebayLow": 26.7
+   "ebayLow": 26.7,
+   "velocity": {
+    "ebaySold90": 117,
+    "ebayActive": 117
+   },
+   "ebaySold": {
+    "n": 117,
+    "days": 90,
+    "median": 34.99,
+    "note": "similar new items, UK sellers"
+   }
   },
   {
    "brand": "Nike",
@@ -679,7 +803,17 @@
    "id": "11215543840",
    "favs": 25,
    "ebayLow": 99.5,
-   "code": "QDB-18-BL-S"
+   "code": "QDB-18-BL-S",
+   "velocity": {
+    "ebaySold90": 8,
+    "ebayActive": 9
+   },
+   "ebaySold": {
+    "n": 8,
+    "days": 90,
+    "median": 83.9,
+    "note": "similar new items, UK sellers"
+   }
   },
   {
    "brand": "Nike",
@@ -843,7 +977,17 @@
    "shopName": "Sports Direct (other polo)",
    "favs": 20,
    "ebayLow": 64.9,
-   "code": "CMPL041A-006130G"
+   "code": "CMPL041A-006130G",
+   "velocity": {
+    "ebaySold90": 36,
+    "ebayActive": 55
+   },
+   "ebaySold": {
+    "n": 36,
+    "days": 90,
+    "median": 73.5,
+    "note": "similar new items, UK sellers"
+   }
   },
   {
    "id": "11232725666",
@@ -925,7 +1069,19 @@
      "06/10/26 £118"
     ],
     "checked": "2026-12-18"
-   }
+   },
+   "velocity": {
+    "ebaySold90": 12,
+    "ebayActive": 25,
+    "sxSize90": 1
+   },
+   "ebaySold": {
+    "n": 12,
+    "days": 90,
+    "median": 100.0,
+    "note": "similar new items, UK sellers"
+   },
+   "trend": "flat"
   },
   {
    "id": "11230036642",
@@ -949,7 +1105,17 @@
    "saturation": "medium",
    "satNote": "Shops have it on sale for £126–140; new on eBay UK from £130",
    "shopPrice": 125.95,
-   "shopName": "Urban Industry (sale, other wash)"
+   "shopName": "Urban Industry (sale, other wash)",
+   "velocity": {
+    "ebaySold90": 15,
+    "ebayActive": 22
+   },
+   "ebaySold": {
+    "n": 15,
+    "days": 90,
+    "median": 177.5,
+    "note": "similar new items, UK sellers"
+   }
   },
   {
    "id": "11187625354",
@@ -1013,7 +1179,17 @@
    "saturation": "low",
    "satNote": "Only a few new on eBay UK, from about £280",
    "shopPrice": 244,
-   "shopName": "Edgar Brothers (trade and professional only)"
+   "shopName": "Edgar Brothers (trade and professional only)",
+   "velocity": {
+    "ebaySold90": 2,
+    "ebayActive": 2
+   },
+   "ebaySold": {
+    "n": 2,
+    "days": 90,
+    "median": 286.69,
+    "note": "similar new items, UK sellers"
+   }
   },
   {
    "id": "11260485108",
@@ -1094,7 +1270,20 @@
      "04/10/26 £276",
      "30/04/26 £245"
     ]
-   }
+   },
+   "velocity": {
+    "ebaySold90": 23,
+    "ebayActive": 109,
+    "sxSize90": 1
+   },
+   "ebaySold": {
+    "n": 23,
+    "days": 90,
+    "median": 104.95,
+    "note": "similar new items, UK sellers"
+   },
+   "trend": "flat",
+   "trendNote": "Last two StockX sales £245 and £276"
   },
   {
    "id": "11263330434",
@@ -1138,7 +1327,20 @@
      "25/10/26 £186"
     ],
     "checked": "2026-12-19"
-   }
+   },
+   "velocity": {
+    "ebaySold90": 12,
+    "ebayActive": 49,
+    "sxSize90": 8
+   },
+   "ebaySold": {
+    "n": 12,
+    "days": 90,
+    "median": 124.46,
+    "note": "similar new items, UK sellers"
+   },
+   "trend": "flat",
+   "trendNote": "StockX sales steady at £175–235"
   },
   {
    "id": "11265971463",
@@ -1181,7 +1383,17 @@
    "thumb": "https://images1.vinted.net/t/06_01a56_kqHsL6uX34TvbEdW8qMkcCSE/f800/be9b5ce9.webp?s=c3cccb3c25830c0118756b426088d2432be84498",
    "note": "17 clear photos with swing tags, care label and branded zip pulls. Seller has 40 reviews at 100%.",
    "saturation": "low",
-   "satNote": "None new on eBay UK apart from the LEAF version"
+   "satNote": "None new on eBay UK apart from the LEAF version",
+   "velocity": {
+    "ebaySold90": 4,
+    "ebayActive": 4
+   },
+   "ebaySold": {
+    "n": 4,
+    "days": 90,
+    "median": 115.1,
+    "note": "similar new items, UK sellers"
+   }
   },
   {
    "id": "11268882385",
@@ -1202,7 +1414,17 @@
    "thumb": "https://images1.vinted.net/t/01_01416_4Q3TqUeexQhahhj4zJD874tZ/f800/fb46395e.webp?s=8e4323268fb9b5d8142e9275d0e63dd583718ec7",
    "note": "Brand new with tags. Seller has 395 reviews at 100%. Seller says no offers.",
    "saturation": "low",
-   "satNote": "One new on eBay UK at £150"
+   "satNote": "One new on eBay UK at £150",
+   "velocity": {
+    "ebaySold90": 4,
+    "ebayActive": 14
+   },
+   "ebaySold": {
+    "n": 4,
+    "days": 90,
+    "median": 156.69,
+    "note": "similar new items, UK sellers"
+   }
   },
   {
    "id": "11212741333",
@@ -1238,7 +1460,20 @@
      "05/12/24 £53"
     ],
     "checked": "2026-12-20"
-   }
+   },
+   "velocity": {
+    "ebaySold90": 12,
+    "ebayActive": 48,
+    "sxSize90": 0
+   },
+   "ebaySold": {
+    "n": 12,
+    "days": 90,
+    "median": 52.7,
+    "note": "similar new items, UK sellers"
+   },
+   "trend": "falling",
+   "trendNote": "From £219 in 2023 to £53–94 recently"
   },
   {
    "id": "11180191974",
@@ -1283,7 +1518,20 @@
      "30/06/26 £97"
     ],
     "checked": "2026-12-20"
-   }
+   },
+   "velocity": {
+    "ebaySold90": 15,
+    "ebayActive": 27,
+    "sxSize90": 4
+   },
+   "ebaySold": {
+    "n": 15,
+    "days": 90,
+    "median": 115.1,
+    "note": "similar new items, UK sellers"
+   },
+   "trend": "flat",
+   "trendNote": "StockX sales steady at £230–260 since July"
   },
   {
    "id": "11274508347",
@@ -1313,7 +1561,20 @@
     "ask": 182,
     "n6": 0,
     "checked": "2026-12-20"
-   }
+   },
+   "velocity": {
+    "ebaySold90": 1,
+    "ebayActive": 4,
+    "sxSize90": 0
+   },
+   "ebaySold": {
+    "n": 1,
+    "days": 90,
+    "median": 104.7,
+    "note": "similar new items, UK sellers"
+   },
+   "trend": "falling",
+   "trendNote": "Released in October; StockX asks have dropped to £150–180 and Footpatrol has it on sale at £135"
   }
  ]
 }

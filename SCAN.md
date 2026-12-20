@@ -55,3 +55,24 @@ The page works out, for each item:
 9. Set `thumb` to the listing's first `images1.vinted.net/.../f800/...` photo URL.
 10. Keep at most ~40 items in the file (drop sold ones older than 3 days and the lowest-profit extras; their sales stay in `meta.salesLog`). Update `meta.updatedAt` to now.
 11. Validate `data.json` parses, then commit and push to `main`.
+
+## Speed and demand data (added 20 Dec 2026)
+
+Collect these for every serious candidate (anything likely to clear £15), and refresh them for live items on each full refresh. Use the person's Chrome (Claude in Chrome), which is signed in to eBay and StockX.
+
+- `velocity.ebaySold90`: eBay UK sold listings, new condition, UK sellers, last 90 days: `/sch/i.html?_nkw=<model>&LH_Sold=1&LH_Complete=1&LH_ItemCondition=1000&LH_PrefLoc=1&_ipg=120`. Count only results whose title contains the model token (eBay pads results with unrelated items when a style code has few matches; stop at "Results matching fewer words"). Also store `ebaySold = {n, days: 90, median}`.
+- `velocity.ebayActive`: the same search without the sold filters (`&LH_BIN=1`), counting titles with the model token.
+- `velocity.sxSize90`: StockX sales in this size in the last 3 months (Market Data > Sales, or Historical Data "Number of Sales, last 3 months" with the size selected).
+- `velocity.vintedActive` (optional): identical new listings on Vinted in this size.
+- `trend`: `rising`, `flat` or `falling`, with a short `trendNote`. Use StockX: compare the last 3 sales with the 6-month median (more than 10% lower = falling, more than 10% higher = rising). For clothing, compare eBay sold medians month on month, or use Google Trends (UK, past 12 months) for the model name. Mark new releases whose prices are dropping, or that a shop is discounting, as falling.
+- `exitPrice` (optional): override for the safe exit price when the cheapest new alternative is misleading.
+- Restock and release risk: check Sole Retriever / Sneaker News / The Sole Supplier release calendars for upcoming restocks or new colourways of the same model; note them in `note` and treat as falling.
+- Cheapest new UK price: The Sole Supplier product page, Google Shopping, and each shop's own site search including sale sections (see step 6).
+
+How the page uses them:
+- Expected days to sell starts from Vinted saves per day (Hot 6, Steady 14, Slow 30 days), is shortened when weekly sales are high (at least 2 a week: ×0.6) and lengthened when low (under 1 every 4 weeks: ×1.6), is blended with the average days our past picks from the same brand took to sell (`meta.salesLog`), and is adjusted for competition (weeks of supply over 12: ×1.5), less common sizes (×1.3) and trend (falling ×1.2, rising ×0.9).
+- Speed: Fast (10 days or less), Medium (up to 25), Slow.
+- Profit per week = profit ÷ expected weeks; the default sort.
+- Safe exit price = 10% under the cheapest new alternative (shop, eBay, or the low resale estimate).
+- Best buys must have: at least £15 profit, at least 25% return on the price, speed not Slow, no loss at the safe exit price, trend not falling, and risk not high.
+- Your own stock: keep no more than 3–4 unsold items; anything unsold after 6 weeks gets listed at the safe exit price.
