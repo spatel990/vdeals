@@ -1,6 +1,6 @@
 {
  "meta": {
-  "updatedAt": 1797849507340,
+  "updatedAt": 1797863545932,
   "note": "Scan of new-with-tags listings from the last 2 weeks, checked against shop prices and live competition",
   "salesLog": [
    {
@@ -130,6 +130,15 @@
     "price": 83.65,
     "soldAt": 1797844307071,
     "days": 3.7
+   },
+   {
+    "id": "11274508347",
+    "name": "New Balance 992 Made in USA x Aminé 'Outdoor School', chocolate and amber",
+    "brand": "New Balance",
+    "price": 58.45,
+    "soldAt": 1797863545932,
+    "days": 2.0,
+    "note": "Sold within hours of a price cut from £80 to £55"
    }
   ],
   "checked": 1797844307071,
@@ -272,7 +281,7 @@
    "thumb": "thumbs/11168288152.jpg",
    "url": "https://www.vinted.co.uk/items/11168288152",
    "id": "11168288152",
-   "favs": 25,
+   "favs": 26,
    "ebayLow": 94.3,
    "velocity": {
     "ebaySold90": 2,
@@ -1421,7 +1430,7 @@
    "resaleLow": 109,
    "resaleHigh": 127,
    "risk": "low",
-   "favs": 7,
+   "favs": 9,
    "listedAt": 1797680176232,
    "url": "https://www.vinted.co.uk/items/11269287884",
    "thumb": "https://images1.vinted.net/t/06_01a56_kqHsL6uX34TvbEdW8qMkcCSE/f800/be9b5ce9.webp?s=c3cccb3c25830c0118756b426088d2432be84498",
@@ -1451,7 +1460,7 @@
    "resaleLow": 135,
    "resaleHigh": 150,
    "risk": "low",
-   "favs": 48,
+   "favs": 50,
    "ebayLow": 150,
    "listedAt": 1797680176232,
    "url": "https://www.vinted.co.uk/items/11268882385",
@@ -1622,7 +1631,8 @@
    },
    "trend": "falling",
    "trendNote": "Released in October; StockX asks have dropped to £150–180 and Footpatrol has it on sale at £135",
-   "prevPrice": 84.7
+   "prevPrice": 84.7,
+   "status": "sold"
   },
   {
    "id": "11260487729",
@@ -1762,7 +1772,7 @@
    "resaleLow": 80,
    "resaleHigh": 95,
    "risk": "low",
-   "favs": 17,
+   "favs": 18,
    "listedAt": 1797799113603,
    "url": "https://www.vinted.co.uk/items/11279951826",
    "thumb": "https://images1.vinted.net/t/01_00799_cnGLgxJUgE1requHHmp5dpyi/f800/90213a14.webp?s=de03086eb02ae37c9c20642f7fa987f168885f76",
