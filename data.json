@@ -1,6 +1,6 @@
 {
  "meta": {
-  "updatedAt": 1797863545932,
+  "updatedAt": 1797872071606,
   "note": "Scan of new-with-tags listings from the last 2 weeks, checked against shop prices and live competition",
   "salesLog": [
    {
@@ -139,6 +139,14 @@
     "soldAt": 1797863545932,
     "days": 2.0,
     "note": "Sold within hours of a price cut from £80 to £55"
+   },
+   {
+    "id": "11279951826",
+    "name": "New Balance 2002R Protection Pack, Dark Moss",
+    "brand": "New Balance",
+    "price": 58.45,
+    "soldAt": 1797872071606,
+    "days": 0.8
    }
   ],
   "checked": 1797844307071,
@@ -1460,7 +1468,7 @@
    "resaleLow": 135,
    "resaleHigh": 150,
    "risk": "low",
-   "favs": 50,
+   "favs": 51,
    "ebayLow": 150,
    "listedAt": 1797680176232,
    "url": "https://www.vinted.co.uk/items/11268882385",
@@ -1738,27 +1746,28 @@
    "size": "S",
    "price": 53.19,
    "rrp": 165,
-   "resaleLow": 70,
-   "resaleHigh": 78,
+   "resaleLow": 58,
+   "resaleHigh": 65,
    "risk": "low",
-   "favs": 23,
+   "favs": 24,
    "ebayLow": 70,
    "thumb": "https://images1.vinted.net/t/06_0146b_nDrdVgXZeYusSDs8Lu5B57nn/f800/31048c64.webp?s=087e8cc1a279269675b58fe660dfb8ac11d338cc",
-   "note": "Brand new. The seller has only 10 reviews, but 23 people have saved it. Open to offers, so try £45.",
+   "note": "Printed Five Towers UV jacket, code II3650-317 (Men's S) from the tag. Seller is a small outlet-stock reseller (5.0, 11 reviews). eBay UK: about 8 sold new in 5 weeks at £57–75; about 19 for sale, cheapest Small £59.99.",
    "saturation": "medium",
    "satNote": "Sells about every three days on eBay UK",
    "velocity": {
     "ebaySold90": 33
    },
    "ebaySold": {
-    "n": 33,
-    "days": 90,
-    "median": 74.99,
-    "note": "new, UK sellers"
+    "n": 8,
+    "days": 40,
+    "median": 69.99,
+    "note": "exact code II3650-317, new"
    },
    "url": "https://www.vinted.co.uk/items/11245291309",
    "listedAt": 1797781865021,
-   "trend": "steady"
+   "trend": "steady",
+   "code": "II3650-317"
   },
   {
    "id": "11279951826",
@@ -1804,7 +1813,8 @@
     "days": 90,
     "median": 80,
     "note": "new 2002R Protection Packs in UK 8, other colourways"
-   }
+   },
+   "status": "sold"
   }
  ]
 }

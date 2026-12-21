@@ -118,3 +118,8 @@ The page shows Shoes and Clothes as separate sections, each with its own Best bu
 ## Wider search list (21 Dec 2026)
 Also scan: Birkenstock Boston/Arizona, UGG Tasman/Ultra Mini/Lowmel, On Cloudmonster, Hoka Bondi/Clifton/Mafate, Nike Tech Fleece, Air Max 1/90/95/Plus, Dr. Martens 1460, Fjällräven Kånken, adidas Spezial. eBay UK new medians (Dec 2026): Boston £53, Arizona £50, Tasman £50, Ultra Mini £58, Lowmel £74, Cloudmonster £79, Clifton £63, Bondi £65, Tech Fleece £67, AM95 £74, AM90 £70, AM Plus £90, 1460 £89, Kånken £30, Spezial £60, Samba £50, Gazelle £53, 530 £46, 550 £42, 9060 £67, 1906R £68, 1130 £63, Gel-NYC £53, Kayano 14 £58, XT-6 £96, Mexico 66 £57. Vinted asking prices for these are usually at or above these medians, so they rarely pass; only flag listings at least £20 under the median after £6.50 postage.
 - Compare against the exact sub-model (e.g. ACG shorts against ACG shorts, not jackets; Air Max 1 general release, not collabs or golf versions).
+
+## Exact style code and eBay supply (21 Dec 2026)
+- Price every candidate against eBay UK sold listings searched by the exact style code read from the tag/label (e.g. II3650-317), not by description words like "floral". Filter out unrelated results the code search returns.
+- Oversupply check: count active new eBay UK listings for that code versus sold in the last 90 days. If active > 3 × (90-day sold), cut resale to the price needed to be cheapest in that size and mark Slow.
+- Vinted likes are a watchlist, not demand. Use offers ("In demand! X buyers sent offers") and eBay sold counts instead.
