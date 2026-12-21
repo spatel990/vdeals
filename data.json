@@ -1,6 +1,6 @@
 {
  "meta": {
-  "updatedAt": 1797886689336,
+  "updatedAt": 1797889542628,
   "note": "Scan of new-with-tags listings from the last 2 weeks, checked against shop prices and live competition",
   "salesLog": [
    {
@@ -265,7 +265,7 @@
    "thumb": "thumbs/11160373071.jpg",
    "url": "https://www.vinted.co.uk/items/11160373071",
    "id": "11160373071",
-   "favs": 34,
+   "favs": 35,
    "ebayLow": 104.7,
    "code": "L47574500",
    "sx": {
@@ -546,7 +546,7 @@
    "thumb": "thumbs/11199340837.jpg",
    "url": "https://www.vinted.co.uk/items/11199340837",
    "id": "11199340837",
-   "favs": 4,
+   "favs": 5,
    "ebayLow": 135.9,
    "code": "U990BT6",
    "sx": {
@@ -1169,7 +1169,7 @@
    "resaleHigh": 126,
    "risk": "low",
    "code": "I036259",
-   "favs": 2,
+   "favs": 3,
    "ebayLow": 129.99,
    "listedAt": 1797433128999,
    "url": "https://www.vinted.co.uk/items/11230036642",
@@ -1701,7 +1701,7 @@
    "resaleLow": 115,
    "resaleHigh": 130,
    "risk": "medium",
-   "favs": 15,
+   "favs": 16,
    "ebayLow": 120,
    "thumb": "https://images1.vinted.net/t/06_020fa_DAQKApAEao4fCm4F3N7Bx6Kf/f800/1673c792.webp?s=872839fd992e5cc68b7e2ab75b3c6a05b0b4186d",
    "note": "Seller says it has only been tried on. Ask whether the tags are still attached, because it sells for less without them.",
@@ -1925,14 +1925,14 @@
    "size": "L",
    "price": 74.2,
    "rrp": 230,
-   "resaleLow": 120,
-   "resaleHigh": 140,
+   "resaleLow": 100,
+   "resaleHigh": 115,
    "risk": "low",
-   "favs": 5,
+   "favs": 7,
    "thumb": "https://images1.vinted.net/t/05_024c0_1xP8iJj8y7guuPMmbt1oLrrB/f800/2d67b9db.webp?s=e34bc353cce96a3353fe7659c85bcda0aa8cb94b",
-   "note": "New with tags. Seller has 648 reviews, 5 stars (a family clear-out). Inside QR security label, neck label and swing tag all look right. Ask for the care label style code (starts NF0A).",
-   "saturation": "medium",
-   "satNote": "About 66 new sales in 90 days on eBay UK",
+   "note": "New with tags. Seller has 648 reviews, 5 stars (a family clear-out). Inside QR security label, neck label and swing tag all look right. Ask for the care label style code (starts NF0A). New ones are listed on eBay at £80–99, so expect about £100–115. Offer £60.",
+   "saturation": "high",
+   "satNote": "New men's gilets listed on eBay UK at £80–99 right now",
    "velocity": {
     "ebaySold90": 66
    },
