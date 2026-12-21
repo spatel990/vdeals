@@ -210,7 +210,9 @@
    "url": "https://www.vinted.co.uk/items/11073719257",
    "id": "11073719257",
    "favs": 57,
-   "ebayLow": 42.3
+   "ebayLow": 42.3,
+   "status": "dropped",
+   "dropNote": "Loss once resale was capped to eBay UK sold prices (21 Dec)"
   },
   {
    "brand": "Salomon",
@@ -281,7 +283,9 @@
     "days": 90,
     "median": 149.0,
     "note": "similar new items, UK sellers"
-   }
+   },
+   "status": "dropped",
+   "dropNote": "Loss once resale was capped to eBay UK sold prices (21 Dec)"
   },
   {
    "brand": "Nike",
@@ -314,7 +318,9 @@
     "days": 90,
     "median": 68.3,
     "note": "similar new items, UK sellers"
-   }
+   },
+   "status": "dropped",
+   "dropNote": "Loss once resale was capped to eBay UK sold prices (21 Dec)"
   },
   {
    "brand": "The North Face",
@@ -348,7 +354,9 @@
     "days": 90,
     "median": 57.9,
     "note": "similar new items, UK sellers"
-   }
+   },
+   "status": "dropped",
+   "dropNote": "Loss once resale was capped to eBay UK sold prices (21 Dec)"
   },
   {
    "brand": "Stone Island",
@@ -381,7 +389,9 @@
     "days": 90,
     "median": 95.0,
     "note": "similar new items, UK sellers"
-   }
+   },
+   "status": "dropped",
+   "dropNote": "Loss once resale was capped to eBay UK sold prices (21 Dec)"
   },
   {
    "brand": "Arc'teryx",
@@ -568,7 +578,9 @@
     "days": 90,
     "median": 49.99,
     "note": "similar new items, UK sellers"
-   }
+   },
+   "status": "dropped",
+   "dropNote": "Loss once resale was capped to eBay UK sold prices (21 Dec)"
   },
   {
    "brand": "Nike",
@@ -601,7 +613,9 @@
     "days": 90,
     "median": 74.99,
     "note": "similar new items, UK sellers"
-   }
+   },
+   "status": "dropped",
+   "dropNote": "Loss once resale was capped to eBay UK sold prices (21 Dec)"
   },
   {
    "brand": "Nike",
@@ -692,7 +706,9 @@
     "days": 90,
     "median": 75.0,
     "note": "similar new items, UK sellers"
-   }
+   },
+   "status": "dropped",
+   "dropNote": "Loss once resale was capped to eBay UK sold prices (21 Dec)"
   },
   {
    "brand": "adidas",
@@ -750,7 +766,9 @@
     "days": 90,
     "median": 34.99,
     "note": "similar new items, UK sellers"
-   }
+   },
+   "status": "dropped",
+   "dropNote": "Loss once resale was capped to eBay UK sold prices (21 Dec)"
   },
   {
    "brand": "Nike",
@@ -857,7 +875,9 @@
    "url": "https://www.vinted.co.uk/items/11216400181",
    "id": "11216400181",
    "favs": 30,
-   "ebayLow": 68.29
+   "ebayLow": 68.29,
+   "status": "dropped",
+   "dropNote": "Loss once resale was capped to eBay UK sold prices (21 Dec)"
   },
   {
    "brand": "Nike",
@@ -1362,7 +1382,9 @@
     "note": "similar new items, UK sellers"
    },
    "trend": "flat",
-   "trendNote": "StockX sales steady at £175–235"
+   "trendNote": "StockX sales steady at £175–235",
+   "status": "dropped",
+   "dropNote": "Loss once resale was capped to eBay UK sold prices (21 Dec)"
   },
   {
    "id": "11265971463",
@@ -1495,7 +1517,9 @@
     "note": "similar new items, UK sellers"
    },
    "trend": "falling",
-   "trendNote": "From £219 in 2023 to £53–94 recently"
+   "trendNote": "From £219 in 2023 to £53–94 recently",
+   "status": "dropped",
+   "dropNote": "Loss once resale was capped to eBay UK sold prices (21 Dec)"
   },
   {
    "id": "11180191974",
