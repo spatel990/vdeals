@@ -1,6 +1,6 @@
 {
  "meta": {
-  "updatedAt": 1797872071606,
+  "updatedAt": 1797878276232,
   "note": "Scan of new-with-tags listings from the last 2 weeks, checked against shop prices and live competition",
   "salesLog": [
    {
@@ -147,6 +147,13 @@
     "price": 58.45,
     "soldAt": 1797872071606,
     "days": 0.8
+   },
+   {
+    "id": "11245291309",
+    "name": "Nike ACG Five Towers jacket",
+    "price": 53.19,
+    "soldAt": 1797878276232,
+    "days": 1.1
    }
   ],
   "checked": 1797844307071,
@@ -1468,7 +1475,7 @@
    "resaleLow": 135,
    "resaleHigh": 150,
    "risk": "low",
-   "favs": 51,
+   "favs": 52,
    "ebayLow": 150,
    "listedAt": 1797680176232,
    "url": "https://www.vinted.co.uk/items/11268882385",
@@ -1687,7 +1694,7 @@
    "resaleLow": 115,
    "resaleHigh": 130,
    "risk": "medium",
-   "favs": 14,
+   "favs": 15,
    "ebayLow": 120,
    "thumb": "https://images1.vinted.net/t/06_020fa_DAQKApAEao4fCm4F3N7Bx6Kf/f800/1673c792.webp?s=872839fd992e5cc68b7e2ab75b3c6a05b0b4186d",
    "note": "Seller says it has only been tried on. Ask whether the tags are still attached, because it sells for less without them.",
@@ -1767,7 +1774,9 @@
    "url": "https://www.vinted.co.uk/items/11245291309",
    "listedAt": 1797781865021,
    "trend": "steady",
-   "code": "II3650-317"
+   "code": "II3650-317",
+   "status": "sold",
+   "soldAt": 1797878276232
   },
   {
    "id": "11279951826",
@@ -1815,6 +1824,139 @@
     "note": "new 2002R Protection Packs in UK 8, other colourways"
    },
    "status": "sold"
+  },
+  {
+   "id": "11285904873",
+   "name": "Barbour OS Bedale wax jacket, olive",
+   "brand": "Barbour",
+   "cat": "clothes",
+   "gender": "men",
+   "size": "38 (S/M)",
+   "price": 88.9,
+   "rrp": 279,
+   "resaleLow": 150,
+   "resaleHigh": 175,
+   "risk": "medium",
+   "favs": 18,
+   "thumb": "https://images1.vinted.net/t/05_01fa3_yZLF5zmo5AhtJmqHngxMLL3A/f800/dfbf2fd6.webp?s=d425c7827106bad5bdb7367d0bc48f08e27f777f",
+   "note": "Full wax Bedale (oversized fit), new with Barbour tags, size 38. Labels and tartan lining look right. Seller has only 2 reviews (3 stars), so ask for a photo of the inside care label showing the style code (starts MWX) before buying. eBay UK: new wax Bedales sell for about £180–195.",
+   "saturation": "low",
+   "satNote": "Wax Bedales sell almost daily on eBay UK",
+   "velocity": {
+    "ebaySold90": 60
+   },
+   "ebaySold": {
+    "n": 60,
+    "days": 90,
+    "median": 188,
+    "note": "new wax Bedale, UK"
+   },
+   "listedAt": 1797705476232,
+   "trend": "steady",
+   "url": "https://www.vinted.co.uk/items/11285904873"
+  },
+  {
+   "id": "11288632677",
+   "name": "Stone Island Soft Shell-R gilet, navy",
+   "brand": "Stone Island",
+   "cat": "clothes",
+   "gender": "men",
+   "size": "M",
+   "price": 89.94,
+   "rrp": 395,
+   "resaleLow": 115,
+   "resaleHigh": 130,
+   "risk": "medium",
+   "favs": 38,
+   "thumb": "https://images1.vinted.net/t/06_009ba_sKPovapxjvyutq3xKquC4KzW/f800/26afe054.webp?s=d0d1fc3b23f52f81489c088a248618f2f3d9e620",
+   "note": "New with tags and compass badge. Seller has 38 reviews, 5 stars, and a second identical gilet listed. Stone Island is often faked: ask for the Certilogo code on the inside label and check it on certilogo.com before buying.",
+   "saturation": "medium",
+   "satNote": "About 9 new sales in 90 days on eBay UK",
+   "velocity": {
+    "ebaySold90": 9
+   },
+   "ebaySold": {
+    "n": 9,
+    "days": 90,
+    "median": 131,
+    "note": "new, UK"
+   },
+   "listedAt": 1797856676232,
+   "trend": "steady",
+   "url": "https://www.vinted.co.uk/items/11288632677"
+  },
+  {
+   "id": "11285948540",
+   "name": "Arc'teryx LEAF Gore-Tex shell jacket, crocodile green",
+   "brand": "Arc'teryx",
+   "cat": "clothes",
+   "gender": "men",
+   "size": "XL",
+   "price": 242.2,
+   "rrp": 600,
+   "resaleLow": 360,
+   "resaleHigh": 420,
+   "risk": "medium",
+   "favs": 2,
+   "thumb": "https://images1.vinted.net/t/03_026a6_sXugQ3x5CQPBQMsLxN1m759q/f800/a798d2d9.webp?s=6ed96b3e8690dadf207a1996239cc2461bb9556e",
+   "note": "Military/police (LEAF) Gore-Tex shell, made in Canada, new with tags. Seller has 132 reviews, 5 stars, but doesn't know the exact model, and the title says L while the label says XL. Ask for the inside care tag showing the model name (e.g. Alpha LT) before buying: an Alpha is worth far more than a Beta.",
+   "saturation": "low",
+   "satNote": "Genuine LEAF Alphas sell for about £415–660; Betas for much less",
+   "listedAt": 1797705476232,
+   "trend": "steady",
+   "url": "https://www.vinted.co.uk/items/11285948540"
+  },
+  {
+   "id": "11287794784",
+   "name": "The North Face 1996 Nuptse 700 gilet, black",
+   "brand": "The North Face",
+   "cat": "clothes",
+   "gender": "men",
+   "size": "L",
+   "price": 74.2,
+   "rrp": 230,
+   "resaleLow": 120,
+   "resaleHigh": 140,
+   "risk": "low",
+   "favs": 5,
+   "thumb": "https://images1.vinted.net/t/05_024c0_1xP8iJj8y7guuPMmbt1oLrrB/f800/2d67b9db.webp?s=e34bc353cce96a3353fe7659c85bcda0aa8cb94b",
+   "note": "New with tags. Seller has 648 reviews, 5 stars (a family clear-out). Inside QR security label, neck label and swing tag all look right. Ask for the care label style code (starts NF0A).",
+   "saturation": "medium",
+   "satNote": "About 66 new sales in 90 days on eBay UK",
+   "velocity": {
+    "ebaySold90": 66
+   },
+   "ebaySold": {
+    "n": 66,
+    "days": 90,
+    "median": 145.6,
+    "note": "new, UK"
+   },
+   "listedAt": 1797863876232,
+   "trend": "rising",
+   "url": "https://www.vinted.co.uk/items/11287794784"
+  },
+  {
+   "id": "11242254245",
+   "name": "JJJJound x Asics Gel-Kayano 14, white/baby blue",
+   "brand": "Asics",
+   "cat": "shoes",
+   "gender": "men",
+   "size": "7",
+   "price": 84.7,
+   "rrp": 180,
+   "resaleLow": 140,
+   "resaleHigh": 180,
+   "risk": "medium",
+   "favs": 7,
+   "code": "1203A961-101",
+   "thumb": "https://images1.vinted.net/t/01_00321_aBqUD6ZfdzmMueCL5MuKA6vZ/f800/97a28fdc.webp?s=0c3f04f1d62c35aba08a02abf73d3fcbe92cdf4f",
+   "note": "Tongue tag shows 1203A961 (the real code) and the sizes all match. Split asics/JJJJound insoles are right. Seller has only 11 reviews and sells some often-faked brands: offer £72 and use Vinted's Item Verification if offered.",
+   "saturation": "medium",
+   "satNote": "Lots of fakes on eBay; genuine pairs sell for about £200–300",
+   "listedAt": 1797619076232,
+   "trend": "steady",
+   "url": "https://www.vinted.co.uk/items/11242254245"
   }
  ]
 }
