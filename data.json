@@ -1943,20 +1943,28 @@
    "cat": "shoes",
    "gender": "men",
    "size": "7",
-   "price": 84.7,
+   "price": 68.95,
    "rrp": 180,
-   "resaleLow": 140,
-   "resaleHigh": 180,
+   "resaleLow": 95,
+   "resaleHigh": 110,
    "risk": "medium",
    "favs": 7,
    "code": "1203A961-101",
    "thumb": "https://images1.vinted.net/t/01_00321_aBqUD6ZfdzmMueCL5MuKA6vZ/f800/97a28fdc.webp?s=0c3f04f1d62c35aba08a02abf73d3fcbe92cdf4f",
-   "note": "Tongue tag shows 1203A961 (the real code) and the sizes all match. Split asics/JJJJound insoles are right. Seller has only 11 reviews and sells some often-faked brands: offer £72 and use Vinted's Item Verification if offered.",
+   "note": "Code 1203A961-101 confirmed on the box and tongue tag. Seller countered at £65. Deep check: StockX sellers in UK 7 have been getting only about £54–77 in December (13 sales), so StockX loses money. eBay UK has sold new pairs at £84–120 since mid-October, and a UK 7 is already listed at £99.50. Realistic sale about £95–110 on eBay or Vinted, so about £20–35 profit. Box is dented.",
    "saturation": "medium",
-   "satNote": "Lots of fakes on eBay; genuine pairs sell for about £200–300",
+   "satNote": "UK 7 already listed on eBay at £99.50; prices have fallen since October",
    "listedAt": 1797619076232,
-   "trend": "steady",
-   "url": "https://www.vinted.co.uk/items/11242254245"
+   "trend": "falling",
+   "url": "https://www.vinted.co.uk/items/11242254245",
+   "sx": {
+    "found": true,
+    "size": "UK 7",
+    "seller": 66,
+    "ask": 152,
+    "n6": 13,
+    "checked": "2026-12-21"
+   }
   }
  ]
 }
