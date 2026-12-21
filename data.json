@@ -1843,10 +1843,10 @@
    "rrp": 279,
    "resaleLow": 150,
    "resaleHigh": 175,
-   "risk": "medium",
+   "risk": "high",
    "favs": 30,
    "thumb": "https://images1.vinted.net/t/05_01fa3_yZLF5zmo5AhtJmqHngxMLL3A/f800/dfbf2fd6.webp?s=d425c7827106bad5bdb7367d0bc48f08e27f777f",
-   "note": "Full wax Bedale (oversized fit), new with Barbour tags, size 38. Labels and tartan lining look right. Seller has only 2 reviews (3 stars), so ask for a photo of the inside care label showing the style code (starts MWX) before buying. eBay UK: new wax Bedales sell for about £180–195.",
+   "note": "Dropped: seller's only member review is 1 star, 'Not received order' (a month ago). New account with email-only verification, a profile photo that doesn't match the name, and a £280 jacket at £84. Too risky.",
    "saturation": "low",
    "satNote": "Wax Bedales sell almost daily on eBay UK",
    "velocity": {
@@ -1860,7 +1860,8 @@
    },
    "listedAt": 1797705476232,
    "trend": "steady",
-   "url": "https://www.vinted.co.uk/items/11285904873"
+   "url": "https://www.vinted.co.uk/items/11285904873",
+   "status": "dropped"
   },
   {
    "id": "11288632677",
