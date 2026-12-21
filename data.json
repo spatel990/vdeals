@@ -1,6 +1,6 @@
 {
  "meta": {
-  "updatedAt": 1797878276232,
+  "updatedAt": 1797886689336,
   "note": "Scan of new-with-tags listings from the last 2 weeks, checked against shop prices and live competition",
   "salesLog": [
    {
@@ -154,6 +154,13 @@
     "price": 53.19,
     "soldAt": 1797878276232,
     "days": 1.1
+   },
+   {
+    "id": "11288632677",
+    "name": "Stone Island Soft Shell-R gilet, navy",
+    "price": 89.94,
+    "soldAt": 1797886689336,
+    "days": 0.3
    }
   ],
   "checked": 1797844307071,
@@ -1837,7 +1844,7 @@
    "resaleLow": 150,
    "resaleHigh": 175,
    "risk": "medium",
-   "favs": 18,
+   "favs": 30,
    "thumb": "https://images1.vinted.net/t/05_01fa3_yZLF5zmo5AhtJmqHngxMLL3A/f800/dfbf2fd6.webp?s=d425c7827106bad5bdb7367d0bc48f08e27f777f",
    "note": "Full wax Bedale (oversized fit), new with Barbour tags, size 38. Labels and tartan lining look right. Seller has only 2 reviews (3 stars), so ask for a photo of the inside care label showing the style code (starts MWX) before buying. eBay UK: new wax Bedales sell for about £180–195.",
    "saturation": "low",
@@ -1883,7 +1890,9 @@
    },
    "listedAt": 1797856676232,
    "trend": "steady",
-   "url": "https://www.vinted.co.uk/items/11288632677"
+   "url": "https://www.vinted.co.uk/items/11288632677",
+   "status": "sold",
+   "soldAt": 1797886689336
   },
   {
    "id": "11285948540",
@@ -1897,7 +1906,7 @@
    "resaleLow": 360,
    "resaleHigh": 420,
    "risk": "medium",
-   "favs": 2,
+   "favs": 3,
    "thumb": "https://images1.vinted.net/t/03_026a6_sXugQ3x5CQPBQMsLxN1m759q/f800/a798d2d9.webp?s=6ed96b3e8690dadf207a1996239cc2461bb9556e",
    "note": "Military/police (LEAF) Gore-Tex shell, made in Canada, new with tags. Seller has 132 reviews, 5 stars, but doesn't know the exact model, and the title says L while the label says XL. Ask for the inside care tag showing the model name (e.g. Alpha LT) before buying: an Alpha is worth far more than a Beta.",
    "saturation": "low",
