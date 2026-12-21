@@ -108,3 +108,9 @@ The page shows Shoes and Clothes as separate sections, each with its own Best bu
 ### Favourites must be refreshed every time (added 20 Dec 2026)
 - On every refresh, re-read `favourite_count` from each live item's page and update `favs`, not just price and sold status. The Demand bar is favourites per week since listing, so a stale count makes it wrong (the 2002R showed 0 when it had 14).
 - For a new item, set `listedAt` to when it was uploaded on Vinted (from "Uploaded … ago" on the page), not when we found it.
+
+## StockX: use seller-side prices only (21 Dec 2026)
+- StockX sales history has Buyer View and Seller View. Buyer View includes duties, taxes and buyer fees on cross-border sales and has run 2–3 times higher than what sellers received (1906R UK 10: buyer £218–245 vs seller £74–110). Never use Buyer View or the "last sale" figure for resale.
+- For the StockX route record `sx.seller` (median of recent Seller View sales in the size) and, when visible in StockX Pro, `sx.earnMore`. StockX's own guidance: "above the Earn More price, few sales have taken place".
+- `sx.ask` is the cheapest live ask as UK buyers see it (about 4% above the seller's ask).
+- `resaleLow/High` must come from eBay UK sold listings of new items: low ≤ 95% and high ≤ 110% of the eBay median.
