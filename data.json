@@ -1,6 +1,6 @@
 {
  "meta": {
-  "updatedAt": 1797799113603,
+  "updatedAt": 1797844307071,
   "note": "Scan of new-with-tags listings from the last 2 weeks, checked against shop prices and live competition",
   "salesLog": [
    {
@@ -122,9 +122,17 @@
     "price": 53.2,
     "soldAt": 1797799113603,
     "days": 7.3
+   },
+   {
+    "id": "11247792733",
+    "name": "New Balance 990v6 Made in USA, purple/navy (U990PP6)",
+    "brand": "New Balance",
+    "price": 83.65,
+    "soldAt": 1797844307071,
+    "days": 3.7
    }
   ],
-  "checked": 1797799113603
+  "checked": 1797844307071
  },
  "items": [
   {
@@ -200,7 +208,7 @@
    "thumb": "thumbs/11073719257.jpg",
    "url": "https://www.vinted.co.uk/items/11073719257",
    "id": "11073719257",
-   "favs": 55,
+   "favs": 57,
    "ebayLow": 42.3
   },
   {
@@ -223,7 +231,7 @@
    "thumb": "thumbs/11160373071.jpg",
    "url": "https://www.vinted.co.uk/items/11160373071",
    "id": "11160373071",
-   "favs": 33,
+   "favs": 34,
    "ebayLow": 104.7,
    "code": "L47574500",
    "sx": {
@@ -261,7 +269,7 @@
    "thumb": "thumbs/11168288152.jpg",
    "url": "https://www.vinted.co.uk/items/11168288152",
    "id": "11168288152",
-   "favs": 24,
+   "favs": 25,
    "ebayLow": 94.3,
    "velocity": {
     "ebaySold90": 2,
@@ -1093,7 +1101,8 @@
     "median": 100.0,
     "note": "similar new items, UK sellers"
    },
-   "trend": "flat"
+   "trend": "flat",
+   "status": "sold"
   },
   {
    "id": "11230036642",
@@ -1108,7 +1117,7 @@
    "resaleHigh": 126,
    "risk": "low",
    "code": "I036259",
-   "favs": 3,
+   "favs": 2,
    "ebayLow": 129.99,
    "listedAt": 1797433128999,
    "url": "https://www.vinted.co.uk/items/11230036642",
@@ -1259,7 +1268,7 @@
    "resaleHigh": 125,
    "risk": "low",
    "code": "L47866300",
-   "favs": 4,
+   "favs": 3,
    "ebayLow": 179,
    "listedAt": 1797664975213,
    "url": "https://www.vinted.co.uk/items/11261056017",
@@ -1419,7 +1428,7 @@
    "resaleLow": 135,
    "resaleHigh": 150,
    "risk": "low",
-   "favs": 41,
+   "favs": 47,
    "ebayLow": 150,
    "listedAt": 1797680176232,
    "url": "https://www.vinted.co.uk/items/11268882385",
@@ -1726,7 +1735,7 @@
    "resaleLow": 95,
    "resaleHigh": 110,
    "risk": "low",
-   "favs": 14,
+   "favs": 17,
    "listedAt": 1797799113603,
    "url": "https://www.vinted.co.uk/items/11279951826",
    "thumb": "https://images1.vinted.net/t/01_00799_cnGLgxJUgE1requHHmp5dpyi/f800/90213a14.webp?s=de03086eb02ae37c9c20642f7fa987f168885f76",
