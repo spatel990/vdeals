@@ -1,6 +1,6 @@
 {
  "meta": {
-  "updatedAt": 1797844307071,
+  "updatedAt": 1797849507340,
   "note": "Scan of new-with-tags listings from the last 2 weeks, checked against shop prices and live competition",
   "salesLog": [
    {
@@ -1451,7 +1451,7 @@
    "resaleLow": 135,
    "resaleHigh": 150,
    "risk": "low",
-   "favs": 47,
+   "favs": 48,
    "ebayLow": 150,
    "listedAt": 1797680176232,
    "url": "https://www.vinted.co.uk/items/11268882385",
@@ -1587,7 +1587,7 @@
    "cat": "shoes",
    "gender": "men",
    "size": "UK 5.5",
-   "price": 84.7,
+   "price": 58.45,
    "rrp": 210,
    "resaleLow": 99,
    "resaleHigh": 115,
@@ -1597,7 +1597,7 @@
    "listedAt": 1797688966846.0,
    "url": "https://www.vinted.co.uk/items/11274508347",
    "thumb": "https://images1.vinted.net/t/06_01c33_HBbVkEz3QbHQh59AUiV162es/f800/affac77d.webp?s=bb1debe5e9657ad4c8ff0a8223dde1cc9166d06e",
-   "note": "October 2026 collab, now on sale at Footpatrol for £135 in bigger sizes (style code U992NE). Brown suede with burgundy patent, matching the real pair. Seller has 51 reviews at 100%. It comes in a standard New Balance box, while the release had special tackle-box packaging and a wooden hang tag, so ask for a photo of the box label showing U992NE and the tongue label before buying.",
+   "note": "October 2026 collab, now on sale at Footpatrol for £135 in bigger sizes (style code U992NE). Brown suede with burgundy patent, matching the real pair. Seller has 51 reviews at 100%. It comes in a standard New Balance box, while the release had special tackle-box packaging and a wooden hang tag, so ask for a photo of the box label showing U992NE and the tongue label before buying. Seller cut the price from £80 to £55 on 21 Dec. New Aminé 992s sell for about £105 on eBay UK.",
    "saturation": "low",
    "satNote": "Footpatrol has it on sale at £135 in UK 7–11 (not 5.5); eBay UK from about £176",
    "shopPrice": 135,
@@ -1621,7 +1621,8 @@
     "note": "similar new items, UK sellers"
    },
    "trend": "falling",
-   "trendNote": "Released in October; StockX asks have dropped to £150–180 and Footpatrol has it on sale at £135"
+   "trendNote": "Released in October; StockX asks have dropped to £150–180 and Footpatrol has it on sale at £135",
+   "prevPrice": 84.7
   },
   {
    "id": "11260487729",
@@ -1668,7 +1669,7 @@
    "resaleLow": 115,
    "resaleHigh": 130,
    "risk": "medium",
-   "favs": 13,
+   "favs": 14,
    "ebayLow": 120,
    "thumb": "https://images1.vinted.net/t/06_020fa_DAQKApAEao4fCm4F3N7Bx6Kf/f800/1673c792.webp?s=872839fd992e5cc68b7e2ab75b3c6a05b0b4186d",
    "note": "Seller says it has only been tried on. Ask whether the tags are still attached, because it sells for less without them.",
