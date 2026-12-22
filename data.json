@@ -1,6 +1,6 @@
 {
  "meta": {
-  "updatedAt": 1797925048956,
+  "updatedAt": 1797941468040,
   "note": "Scan of new-with-tags listings from the last 2 weeks, checked against shop prices and live competition",
   "salesLog": [
    {
@@ -1047,7 +1047,7 @@
    "satNote": "A fair number of C.P. polos for sale",
    "shopPrice": 105,
    "shopName": "Sports Direct (other polo)",
-   "favs": 20,
+   "favs": 19,
    "ebayLow": 64.9,
    "code": "CMPL041A-006130G",
    "velocity": {
@@ -1914,7 +1914,9 @@
    "satNote": "Genuine LEAF Alphas sell for about £415–660; Betas for much less",
    "listedAt": 1797705476232,
    "trend": "steady",
-   "url": "https://www.vinted.co.uk/items/11285948540"
+   "url": "https://www.vinted.co.uk/items/11285948540",
+   "status": "removed",
+   "soldAt": 1797941468040
   },
   {
    "id": "11287794784",
