@@ -124,3 +124,19 @@ Also scan: Birkenstock Boston/Arizona, UGG Tasman/Ultra Mini/Lowmel, On Cloudmon
 - Price every candidate against eBay UK sold listings searched by the exact style code read from the tag/label (e.g. II3650-317), not by description words like "floral". Filter out unrelated results the code search returns.
 - Oversupply check: count active new eBay UK listings for that code versus sold in the last 90 days. If active > 3 × (90-day sold), cut resale to the price needed to be cheapest in that size and mark Slow.
 - Vinted likes are a watchlist, not demand. Use offers ("In demand! X buyers sent offers") and eBay sold counts instead.
+
+## Pricing sources and wider screen (22 Dec 2026, replaces earlier StockX weighting)
+**Price sources, in order:**
+1. eBay UK sold, new, UK sellers, last 90 days: the main resale price. Exact style code where known; same version only.
+2. GOAT UK (goat.com/en-gb/search?query=<code or model>): lowest live price in £ for trainers. Readable in Chrome. Use as a ceiling check: resale high should not exceed GOAT's lowest UK price.
+3. Laced: product pages load in Chrome; find the product via web search "laced <style code>" and read the page. Search on the site itself does not work by automation.
+4. UK shop prices incl. sale sections: hard ceiling on resale.
+5. StockX: reference only. Never used for profit, best place to sell, or safe exit (the site ignores it for these). Shown on cards as "StockX (reference only)".
+- Not usable: Klekt (site down, 22 Dec), Grailed sold (needs a login; the user can sign in to Chrome if wanted), Depop (blocks automated reading).
+
+**Wider first screen (so good items are not ruled out early):**
+- Send any listing to a per-item eBay check if it is at most 95% of the rough model price (was 85%), or if the model is not in the rough list at all but the brand is.
+- Trainers: also search "new without tags" (status_ids[]=1), which catches "new in box, never worn".
+- Add generic searches: "bnwt jacket", "gore-tex jacket", "down jacket", "new in box trainers", "made in usa trainers", 2 pages each.
+- Keep all safety rules (style code, version, seller reviews, replica pricing). They are not what limits finds.
+- The site shows "Most to pay" on each card: the total price that still leaves about £20 at the low end of resale.

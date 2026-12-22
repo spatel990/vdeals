@@ -234,7 +234,7 @@ main{padding-block:6px 48px}
         <li><b>Best buys</b> are the top five picks in each section that sell quickly: at least £15 profit, enough return on what you pay (25% under £100, 20% for £100–200, 15% above), not slow to sell, no loss even at the safe exit price, prices not falling, and not high risk. If fewer than three pass, the closest ones are added and marked <b>Nearly</b> with the one check they miss. <b>Worth a look</b> are the rest.</li>
         <li><b>Speed</b> estimates how many days it takes to sell, using StockX and eBay sales of the same model, how fast people are saving the Vinted listing, how many others are selling it, and how fast our past picks from the same brand sold.</li>
         <li><b>Profit per week</b> is the profit divided by the expected weeks to sell. The list is sorted by this, so quick small wins can beat slow big ones.</li>
-        <li><b>Safe exit</b> is a quick-sale price: about 10% under the cheapest new one elsewhere, or about 8% under the usual StockX price for trainers that sell there, whichever leaves you more. It should sell within a week, so it is what you can fall back on.</li>
+        <li><b>Safe exit</b> is a quick-sale price: about 10% under the cheapest new one on eBay, in shops or on other resale sites. It should sell within a week, so it is what you can fall back on.</li>
         <li><b>You pay</b> is the Vinted price, including Vinted's buyer fee but not postage.</li>
         <li><b>Sells for</b> is what it is likely to sell for new. It is never set above the cheapest new price in shops or on eBay, because buyers would just buy it there. Less common sizes have it cut by 10%. It is a guide, not a promise.</li>
         <li><b>Offer</b> is a sensible first offer, about 13% under the seller's price. Many sellers accept, or reply with a price in between.</li>
@@ -242,7 +242,8 @@ main{padding-block:6px 48px}
         <li>The <b>price line</b> shows where the Vinted price (the large sand dot) sits against what it sells for (the green band), StockX (gold diamond), the cheapest new price in shops or on eBay (grey square) and the original price (open circle). The further left the sand dot is from the rest, the better the deal.</li>
         <li>The four <b>meters</b> (Speed, Demand, Competition, Risk) are gauges from green on the left (good) through gold (middling) to red on the right (needs care). The lit bar shows where the item sits.</li>
         <li><b>Demand</b> is how fast buyers are saving the listing as a favourite. Hot is 7 or more a week, Steady is 2 to 7, Slow is fewer. <b>Likely to sell</b> is a rough guide to how long it may take to sell on.</li>
-        <li><b>On StockX</b> uses only what sellers actually got: StockX's <b>Seller View</b> sales or its <b>Earn More</b> price for this size, after StockX's fees (about 12%) and shipping. StockX's Buyer View prices are not used, because they include cross-border duties and buyer fees and can be two to three times what the seller received. If StockX pays more than eBay or Vinted, the profit uses StockX and the card says so. <b>Rare find</b> means StockX pays at least £25 more.</li>
+        <li><b>StockX</b> is shown for reference only and is never used for the profit. Its prices can be misleading (Buyer View includes import duties and fees), so profit comes from eBay UK sold prices, checked against Laced, Klekt and GOAT for trainers and Grailed and Depop for clothes, and capped at the cheapest new price in UK shops.</li>
+        <li><b>Most to pay</b> is the highest total price (including Vinted's fee) that still leaves about £20 profit at the low end of the resale range. Under it: buy. Over it: offer that or less.</li>
         <li><b>Sells for</b> is based on <b>eBay UK sold listings</b> of new items, which are real UK buyers paying real prices.</li>
         <li><b>Style code</b> is the product code read from the tag or label, which confirms exactly which model and colour it is. Until it has been checked, the risk is shown as at least medium.</li>
         <li><b>Risk</b>: <span><span class="dot low"></span>Low</span> trusted seller and rarely faked. <span><span class="dot medium"></span>Medium</span> check the label photos first. <span><span class="dot high"></span>High</span> often faked; only buy with clear tag photos.</li>
@@ -287,9 +288,12 @@ const SXFEE=0.12,SXSHIP=4;
 function sxSale(i){const s=i.sx;if(!s)return null;const p=typeof s.seller==='number'?s.seller:(typeof s.earnMore==='number'?s.earnMore:null);if(p==null)return null;return typeof s.ask==='number'?Math.min(p,s.ask-1):p}
 function sxPayout(i){const p=sxSale(i);return p==null?null:p*(1-SXFEE)-SXSHIP}
 function profitSX(i){const p=sxPayout(i);return p==null?null:p-i.price-INBOUND}
-function bestRoute(i){const a=profitLocal(i),b=profitSX(i);return (b!=null&&b>a)?'stockx':'local'}
-function profit(i){const a=profitLocal(i),b=profitSX(i);return b!=null?Math.max(a,b):a}
-const isRare=i=>{const b=profitSX(i);return b!=null&&b>=30&&b-profitLocal(i)>=25}
+// 22 Dec 2026: StockX is a reference only. Profit, best place to sell and the safe exit use eBay/Vinted prices alone.
+function bestRoute(i){return 'local'}
+function profit(i){return profitLocal(i)}
+const isRare=i=>false
+// Most you should pay (total incl. Vinted fee) to clear about £20 after postage both ways, at the low end of the resale range.
+function maxBuy(i){return Math.floor(resale(i)[0]-INBOUND-POST-20)}
 // Risk can only be low once the style code has been read from the tag or label.
 function risk(i){return (!i.code&&i.risk==='low')?'medium':(i.risk||'medium')}
 // Suggested offer: about 13% under the seller's own price (the price before Vinted's buyer fee).
@@ -322,8 +326,8 @@ function exitPrice(i){if(typeof i.exitPrice==='number')return i.exitPrice;const 
 function sxExitPayout(i){const p=sxSale(i);return p==null?null:p*0.92*(1-SXFEE)-SXSHIP}
 function exitLocalProfit(i){return exitPrice(i)-i.price-INBOUND-POST}
 function exitSXProfit(i){const p=sxExitPayout(i);return p==null?null:p-i.price-INBOUND}
-function exitRoute(i){const b=exitSXProfit(i);return (b!=null&&b>exitLocalProfit(i))?'stockx':'local'}
-function exitProfit(i){const b=exitSXProfit(i),a=exitLocalProfit(i);return b!=null?Math.max(a,b):a}
+function exitRoute(i){return 'local'}
+function exitProfit(i){return exitLocalProfit(i)}
 const roi=i=>profit(i)/i.price;
 // Return needed: 25% under £100, 20% for £100–200, 15% above £200.
 const roiNeed=i=>i.price<100?0.25:i.price<=200?0.2:0.15;
@@ -412,7 +416,7 @@ function card(i,n){
       '<div><span>You pay</span>'+gbp(i.price)+(d?' <s>'+gbp(i.prevPrice)+'</s>':'')+'</div>'+
       '<div><span>Sells for</span>about '+gbp(resale(i)[0])+'–'+gbp(resale(i)[1])+'</div>'+
       '<div><span>Offer</span>£'+ofr+' <small>you’d pay '+gbp(Math.round(ofrPay*100)/100)+'</small></div>'+
-      (sxp!=null?'<div><span>On StockX</span>about '+gbp(Math.round(sxSale(i)))+' <small>you’d get about '+gbp(Math.round(sxp))+'</small></div>':'')+
+      (sxp!=null?'<div><span>StockX (reference only)</span>about '+gbp(Math.round(sxSale(i)))+' <small>you’d get about '+gbp(Math.round(sxp))+'</small></div>':'')+
     '</div>'+ringHTML(i,p,route)+'</div>'+
     marketHTML(i)+sigs+
     '<dl class="facts">'+
@@ -425,7 +429,8 @@ function card(i,n){
     '<div><dt>Original price</dt><dd>'+(i.rrp?gbp(i.rrp):'Unknown')+'</dd></div>'+
     (cheapest.length?'<div><dt>Cheapest new</dt><dd>'+cheapest[0]+(cheapest[1]?'<small>'+cheapest[1]+'</small>':'')+'</dd></div>':'')+
     (i.sx?'<div><dt>StockX, this size</dt><dd>'+(i.sx.n6>=2?(i.sx.n6+' sales in 6 months'):(i.sx.found===false?'Not sold on StockX':(i.sx.n6===null?'Sales not checked':'Too few sales to trust')))+'<small>'+(i.sx.found===false?'Sell on Vinted or eBay':((typeof i.sx.ask==='number'?'Cheapest ask '+gbp(i.sx.ask):'No asks')+(typeof i.sx.seller==='number'?', sellers got about '+gbp(i.sx.seller):'')+(typeof i.sx.earnMore==='number'?', Earn More '+gbp(i.sx.earnMore):'')))+'</small></dd></div>':'')+
-    '<div><dt>Best place to sell</dt><dd>'+(route==='stockx'?'StockX':'Vinted or eBay')+'<small>'+(route==='stockx'?'Pays more after fees for this size':(i.cat==='shoes'&&i.sx?'StockX would not pay more':'Best for this item'))+'</small></dd></div>'+
+    '<div><dt>Most to pay</dt><dd'+(i.price>maxBuy(i)?' class="high"':'')+'>'+gbp(maxBuy(i))+'<small>'+(i.price<=maxBuy(i)?'Listed price is under this: buy':'Offer this or less')+'</small></dd></div>'+
+    '<div><dt>Best place to sell</dt><dd>'+(route==='stockx'?'StockX':'Vinted or eBay')+'<small>'+(route==='stockx'?'Pays more after fees for this size':'eBay first, Vinted alongside')+'</small></dd></div>'+
     '<div><dt>Style code</dt><dd>'+(i.code?esc(i.code):'Not checked yet')+'<small>'+(i.code?'Read from the tag or label':'So risk is at least medium')+'</small></dd></div>'+
     '</dl>'+(i.note?'<p class="note">'+esc(i.note)+'</p>':'')+'</div></li>'
 }
