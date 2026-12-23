@@ -1,6 +1,6 @@
 {
  "meta": {
-  "updatedAt": 1797941468040,
+  "updatedAt": 1798019387744,
   "note": "Scan of new-with-tags listings from the last 2 weeks, checked against shop prices and live competition",
   "salesLog": [
    {
@@ -265,7 +265,7 @@
    "thumb": "thumbs/11160373071.jpg",
    "url": "https://www.vinted.co.uk/items/11160373071",
    "id": "11160373071",
-   "favs": 35,
+   "favs": 36,
    "ebayLow": 104.7,
    "code": "L47574500",
    "sx": {
@@ -546,7 +546,7 @@
    "thumb": "thumbs/11199340837.jpg",
    "url": "https://www.vinted.co.uk/items/11199340837",
    "id": "11199340837",
-   "favs": 5,
+   "favs": 6,
    "ebayLow": 135.9,
    "code": "U990BT6",
    "sx": {
@@ -1169,7 +1169,7 @@
    "resaleHigh": 126,
    "risk": "low",
    "code": "I036259",
-   "favs": 3,
+   "favs": 4,
    "ebayLow": 129.99,
    "listedAt": 1797433128999,
    "url": "https://www.vinted.co.uk/items/11230036642",
@@ -1243,7 +1243,7 @@
    "resaleHigh": 244,
    "risk": "low",
    "code": "X000006850",
-   "favs": 12,
+   "favs": 13,
    "ebayLow": 281.5,
    "listedAt": 1797607182135,
    "url": "https://www.vinted.co.uk/items/11256688782",
@@ -1356,7 +1356,9 @@
     "note": "XT-4 OG, all colours, new, UK sellers"
    },
    "trend": "flat",
-   "trendNote": "Last two StockX sales £245 and £276"
+   "trendNote": "Last two StockX sales £245 and £276",
+   "status": "removed",
+   "soldAt": 1798019387744
   },
   {
    "id": "11263330434",
@@ -1482,7 +1484,7 @@
    "resaleLow": 135,
    "resaleHigh": 150,
    "risk": "low",
-   "favs": 52,
+   "favs": 54,
    "ebayLow": 150,
    "listedAt": 1797680176232,
    "url": "https://www.vinted.co.uk/items/11268882385",
@@ -1565,7 +1567,7 @@
    "resaleHigh": 120,
    "risk": "low",
    "code": "U993WS",
-   "favs": 11,
+   "favs": 13,
    "ebayLow": 137.02,
    "listedAt": 1796552468796.0,
    "url": "https://www.vinted.co.uk/items/11180191974",
@@ -1669,7 +1671,7 @@
    "resaleHigh": 130,
    "risk": "low",
    "code": "M991OW",
-   "favs": 5,
+   "favs": 4,
    "listedAt": 1797433572181.0,
    "url": "https://www.vinted.co.uk/items/11260487729",
    "thumb": "https://images1.vinted.net/t/01_004f6_HbPkkKZ3jWGHQjNJ6AzrqYyR/f800/e945243a.webp?s=ee83bf756159d7ab6244ec8db3a62498aa7e0007",
@@ -1701,7 +1703,7 @@
    "resaleLow": 115,
    "resaleHigh": 130,
    "risk": "medium",
-   "favs": 17,
+   "favs": 19,
    "ebayLow": 120,
    "thumb": "https://images1.vinted.net/t/06_020fa_DAQKApAEao4fCm4F3N7Bx6Kf/f800/1673c792.webp?s=872839fd992e5cc68b7e2ab75b3c6a05b0b4186d",
    "note": "Seller says it has only been tried on. Ask whether the tags are still attached, because it sells for less without them.",
@@ -1930,7 +1932,7 @@
    "resaleLow": 100,
    "resaleHigh": 115,
    "risk": "low",
-   "favs": 7,
+   "favs": 9,
    "thumb": "https://images1.vinted.net/t/05_024c0_1xP8iJj8y7guuPMmbt1oLrrB/f800/2d67b9db.webp?s=e34bc353cce96a3353fe7659c85bcda0aa8cb94b",
    "note": "New with tags. Seller has 648 reviews, 5 stars (a family clear-out). Inside QR security label, neck label and swing tag all look right. Ask for the care label style code (starts NF0A). New ones are listed on eBay at £80–99, so expect about £100–115. Offer £60.",
    "saturation": "high",
@@ -1960,7 +1962,7 @@
    "resaleLow": 95,
    "resaleHigh": 110,
    "risk": "medium",
-   "favs": 7,
+   "favs": 6,
    "code": "1203A961-101",
    "thumb": "https://images1.vinted.net/t/01_00321_aBqUD6ZfdzmMueCL5MuKA6vZ/f800/97a28fdc.webp?s=0c3f04f1d62c35aba08a02abf73d3fcbe92cdf4f",
    "note": "Code 1203A961-101 confirmed on the box and tongue tag. Seller countered at £65. Deep check: StockX sellers in UK 7 have been getting only about £54–77 in December (13 sales), so StockX loses money. eBay UK has sold new pairs at £84–120 since mid-October, and a UK 7 is already listed at £99.50. Realistic sale about £95–110 on eBay or Vinted, so about £20–35 profit. Box is dented.",
@@ -1977,6 +1979,36 @@
     "n6": 13,
     "checked": "2026-12-21"
    }
+  },
+  {
+   "id": "11300855822",
+   "name": "New Balance 991v2 Made in UK, Tapestry Blue",
+   "brand": "New Balance",
+   "cat": "shoes",
+   "gender": "men",
+   "size": "7",
+   "price": 68.95,
+   "rrp": 210,
+   "resaleLow": 95,
+   "resaleHigh": 110,
+   "risk": "medium",
+   "favs": 0,
+   "thumb": "https://images1.vinted.net/t/01_0119f_Ri42nud4MyfbPrrwwxjKegn7/f800/b6959d0e.webp?s=0aadfdb5d0ce864fefe0a94a9137b8dc51a3c857",
+   "note": "Made in UK 991v2 with box; photos show clean, unworn-looking soles. Seller has 44 reviews (4.7 stars). The description says 'clean condition, no defects' rather than 'never worn', so ask: 'Are these brand new and unworn? Could you send the box label?' Offer about £58.",
+   "saturation": "medium",
+   "satNote": "About 75 new 991v2s sold on eBay UK in 90 days, typically £90–130",
+   "velocity": {
+    "ebaySold90": 75
+   },
+   "ebaySold": {
+    "n": 75,
+    "days": 90,
+    "median": 110,
+    "note": "new 991v2, UK"
+   },
+   "url": "https://www.vinted.co.uk/items/11300855822",
+   "listedAt": 1797997787744,
+   "trend": "steady"
   }
  ]
 }
