@@ -1,6 +1,6 @@
 {
  "meta": {
-  "updatedAt": 1798019387744,
+  "updatedAt": 1798030545569,
   "note": "Scan of new-with-tags listings from the last 2 weeks, checked against shop prices and live competition",
   "salesLog": [
    {
@@ -1047,7 +1047,7 @@
    "satNote": "A fair number of C.P. polos for sale",
    "shopPrice": 105,
    "shopName": "Sports Direct (other polo)",
-   "favs": 19,
+   "favs": 18,
    "ebayLow": 64.9,
    "code": "CMPL041A-006130G",
    "velocity": {
@@ -1932,7 +1932,7 @@
    "resaleLow": 100,
    "resaleHigh": 115,
    "risk": "low",
-   "favs": 9,
+   "favs": 10,
    "thumb": "https://images1.vinted.net/t/05_024c0_1xP8iJj8y7guuPMmbt1oLrrB/f800/2d67b9db.webp?s=e34bc353cce96a3353fe7659c85bcda0aa8cb94b",
    "note": "New with tags. Seller has 648 reviews, 5 stars (a family clear-out). Inside QR security label, neck label and swing tag all look right. Ask for the care label style code (starts NF0A). New ones are listed on eBay at £80–99, so expect about £100–115. Offer £60.",
    "saturation": "high",
@@ -2008,6 +2008,36 @@
    },
    "url": "https://www.vinted.co.uk/items/11300855822",
    "listedAt": 1797997787744,
+   "trend": "steady"
+  },
+  {
+   "id": "11302298892",
+   "name": "Hoka Mafate Speed 2, citrus yellow and aqua",
+   "brand": "Hoka",
+   "cat": "shoes",
+   "gender": "men",
+   "size": "9",
+   "price": 42.7,
+   "rrp": 150,
+   "resaleLow": 58,
+   "resaleHigh": 68,
+   "risk": "low",
+   "favs": 0,
+   "thumb": "https://images1.vinted.net/t/01_01cc5_ikpDjipAPVKZDeKkvUVSmev9/f800/a4160e0a.webp?s=6936b856eb538f4a75ceb44d01fb5af7ce10c9ed",
+   "note": "Brand new in box with spare laces; soles unworn. Seller has 557 reviews, 5 stars. This citrus/aqua colour is the most common, so it sells nearer £55–65 than the £70 average. Small but quick profit.",
+   "saturation": "medium",
+   "satNote": "About 53 new pairs sold on eBay UK in 90 days, typically £60–79",
+   "velocity": {
+    "ebaySold90": 53
+   },
+   "ebaySold": {
+    "n": 53,
+    "days": 90,
+    "median": 70,
+    "note": "new Mafate Speed 2, UK"
+   },
+   "url": "https://www.vinted.co.uk/items/11302298892",
+   "listedAt": 1798023345569,
    "trend": "steady"
   }
  ]
