@@ -1,6 +1,6 @@
 {
  "meta": {
-  "updatedAt": 1798030545569,
+  "updatedAt": 1798154798169,
   "note": "Scan of new-with-tags listings from the last 2 weeks, checked against shop prices and live competition",
   "salesLog": [
    {
@@ -161,6 +161,27 @@
     "price": 89.94,
     "soldAt": 1797886689336,
     "days": 0.3
+   },
+   {
+    "id": "11256688782",
+    "name": "Arc'teryx LEAF Atom LT Jacket Gen 2.1, black",
+    "price": 205.45,
+    "soldAt": 1798154798169,
+    "days": 6.3
+   },
+   {
+    "id": "11287794784",
+    "name": "The North Face 1996 Nuptse 700 gilet, black",
+    "price": 74.2,
+    "soldAt": 1798154798169,
+    "days": 3.4
+   },
+   {
+    "id": "11302298892",
+    "name": "Hoka Mafate Speed 2, citrus yellow and aqua",
+    "price": 42.7,
+    "soldAt": 1798154798169,
+    "days": 1.5
    }
   ],
   "checked": 1797844307071,
@@ -546,7 +567,7 @@
    "thumb": "thumbs/11199340837.jpg",
    "url": "https://www.vinted.co.uk/items/11199340837",
    "id": "11199340837",
-   "favs": 6,
+   "favs": 7,
    "ebayLow": 135.9,
    "code": "U990BT6",
    "sx": {
@@ -1169,7 +1190,7 @@
    "resaleHigh": 126,
    "risk": "low",
    "code": "I036259",
-   "favs": 4,
+   "favs": 7,
    "ebayLow": 129.99,
    "listedAt": 1797433128999,
    "url": "https://www.vinted.co.uk/items/11230036642",
@@ -1262,7 +1283,9 @@
     "days": 90,
     "median": 286.69,
     "note": "similar new items, UK sellers"
-   }
+   },
+   "status": "sold",
+   "soldAt": 1798154798169
   },
   {
    "id": "11260485108",
@@ -1484,7 +1507,7 @@
    "resaleLow": 135,
    "resaleHigh": 150,
    "risk": "low",
-   "favs": 54,
+   "favs": 57,
    "ebayLow": 150,
    "listedAt": 1797680176232,
    "url": "https://www.vinted.co.uk/items/11268882385",
@@ -1703,7 +1726,7 @@
    "resaleLow": 115,
    "resaleHigh": 130,
    "risk": "medium",
-   "favs": 19,
+   "favs": 26,
    "ebayLow": 120,
    "thumb": "https://images1.vinted.net/t/06_020fa_DAQKApAEao4fCm4F3N7Bx6Kf/f800/1673c792.webp?s=872839fd992e5cc68b7e2ab75b3c6a05b0b4186d",
    "note": "Seller says it has only been tried on. Ask whether the tags are still attached, because it sells for less without them.",
@@ -1948,7 +1971,9 @@
    },
    "listedAt": 1797863876232,
    "trend": "rising",
-   "url": "https://www.vinted.co.uk/items/11287794784"
+   "url": "https://www.vinted.co.uk/items/11287794784",
+   "status": "sold",
+   "soldAt": 1798154798169
   },
   {
    "id": "11242254245",
@@ -1962,7 +1987,7 @@
    "resaleLow": 95,
    "resaleHigh": 110,
    "risk": "medium",
-   "favs": 6,
+   "favs": 9,
    "code": "1203A961-101",
    "thumb": "https://images1.vinted.net/t/01_00321_aBqUD6ZfdzmMueCL5MuKA6vZ/f800/97a28fdc.webp?s=0c3f04f1d62c35aba08a02abf73d3fcbe92cdf4f",
    "note": "Code 1203A961-101 confirmed on the box and tongue tag. Seller countered at £65. Deep check: StockX sellers in UK 7 have been getting only about £54–77 in December (13 sales), so StockX loses money. eBay UK has sold new pairs at £84–120 since mid-October, and a UK 7 is already listed at £99.50. Realistic sale about £95–110 on eBay or Vinted, so about £20–35 profit. Box is dented.",
@@ -1992,7 +2017,7 @@
    "resaleLow": 95,
    "resaleHigh": 110,
    "risk": "medium",
-   "favs": 0,
+   "favs": 1,
    "thumb": "https://images1.vinted.net/t/01_0119f_Ri42nud4MyfbPrrwwxjKegn7/f800/b6959d0e.webp?s=0aadfdb5d0ce864fefe0a94a9137b8dc51a3c857",
    "note": "Made in UK 991v2 with box; photos show clean, unworn-looking soles. Seller has 44 reviews (4.7 stars). The description says 'clean condition, no defects' rather than 'never worn', so ask: 'Are these brand new and unworn? Could you send the box label?' Offer about £58.",
    "saturation": "medium",
@@ -2038,7 +2063,9 @@
    },
    "url": "https://www.vinted.co.uk/items/11302298892",
    "listedAt": 1798023345569,
-   "trend": "steady"
+   "trend": "steady",
+   "status": "sold",
+   "soldAt": 1798154798169
   }
  ]
 }
