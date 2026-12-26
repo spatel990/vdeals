@@ -1,6 +1,6 @@
 {
  "meta": {
-  "updatedAt": 1798154798169,
+  "updatedAt": 1798291610943,
   "note": "Scan of new-with-tags listings from the last 2 weeks, checked against shop prices and live competition",
   "salesLog": [
    {
@@ -182,6 +182,20 @@
     "price": 42.7,
     "soldAt": 1798154798169,
     "days": 1.5
+   },
+   {
+    "id": "11215543840",
+    "name": "Rab Microlight down vest",
+    "price": 58.45,
+    "soldAt": 1798291610943,
+    "days": 11.7
+   },
+   {
+    "id": "11221749593",
+    "name": "Carhartt WIP Michigan chore jacket",
+    "price": 89.95,
+    "soldAt": 1798291610943,
+    "days": 5.9
    }
   ],
   "checked": 1797844307071,
@@ -286,7 +300,7 @@
    "thumb": "thumbs/11160373071.jpg",
    "url": "https://www.vinted.co.uk/items/11160373071",
    "id": "11160373071",
-   "favs": 36,
+   "favs": 37,
    "ebayLow": 104.7,
    "code": "L47574500",
    "sx": {
@@ -904,7 +918,9 @@
     "days": 90,
     "median": 83.9,
     "note": "similar new items, UK sellers"
-   }
+   },
+   "status": "sold",
+   "soldAt": 1798291610943
   },
   {
    "brand": "Nike",
@@ -1477,7 +1493,7 @@
    "resaleLow": 109,
    "resaleHigh": 127,
    "risk": "low",
-   "favs": 9,
+   "favs": 10,
    "listedAt": 1797680176232,
    "url": "https://www.vinted.co.uk/items/11269287884",
    "thumb": "https://images1.vinted.net/t/06_01a56_kqHsL6uX34TvbEdW8qMkcCSE/f800/be9b5ce9.webp?s=c3cccb3c25830c0118756b426088d2432be84498",
@@ -1507,7 +1523,7 @@
    "resaleLow": 135,
    "resaleHigh": 150,
    "risk": "low",
-   "favs": 57,
+   "favs": 59,
    "ebayLow": 150,
    "listedAt": 1797680176232,
    "url": "https://www.vinted.co.uk/items/11268882385",
@@ -1743,7 +1759,9 @@
    },
    "url": "https://www.vinted.co.uk/items/11221749593",
    "listedAt": 1797781865021,
-   "trend": "steady"
+   "trend": "steady",
+   "status": "sold",
+   "soldAt": 1798291610943
   },
   {
    "id": "11238265970",
@@ -1757,7 +1775,7 @@
    "resaleLow": 125,
    "resaleHigh": 140,
    "risk": "low",
-   "favs": 24,
+   "favs": 25,
    "ebayLow": 125,
    "thumb": "https://images1.vinted.net/t/04_01eb0_oop9LJ5RxjuzwcUUGgG8djxF/f800/a3419116.webp?s=a2357b06bebe36bc9c2ca5cad971d97378f7dc80",
    "note": "New with tags. Seller has 344 reviews. Ask for a photo of the Certilogo code. Small sizes sell more slowly.",
@@ -1982,12 +2000,12 @@
    "cat": "shoes",
    "gender": "men",
    "size": "7",
-   "price": 68.95,
+   "price": 79.45,
    "rrp": 180,
    "resaleLow": 95,
    "resaleHigh": 110,
    "risk": "medium",
-   "favs": 9,
+   "favs": 7,
    "code": "1203A961-101",
    "thumb": "https://images1.vinted.net/t/01_00321_aBqUD6ZfdzmMueCL5MuKA6vZ/f800/97a28fdc.webp?s=0c3f04f1d62c35aba08a02abf73d3fcbe92cdf4f",
    "note": "Code 1203A961-101 confirmed on the box and tongue tag. Seller countered at £65. Deep check: StockX sellers in UK 7 have been getting only about £54–77 in December (13 sales), so StockX loses money. eBay UK has sold new pairs at £84–120 since mid-October, and a UK 7 is already listed at £99.50. Realistic sale about £95–110 on eBay or Vinted, so about £20–35 profit. Box is dented.",
@@ -2003,7 +2021,8 @@
     "ask": 152,
     "n6": 13,
     "checked": "2026-12-21"
-   }
+   },
+   "prevPrice": 84.7
   },
   {
    "id": "11300855822",
@@ -2017,7 +2036,7 @@
    "resaleLow": 95,
    "resaleHigh": 110,
    "risk": "medium",
-   "favs": 1,
+   "favs": 4,
    "thumb": "https://images1.vinted.net/t/01_0119f_Ri42nud4MyfbPrrwwxjKegn7/f800/b6959d0e.webp?s=0aadfdb5d0ce864fefe0a94a9137b8dc51a3c857",
    "note": "Made in UK 991v2 with box; photos show clean, unworn-looking soles. Seller has 44 reviews (4.7 stars). The description says 'clean condition, no defects' rather than 'never worn', so ask: 'Are these brand new and unworn? Could you send the box label?' Offer about £58.",
    "saturation": "medium",
@@ -2066,6 +2085,48 @@
    "trend": "steady",
    "status": "sold",
    "soldAt": 1798154798169
+  },
+  {
+   "id": "11314654172",
+   "name": "Barbour wax jacket, black, with cord shoulder patches",
+   "brand": "Barbour",
+   "cat": "clothes",
+   "gender": "men",
+   "size": "S",
+   "price": 110.95,
+   "rrp": 299,
+   "resaleLow": 150,
+   "resaleHigh": 190,
+   "risk": "medium",
+   "favs": 27,
+   "thumb": "https://images1.vinted.net/t/04_022d4_cjPhDEobrmqPtZBDnPYR13Jf/f800/ddf8f834.webp?s=7fc2df333d583ce19aa588fadd4d129f41739718",
+   "note": "New with Barbour tags; shoulder and elbow patches and quilted tartan liner look like the Ogston wax jacket (new on eBay: £190–256). Seller has 459 reviews, 5 stars. Ask for the inside care label with the model name and code (starts MWX) before buying.",
+   "saturation": "low",
+   "satNote": "About 11 new Ogstons sold on eBay UK in 90 days",
+   "url": "https://www.vinted.co.uk/items/11314654172",
+   "listedAt": 1798118810943,
+   "trend": "steady"
+  },
+  {
+   "id": "11312069917",
+   "name": "New Balance 2002R Protection Pack, Driftwood",
+   "brand": "New Balance",
+   "cat": "shoes",
+   "gender": "men",
+   "size": "8.5",
+   "price": 49.43,
+   "rrp": 150,
+   "resaleLow": 74,
+   "resaleHigh": 85,
+   "risk": "medium",
+   "favs": 4,
+   "thumb": "",
+   "note": "Protection Pack Driftwood, 'only tried on inside'. Seller has no reviews, so ask for the box label and sole photos and use Vinted's Buy now (buyer protection). Protection Pack pairs sell new for about £74–85 on eBay UK.",
+   "saturation": "medium",
+   "satNote": "About 53 Protection Pack 2002Rs sold new on eBay UK in 90 days",
+   "url": "https://www.vinted.co.uk/items/11312069917",
+   "listedAt": 1798032410943,
+   "trend": "steady"
   }
  ]
 }
