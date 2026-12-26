@@ -140,3 +140,12 @@ Also scan: Birkenstock Boston/Arizona, UGG Tasman/Ultra Mini/Lowmel, On Cloudmon
 - Add generic searches: "bnwt jacket", "gore-tex jacket", "down jacket", "new in box trainers", "made in usa trainers", 2 pages each.
 - Keep all safety rules (style code, version, seller reviews, replica pricing). They are not what limits finds.
 - The site shows "Most to pay" on each card: the total price that still leaves about £20 at the low end of resale.
+
+## Offers widen the search (26 Dec 2026)
+Sellers on Vinted regularly accept 10–30% under their price (ours so far: ACG Five Towers 34% off, JJJJound Kayano 19% off counter, Nuptse gilet 14% off, W990BK6 and 1906R accepted offers). So:
+- **Judge profit at the likely offer price, not the listed price.** The site's `offerPct` gives the likely discount on the seller's price: 15% standard; 25% if listed over 7 days with under 2 saves a week; 8% if hot (20+ saves, or 5+ saves within a day); +5% if the description says offers are welcome (set `openToOffers: true`); capped 5–30%. Set `offerPct` on an item to override (e.g. after a counter-offer).
+- **First screen:** send a listing to the per-item check if `list price × 0.75 ≤ 0.95 × the rough model price` (i.e. it could work after a 25% offer), not just when the list price itself is cheap.
+- **Add items** when profit at the offer price is at least £12 (the page tags those only profitable after an offer as "Needs an offer"). Profit at the listed price is shown too.
+- **Walk-away price** is "Most to pay" (about £20 profit at the low resale). Offer at the suggested price; accept a counter only up to Most to pay.
+- **Calibrate:** record every offer made (listed price, offered, accepted/countered/declined) in the tracker's Notes, and adjust the discount bands every couple of weeks.
+- Do not lowball hot listings (lots of saves in the first hours): offer close to price or buy outright, or they go to someone else.
